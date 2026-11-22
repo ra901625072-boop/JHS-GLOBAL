@@ -30,8 +30,15 @@ export const categoryService = {
    * Find single category by slug, including its sub-categories
    */
   async getCategoryBySlug(slug) {
+    const cleanSlug = slug === 'food-ingredients' ? 'food-food-ingredients' : slug;
     const category = await Category.findOne({
-      where: { slug, isActive: true },
+      where: {
+        [Category.sequelize.Sequelize.Op.or]: [
+          { slug: cleanSlug },
+          { slug },
+        ],
+        isActive: true,
+      },
     });
     if (!category) return null;
 

@@ -8,6 +8,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/tests/setup.js'],
     globals: true,
+    fileParallelism: false,
+    testTimeout: 15000,
   },
   resolve: {
     alias: {

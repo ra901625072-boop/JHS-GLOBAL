@@ -35,6 +35,43 @@ export const ProductDetailPage = () => {
   const { data: product, isLoading, isError, error } = useProduct(slug);
   const { data: relatedProducts = [] } = useRelatedProducts(slug);
 
+  // Category redirect guard: if :slug is a top-level category or known subcategory, navigate to appropriate catalogue view
+  useEffect(() => {
+    if (!slug) return;
+    const lowerSlug = slug.toLowerCase();
+    const categorySlugs = [
+      'food-food-ingredients',
+      'food-ingredients',
+      'personal-care-raw-materials',
+      'personal-care',
+      'nutraceutical-raw-materials',
+      'nutraceutical',
+      'animal-feed',
+    ];
+    if (categorySlugs.includes(lowerSlug)) {
+      const targetCat = lowerSlug.startsWith('food') ? 'food-food-ingredients' : lowerSlug;
+      navigate(`/products?category=${targetCat}`, { replace: true });
+      return;
+    }
+
+    const foodSubSlugs = [
+      'herbal-powder',
+      'spices-seasoning',
+      'superfoods',
+      'pulses-rice-agriculture-commodities',
+      'pulses-grains-agri-commodities',
+      'fresh-fruit-vegetables',
+      'fresh-fruits-vegetables',
+      'dehydrated-vegetables-fruit',
+      'dehydrated-fruits-vegetables',
+      'others',
+    ];
+    if (foodSubSlugs.includes(lowerSlug)) {
+      navigate(`/products/food-ingredients/${lowerSlug}`, { replace: true });
+      return;
+    }
+  }, [slug, navigate]);
+
   // Automatic 301-equivalent client redirect for legacy products
   useEffect(() => {
     const redirectTarget = getRedirectUrlForSlug(slug, 'product');
@@ -87,7 +124,7 @@ export const ProductDetailPage = () => {
 
   const handleDirectRfq = () => {
     handleAddToBasket();
-    navigate('/contact');
+    navigate(`/contact?product=${encodeURIComponent(product.name)}`);
   };
 
   const productWhatsAppUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
@@ -193,9 +230,9 @@ export const ProductDetailPage = () => {
               <div>
                 <span className="text-neutral-400 block text-[11px]">Origin:</span>
                 <span className="font-semibold text-neutral-900">
-                  {Array.isArray(product.origin) && product.origin.length > 0
+                  {Array.isArray(product.origin) && product.origin.length > 0 && product.origin[0] !== 'India'
                     ? product.origin.join(', ')
-                    : 'India'}
+                    : 'India (to be confirmed by client)'}
                 </span>
               </div>
               <div>
@@ -214,14 +251,6 @@ export const ProductDetailPage = () => {
                   <span className="font-semibold text-neutral-900">{product.leadTime}</span>
                 </div>
               ) : null}
-              {Array.isArray(product.forms) && product.forms.length > 0 ? (
-                <div>
-                  <span className="text-neutral-400 block text-[11px]">Forms Available:</span>
-                  <span className="font-semibold text-neutral-900">
-                    {product.forms.join(', ')}
-                  </span>
-                </div>
-              ) : null}
               <div>
                 <span className="text-neutral-400 block text-[11px]">Incoterms 2020:</span>
                 <span className="font-semibold text-neutral-900">FOB / CIF / CFR</span>
@@ -230,6 +259,21 @@ export const ProductDetailPage = () => {
                 <span className="text-neutral-400 block text-[11px]">Commercial Terms:</span>
                 <span className="font-semibold text-accent-600">Price on Request</span>
               </div>
+              {Array.isArray(product.forms) && product.forms.length > 0 ? (
+                <div className="col-span-2 sm:col-span-3 pt-2 border-t border-surface-border">
+                  <span className="text-neutral-400 block text-[11px] mb-1.5 font-medium">Available Commercial Forms:</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {product.forms.map((form, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs font-semibold bg-neutral-100 text-neutral-800 px-2.5 py-0.5 rounded border border-neutral-200"
+                      >
+                        {form}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             {/* B2B Commercial Order / Quote Box */}
@@ -304,9 +348,14 @@ export const ProductDetailPage = () => {
               {/* Packing Selector */}
               {product.packing && product.packing.length > 0 && (
                 <div>
-                  <label htmlFor="order-packing" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                    Preferred Packaging Standard:
-                  </label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label htmlFor="order-packing" className="block text-xs font-semibold text-neutral-700">
+                      Preferred Packaging Standard:
+                    </label>
+                    <span className="text-[10px] text-neutral-500 italic">
+                      (to be confirmed by client)
+                    </span>
+                  </div>
                   <select
                     id="order-packing"
                     value={selectedPacking}
@@ -315,7 +364,7 @@ export const ProductDetailPage = () => {
                   >
                     {product.packing.map((p, idx) => (
                       <option key={idx} value={`${p.type} (${p.size})`}>
-                        {p.type} ({p.size}) — {p.notes || 'Standard'}
+                        {p.type} ({p.size}) — {p.notes || 'Export standard'} (to be confirmed by client)
                       </option>
                     ))}
                   </select>

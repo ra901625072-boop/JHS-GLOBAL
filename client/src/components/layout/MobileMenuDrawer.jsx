@@ -108,6 +108,11 @@ export const MobileMenuDrawer = ({ isOpen, onClose }) => {
 
   const categories = [
     {
+      name: 'Food & Food Ingredients',
+      slug: 'food-food-ingredients',
+      icon: Package,
+    },
+    {
       name: 'Personal Care Raw Materials',
       slug: 'personal-care-raw-materials',
       icon: FlaskRound,

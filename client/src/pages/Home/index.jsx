@@ -218,28 +218,44 @@ export const HomePage = () => {
 
   const applicationSectors = [
     {
-      name: 'Personal Care & Cosmetic Formulators',
-      desc: 'High-purity castor oleochemicals, SLES 70% surfactant base, salicylic acid, glycolic acid, pure Vitamin E acetate, and micronized kaolin clay for skincare, haircare, and toiletry manufacturers.',
-      icon: Sparkles,
-      slug: 'personal-care-raw-materials',
-    },
-    {
-      name: 'Nutraceuticals & Dietary Supplements',
-      desc: 'HPLC-standardized botanical extracts (Ashwagandha, Curcumin 95%, Boswellia, Bacopa, Moringa, Amla), non-GMO pea protein isolate, and functional xanthan gum for capsules and functional blends.',
-      icon: Pill,
-      slug: 'nutraceutical-raw-materials',
-    },
-    {
-      name: 'Feed Mills & Commercial Animal Nutrition',
-      desc: 'High-protein solvent-extracted soybean meal (DOC 46–48%), rapeseed/mustard meal, cottonseed meal, and custom feed-grade vitamin/mineral premixes for poultry, cattle, swine, and aquafeed.',
-      icon: Layers,
-      slug: 'animal-feed',
-    },
-    {
-      name: 'Food, Spice & Beverage Manufacturers',
+      name: 'Food & Food Ingredients',
+      shortName: 'Food / Food Ingredients',
       desc: 'Export-grade Indian spices, Basmati and non-Basmati rice, protein pulses, superfood seeds, dehydrated vegetables, and tropical fruit purees for culinary brands and commercial processors.',
       icon: Apple,
       slug: 'food-food-ingredients',
+      count: '84 Commodities (7 Subcategories)',
+      image: '/images/products/salem-turmeric.webp',
+      chapter: 'Ch. 09 / 10 / 12',
+    },
+    {
+      name: 'Personal Care Raw Materials',
+      shortName: 'Personal Care',
+      desc: 'High-purity castor oleochemicals, SLES 70% surfactant base, salicylic acid, glycolic acid, pure Vitamin E acetate, and micronized kaolin clay for skincare, haircare, and toiletry manufacturers.',
+      icon: Sparkles,
+      slug: 'personal-care-raw-materials',
+      count: '12 Commodities',
+      image: '/images/products/castor-oil.webp',
+      chapter: 'Ch. 33',
+    },
+    {
+      name: 'Nutraceutical Raw Materials',
+      shortName: 'Nutraceutical',
+      desc: 'HPLC-standardized botanical extracts (Ashwagandha, Curcumin 95%, Boswellia, Bacopa, Moringa, Amla), non-GMO pea protein isolate, and functional xanthan gum for capsules and functional blends.',
+      icon: Pill,
+      slug: 'nutraceutical-raw-materials',
+      count: '9 Commodities',
+      image: '/images/products/ashwagandha-extract.webp',
+      chapter: 'Ch. 13',
+    },
+    {
+      name: 'Animal Feed & Nutrition',
+      shortName: 'Animal Feed',
+      desc: 'High-protein solvent-extracted soybean meal (DOC 46–48%), rapeseed/mustard meal, cottonseed meal, and custom feed-grade vitamin/mineral premixes for poultry, cattle, swine, and aquafeed.',
+      icon: Layers,
+      slug: 'animal-feed',
+      count: '10 Commodities',
+      image: '/images/products/soybean-meal.webp',
+      chapter: 'Ch. 23',
     },
   ];
 
@@ -570,22 +586,57 @@ export const HomePage = () => {
                 <Link
                   key={idx}
                   to={`/products?category=${sector.slug}`}
-                  className="p-6 rounded-xl border border-surface-border bg-white shadow-subtle hover:shadow-card hover:border-accent-500/40 transition-all duration-200 flex flex-col justify-between group"
+                  className="rounded-xl border border-surface-border bg-white shadow-subtle hover:shadow-card hover:border-accent-500/50 hover:-translate-y-1.5 transition-all duration-300 transform-gpu flex flex-col justify-between group overflow-hidden"
+                  style={{ transitionTimingFunction: 'var(--ease-standard)' }}
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-primary-100 text-primary-800 flex items-center justify-center mb-4 group-hover:bg-primary-900 group-hover:text-accent-400 transition-colors duration-200">
-                      <SectorIcon className="w-6 h-6" />
+                    {/* Category Image Banner */}
+                    <div className="relative aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-surface-border">
+                      <img
+                        src={sector.image}
+                        alt={sector.name}
+                        width="400"
+                        height="250"
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 transform-gpu"
+                        style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-primary-950/20 to-transparent" />
+                      <div className="absolute top-3 right-3">
+                        <span className="font-mono text-[10px] font-semibold bg-white/95 text-primary-950 px-2 py-0.5 rounded shadow-sm">
+                          {sector.chapter}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-white drop-shadow-sm bg-primary-900/80 px-2 py-0.5 rounded">
+                          {sector.count}
+                        </span>
+                      </div>
                     </div>
-                    <h3 className="font-serif text-base font-bold text-neutral-900 group-hover:text-primary-800 transition-colors duration-150">
-                      {sector.name}
-                    </h3>
-                    <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
-                      {sector.desc}
-                    </p>
+
+                    <div className="p-5">
+                      <div className="flex items-center gap-2.5 mb-2">
+                        <div className="w-8 h-8 rounded-lg bg-primary-100 text-primary-800 flex items-center justify-center group-hover:bg-primary-900 group-hover:text-accent-400 transition-colors duration-200 shrink-0">
+                          <SectorIcon className="w-4 h-4" />
+                        </div>
+                        <h3 className="font-serif text-base font-bold text-neutral-900 group-hover:text-primary-800 transition-colors duration-150 leading-snug">
+                          {sector.name}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed line-clamp-3">
+                        {sector.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-surface-border flex items-center gap-1.5 text-xs font-semibold text-primary-800 group-hover:text-accent-600 transition-colors">
-                    <span>Explore Division</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+
+                  <div className="p-5 pt-0">
+                    <div className="pt-3 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-primary-800 group-hover:text-accent-600 transition-colors">
+                      <span>Explore Division</span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
                 </Link>
               );

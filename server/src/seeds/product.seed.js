@@ -935,11 +935,14 @@ const generateProductDescriptions = (item) => {
     shortDescription = `Bulk export supply of ${name} processed under controlled standards for botanical formulations, dietary supplements, and herbal blends.`;
     description = `${name} is supplied in commercial bulk container volumes for nutraceutical formulators, herbal blend processors, and dietary supplement manufacturers. Sourced through JHS GLOBAL's direct supply chain network and packaged in accordance with destination market requirements. Available in custom export packaging with complete commercial documentation on request.`;
   } else if (item.proposed_category === 'Food & Food Ingredients') {
-    if (item.proposed_subcategory === 'Spices & Seasoning') {
+    if (item.proposed_subcategory === 'Herbal Powder' || item.proposed_subcategory === 'Herbal & Botanical Powders') {
+      shortDescription = `Bulk export supply of ${name} available in whole, cut/sifted, powdered, and tea-bag cut forms for food and beverage formulations.`;
+      description = `${name} is sourced through certified Indian cultivation networks and supplied in commercial container volumes for food, culinary, and functional beverage processors. Available in customized mesh sizes and export-grade barrier packaging.`;
+    } else if (item.proposed_subcategory === 'Spices & Seasoning') {
       shortDescription = `Bulk export-grade ${name} sourced for international culinary, seasoning blends, and commercial food manufacturing.`;
-      description = `${name} is cleaned, sorted, and packed to international food safety and commercial quality standards. Suitable for bulk food processors, culinary packaging, and spice blenders. Export packaging options available to buyer specifications with full supply chain traceability.`;
+      description = `${name} is cleaned, sorted, and packed to international commercial quality standards. Suitable for bulk food processors, culinary packaging, and spice blenders. Export packaging options available to buyer specifications.`;
     } else if (item.proposed_subcategory === 'Superfoods') {
-      shortDescription = `Wholesome export-grade ${name} prepared for dietary, bakery, and health food formulation manufacturers.`;
+      shortDescription = `Wholesome export-grade ${name} prepared for dietary, bakery, and beverage formulation manufacturers.`;
       description = `High-purity ${name} selected and packed for industrial food formulators, retail re-packers, and commercial bakers. Managed end-to-end through JHS GLOBAL's integrated supply chain with custom packaging options available.`;
     } else if (item.proposed_subcategory === 'Pulses, Grains & Agri Commodities') {
       shortDescription = `Premium quality ${name} cleaned and graded for commercial bulk grain and food distribution.`;

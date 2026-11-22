@@ -1,16 +1,16 @@
 original_column,original_name,clean_name,slug,proposed_category,proposed_subcategory,forms,seasonal,duplicate_of,existing_site_match,notes
-Harbal Powder,Ashwagandha,Ashwagandha Powder,ashwagandha-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,ashwagandha-extract,Distinct from existing Ashwagandha extract (whole herb/powder vs standardized extract)
-Harbal Powder,Moringa,Moringa Powder,moringa-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,moringa-oleifera-extract,Distinct from existing Moringa extract
-Harbal Powder,Amla,Amla Powder,amla-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,amla-extract,Distinct from existing Amla extract
-Harbal Powder,Aloevera,Aloe Vera Powder,aloe-vera-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Typo fixed: Aloevera -> Aloe Vera Powder
-Harbal Powder,Wheatgress,Wheatgrass Powder,wheatgrass-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Typo fixed: Wheatgress -> Wheatgrass Powder
-Harbal Powder,Alfalfa,Alfalfa Powder,alfalfa-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
-Harbal Powder,Tulsi (Holy Basil),Tulsi (Holy Basil) Powder,tulsi-holy-basil-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
-Harbal Powder,Neem,Neem Powder,neem-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
-Harbal Powder,Rose petal,Rose Petal Powder,rose-petal-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
-Harbal Powder,Indigo/ henna powder,Indigo / Henna Powder,indigo-henna-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Dual herbal powder item kept as single catalogue entry
-Harbal Powder,Hibiscus,Hibiscus Powder,hibiscus-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
-Harbal Powder,Chamomile,Chamomile Powder,chamomile-powder,Nutraceutical Raw Materials,Herbal & Botanical Powders,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Ashwagandha,Ashwagandha Powder,ashwagandha-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,ashwagandha-extract,Distinct from existing Ashwagandha extract (whole herb/powder vs standardized extract)
+Harbal Powder,Moringa,Moringa Powder,moringa-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,moringa-oleifera-extract,Distinct from existing Moringa extract
+Harbal Powder,Amla,Amla Powder,amla-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,amla-extract,Distinct from existing Amla extract
+Harbal Powder,Aloevera,Aloe Vera Powder,aloe-vera-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Typo fixed: Aloevera -> Aloe Vera Powder
+Harbal Powder,Wheatgress,Wheatgrass Powder,wheatgrass-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Typo fixed: Wheatgress -> Wheatgrass Powder
+Harbal Powder,Alfalfa,Alfalfa Powder,alfalfa-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Tulsi (Holy Basil),Tulsi (Holy Basil) Powder,tulsi-holy-basil-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Neem,Neem Powder,neem-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Rose petal,Rose Petal Powder,rose-petal-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Indigo/ henna powder,Indigo / Henna Powder,indigo-henna-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,Dual herbal powder item kept as single catalogue entry
+Harbal Powder,Hibiscus,Hibiscus Powder,hibiscus-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
+Harbal Powder,Chamomile,Chamomile Powder,chamomile-powder,Food & Food Ingredients,Herbal Powder,"Whole, Cut/sifted (C/S), Powdered, Tea-bag Cut (TBC)",No,,,
 Spices and seasoning,Chilli,Red Chilli,red-chilli,Food & Food Ingredients,Spices & Seasoning,"Whole, ground, blends, seeds",No,,,
 Spices and seasoning,Turmeric,Turmeric (Whole / Ground),turmeric-whole-ground,Food & Food Ingredients,Spices & Seasoning,"Whole, ground, blends, seeds",No,,turmeric-curcumin-extract,Distinct from existing Turmeric / Curcumin extract
 Spices and seasoning,Clove,Clove,clove,Food & Food Ingredients,Spices & Seasoning,"Whole, ground, blends, seeds",No,,,
@@ -76,7 +76,7 @@ Fresh Fruit & Vegetables,Green chilli,Fresh Green Chilli,green-chilli-fresh,Food
 Animal Feed,Yellow corn,Yellow Corn (Feed Maize),yellow-corn-feed,Animal Feed,Feed Grains & Raw Materials,,No,,,
 Animal Feed,Corn grits,Corn Grits (Animal Feed),corn-grits-feed,Animal Feed,Feed Grains & Raw Materials,,No,,,
 Animal Feed,Green millet,Green Millet (Feed Bajra),green-millet-feed,Animal Feed,Feed Grains & Raw Materials,,No,,,
-Animal Feed,Animal millet,Animal Feed Millet,animal-feed-millet,Animal Feed,Feed Grains & Raw Materials,,No,,,
+Animal Feed,Animal millet,Millet (Animal Feed Grade),animal-feed-millet,Animal Feed,Feed Grains & Raw Materials,,No,,,Placeholder for Animal millet; flagged for client confirmation
 Animal Feed,Soya,Soya (Feed Grain / Meal),soya-feed-grain,Animal Feed,Feed Grains & Raw Materials,,No,,soybean-meal,Complementary feed commodity to existing Soybean meal
 Animal Feed,Safflower,Safflower Meal / Seeds,safflower-feed,Animal Feed,Feed Grains & Raw Materials,,No,,,
 Dehydrated Vegetables & fruit,Onion,Dehydrated Onion,dehydrated-onion,Food & Food Ingredients,Dehydrated Fruits & Vegetables,"Minced, Chopped, flakes, kibbled, granules, powdered",No,,,Distinct slug from Fresh Onion

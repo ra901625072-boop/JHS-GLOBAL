@@ -17,9 +17,10 @@ export const productService = {
     if (filters.category) {
       let categoryId = parseInt(filters.category, 10);
       if (isNaN(categoryId)) {
+        const catQuery = filters.category === 'food-ingredients' ? 'food-food-ingredients' : filters.category;
         const foundCat = await Category.findOne({
           where: {
-            [Op.or]: [{ slug: filters.category }, { name: filters.category }],
+            [Op.or]: [{ slug: catQuery }, { slug: filters.category }, { name: filters.category }],
             isActive: true,
           },
         });
@@ -39,8 +40,17 @@ export const productService = {
     if (filters.sub) {
       let subId = parseInt(filters.sub, 10);
       if (isNaN(subId)) {
+        const subSlugClean = filters.sub.replace(/^food-ingredients-|^food-food-ingredients-/, '');
         const foundSub = await Category.findOne({
-          where: { slug: filters.sub, isActive: true },
+          where: {
+            [Op.or]: [
+              { slug: filters.sub },
+              { slug: `food-food-ingredients-${subSlugClean}` },
+              { slug: { [Op.iLike]: `%${subSlugClean}%` } },
+              { name: { [Op.iLike]: `%${subSlugClean.replace(/-/g, ' ')}%` } },
+            ],
+            isActive: true,
+          },
         });
         if (foundSub) {
           subId = foundSub.id;
@@ -119,11 +129,17 @@ export const productService = {
         'incoterms',
         'isFeatured',
         'categoryId',
+        'subCategoryId',
       ],
       include: [
         {
           model: Category,
           as: 'category',
+          attributes: ['id', 'name', 'slug'],
+        },
+        {
+          model: Category,
+          as: 'subCategory',
           attributes: ['id', 'name', 'slug'],
         },
       ],
@@ -166,11 +182,17 @@ export const productService = {
         'moq',
         'incoterms',
         'categoryId',
+        'subCategoryId',
       ],
       include: [
         {
           model: Category,
           as: 'category',
+          attributes: ['id', 'name', 'slug'],
+        },
+        {
+          model: Category,
+          as: 'subCategory',
           attributes: ['id', 'name', 'slug'],
         },
       ],
@@ -247,7 +269,32 @@ export const productService = {
         slug: { [Op.ne]: slug },
         isActive: true,
       },
-      attributes: ['id', 'name', 'slug', 'hsCode', 'shortDescription', 'images', 'packing', 'moq'],
+      attributes: [
+        'id',
+        'name',
+        'slug',
+        'hsCode',
+        'shortDescription',
+        'images',
+        'packing',
+        'moq',
+        'forms',
+        'origin',
+        'categoryId',
+        'subCategoryId',
+      ],
+      include: [
+        {
+          model: Category,
+          as: 'category',
+          attributes: ['id', 'name', 'slug'],
+        },
+        {
+          model: Category,
+          as: 'subCategory',
+          attributes: ['id', 'name', 'slug'],
+        },
+      ],
       limit,
     });
 

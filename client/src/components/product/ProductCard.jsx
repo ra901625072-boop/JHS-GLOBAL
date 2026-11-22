@@ -94,11 +94,18 @@ export const ProductCard = ({ product }) => {
 
         {/* Card Body */}
         <div className="p-5">
-          {(product.category?.name || product.categoryId?.name) && (
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-600 block mb-1">
-              {product.category?.name || product.categoryId?.name}
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-1.5 mb-2">
+            {(product.category?.name || product.categoryId?.name) && (
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded border border-accent-200/50">
+                {product.category?.name || product.categoryId?.name}
+              </span>
+            )}
+            {(product.subCategory?.name || product.subcategory?.name) && (
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-800 bg-primary-50 px-2 py-0.5 rounded border border-primary-200/60">
+                {product.subCategory?.name || product.subcategory?.name}
+              </span>
+            )}
+          </div>
 
           <h3 className="font-serif text-base sm:text-lg font-bold text-neutral-900 group-hover:text-primary-800 transition-colors duration-150 leading-snug line-clamp-2 min-h-[2.75rem] flex items-center">
             <Link to={`/products/${product.slug}`} className="hover:underline">
@@ -109,6 +116,25 @@ export const ProductCard = ({ product }) => {
           <p className="mt-2 text-xs text-neutral-600 line-clamp-2 leading-relaxed">
             {product.shortDescription || 'Manufacturer-grade raw material meeting international specifications.'}
           </p>
+
+          {/* Forms Available Chips */}
+          {Array.isArray(product.forms) && product.forms.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1">
+              {product.forms.slice(0, 3).map((form, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center text-[10px] font-medium bg-neutral-100 text-neutral-700 px-1.5 py-0.5 rounded border border-neutral-200/80"
+                >
+                  {form}
+                </span>
+              ))}
+              {product.forms.length > 3 && (
+                <span className="inline-flex items-center text-[10px] font-medium text-neutral-500 bg-neutral-50 px-1 py-0.5 rounded">
+                  +{product.forms.length - 3}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* Specifications Snapshot */}
           <div className="mt-4 pt-3 border-t border-surface-border space-y-1.5 text-xs text-neutral-600">
@@ -151,10 +177,10 @@ export const ProductCard = ({ product }) => {
           size="sm"
           onClick={() => addItem(product, 1, product.moq?.unit || '20ft FCL')}
           className="w-full flex items-center justify-center gap-1.5 text-xs shadow-none min-h-[44px] lg:min-h-0 lg:h-10 px-2 whitespace-nowrap group/btn"
-          aria-label={`Add ${product.name} to Quote Basket`}
+          aria-label={`Enquire / Request Quote for ${product.name}`}
         >
           <Plus className="w-3.5 h-3.5 shrink-0 group-hover/btn:rotate-90 transition-transform duration-200" />
-          <span>Add to Quote</span>
+          <span>Enquire Now</span>
         </Button>
       </div>
     </article>

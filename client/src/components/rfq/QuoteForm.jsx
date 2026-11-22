@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
   AlertCircle,
@@ -28,6 +28,8 @@ import Button from '../ui/Button';
 export const QuoteForm = () => {
   const { items, clearBasket, updateItemQuantity, removeItem, addItem } = useQuoteBasket();
   const [customItemName, setCustomItemName] = useState('');
+  const [searchParams] = useSearchParams();
+  const prefillProduct = searchParams.get('product');
 
   // AI Quick-Fill State
   const [quickFillOpen, setQuickFillOpen] = useState(false);
@@ -62,6 +64,19 @@ export const QuoteForm = () => {
   const [submissionSuccess, setSubmissionSuccess] = useState(null);
   const [submittedBuyer, setSubmittedBuyer] = useState({ name: '', email: '' });
   const [copiedRef, setCopiedRef] = useState(false);
+
+  // Pre-fill enquiry with product name from URL query parameter
+  useEffect(() => {
+    if (prefillProduct) {
+      setFormData((prev) => ({
+        ...prev,
+        message: prev.message || `Inquiry for product: ${prefillProduct}. Please provide commercial CIF/FOB quote, specifications, and lead time.`,
+      }));
+      if (items.length === 0) {
+        setCustomItemName(prefillProduct);
+      }
+    }
+  }, [prefillProduct, items.length]);
 
   const { mutate: sendRfq, isPending: isSubmitting, error: submitError } = useSubmitRfq({
     onSuccess: (data) => {

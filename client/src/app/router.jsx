@@ -6,6 +6,7 @@ import App from './App';
 const HomePage = lazy(() => import('../pages/Home'));
 const AboutPage = lazy(() => import('../pages/About'));
 const ProductsPage = lazy(() => import('../pages/Products'));
+const SubCategoryPage = lazy(() => import('../pages/SubCategory'));
 const ProductDetailPage = lazy(() => import('../pages/ProductDetail'));
 const QualityPage = lazy(() => import('../pages/Quality'));
 const ExportProcessPage = lazy(() => import('../pages/ExportProcess'));
@@ -83,6 +84,30 @@ export const router = createBrowserRouter([
       {
         path: 'categories',
         element: <Navigate to="/products" replace />,
+      },
+      {
+        path: 'products/food-ingredients/:subCategorySlug',
+        element: (
+          <Suspense fallback={<RouteLoader />}>
+            <SubCategoryPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'products/food-food-ingredients/:subCategorySlug',
+        element: (
+          <Suspense fallback={<RouteLoader />}>
+            <SubCategoryPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'products/:categorySlug/:subCategorySlug',
+        element: (
+          <Suspense fallback={<RouteLoader />}>
+            <SubCategoryPage />
+          </Suspense>
+        ),
       },
       {
         path: 'products/:slug',

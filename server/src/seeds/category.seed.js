@@ -41,7 +41,6 @@ export const categoriesData = [
     subCategories: [
       { name: 'Standardized Botanical Extracts', order: 1 },
       { name: 'Plant Proteins & Hydrocolloids', order: 2 },
-      { name: 'Herbal & Botanical Powders', order: 3 },
     ],
   },
   {
@@ -77,12 +76,13 @@ export const categoriesData = [
         'Bulk container export of Indian spices, Basmati rice, pulses, superfood seeds, dehydrated vegetables, fresh produce, and specialty food ingredients.',
     },
     subCategories: [
-      { name: 'Spices & Seasoning', order: 1 },
-      { name: 'Superfoods', order: 2 },
-      { name: 'Pulses, Grains & Agri Commodities', order: 3 },
-      { name: 'Fresh Fruits & Vegetables', order: 4 },
-      { name: 'Dehydrated Fruits & Vegetables', order: 5 },
-      { name: 'Specialty Food Ingredients', order: 6 },
+      { name: 'Herbal Powder', order: 1 },
+      { name: 'Spices & Seasoning', order: 2 },
+      { name: 'Superfoods', order: 3 },
+      { name: 'Pulses, Grains & Agri Commodities', order: 4 },
+      { name: 'Fresh Fruits & Vegetables', order: 5 },
+      { name: 'Dehydrated Fruits & Vegetables', order: 6 },
+      { name: 'Others', order: 7 },
     ],
   },
 ];
@@ -127,7 +127,26 @@ export const seedCategories = async () => {
     if (catData.subCategories && catData.subCategories.length > 0) {
       for (const sub of catData.subCategories) {
         const subSlug = `${parentSlug}-${createSlug(sub.name)}`;
-        let subCategory = await Category.findOne({ where: { slug: subSlug } });
+        let subCategory = await Category.findOne({
+          where: {
+            [Category.sequelize.Sequelize.Op.or]: [
+              { slug: subSlug },
+              ...(sub.name === 'Herbal Powder'
+                ? [
+                    { slug: 'nutraceutical-raw-materials-herbal-and-botanical-powders' },
+                    { name: 'Herbal & Botanical Powders' },
+                  ]
+                : []),
+              ...(sub.name === 'Others'
+                ? [
+                    { slug: 'food-food-ingredients-specialty-food-ingredients' },
+                    { name: 'Specialty Food Ingredients' },
+                  ]
+                : []),
+            ],
+          },
+        });
+
         if (!subCategory) {
           subCategory = await Category.create({
             name: sub.name,
@@ -142,12 +161,43 @@ export const seedCategories = async () => {
         } else {
           await subCategory.update({
             name: sub.name,
+            slug: subSlug,
+            parentId: parent.id,
             order: sub.order,
+            path: `${parentSlug}/${createSlug(sub.name)}`,
             isActive: true,
           });
+          logger.info(`  Updated sub-group: ${sub.name} under ${parent.name}`);
         }
         categoryMap.set(`${parent.name}::${sub.name}`, subCategory);
         categoryMap.set(sub.name, subCategory);
+        categoryMap.set(subSlug, subCategory);
+
+        // Add robust aliases for mapping and lookups
+        if (sub.name === 'Herbal Powder') {
+          categoryMap.set(`${parent.name}::Herbal & Botanical Powders`, subCategory);
+          categoryMap.set('Herbal & Botanical Powders', subCategory);
+        }
+        if (sub.name === 'Others') {
+          categoryMap.set(`${parent.name}::Specialty Food Ingredients`, subCategory);
+          categoryMap.set('Specialty Food Ingredients', subCategory);
+        }
+        if (sub.name === 'Spices & Seasoning') {
+          categoryMap.set(`${parent.name}::Spices and Seasoning`, subCategory);
+          categoryMap.set('Spices and Seasoning', subCategory);
+        }
+        if (sub.name === 'Fresh Fruits & Vegetables') {
+          categoryMap.set(`${parent.name}::Fresh Fruit & Vegetables`, subCategory);
+          categoryMap.set('Fresh Fruit & Vegetables', subCategory);
+        }
+        if (sub.name === 'Dehydrated Fruits & Vegetables') {
+          categoryMap.set(`${parent.name}::Dehydrated Vegetables & Fruit`, subCategory);
+          categoryMap.set('Dehydrated Vegetables & Fruit', subCategory);
+        }
+        if (sub.name === 'Pulses, Grains & Agri Commodities') {
+          categoryMap.set(`${parent.name}::Pulses, Rice & Agriculture Commodities`, subCategory);
+          categoryMap.set('Pulses, Rice & Agriculture Commodities', subCategory);
+        }
       }
     }
   }
