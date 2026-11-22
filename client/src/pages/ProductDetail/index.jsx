@@ -15,7 +15,6 @@ import {
 import { useProduct, useRelatedProducts } from '../../features/products/hooks';
 import { useQuoteBasket } from '../../features/quoteBasket/context';
 import ProductGallery from '../../components/product/ProductGallery';
-import SpecTable from '../../components/product/SpecTable';
 import ProductCard from '../../components/product/ProductCard';
 import Button from '../../components/ui/Button';
 import Reveal from '../../components/ui/Reveal';
@@ -410,36 +409,8 @@ export const ProductDetailPage = () => {
           </div>
         </div>
 
-        {/* Technical Specifications Section */}
+        {/* Packaging & Container Load Section */}
         <div className="mt-16 pt-12 border-t border-surface-border space-y-12">
-          <Reveal direction="up">
-            <span className="text-xs font-semibold uppercase tracking-widest text-accent-600 block mb-1">
-              Product & Chemical Specifications
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 mb-6">
-              Technical Specification Sheet
-            </h2>
-            <SpecTable specs={product.specs} />
-
-            {/* Regulatory & Trade Compliance Notice */}
-            <div className="mt-4 p-4 rounded-xl border border-neutral-200 bg-neutral-50/80 text-xs text-neutral-600 space-y-1.5">
-              <span className="font-semibold text-neutral-900 flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-primary-800" />
-                <span>Trade & Regulatory Compliance Information</span>
-              </span>
-              <p className="leading-relaxed">
-                {(categoryObj?.slug === 'nutraceutical-raw-materials' || product.categorySlug === 'nutraceutical-raw-materials') ? (
-                  'Regulatory Notice: Sourced strictly as bulk raw material ingredients for dietary supplement, nutraceutical, and functional nutrition manufacturers. Regulatory classification, allowable claims, and maximum dosage levels vary by destination market; importing buyers are responsible for compliance with statutory food and supplement regulations in their destination country.'
-                ) : (categoryObj?.slug === 'animal-feed' || product.categorySlug === 'animal-feed') ? (
-                  'Feed Ingredient Notice: Supplied strictly as commercial livestock, poultry, and aquaculture feed ingredients. Export documentation provided per order with commercial shipping documents.'
-                ) : (
-                  'Technical Notice: Supplied strictly as raw materials and cosmetic ingredients for registered manufacturers. Technical specifications, compliance sheets, and export documentation provided upon formal request.'
-                )}
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Packaging & Container Load Section */}
           <Reveal direction="up" cascade stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="p-6 rounded-xl border border-surface-border bg-surface-card shadow-subtle space-y-4">
               <h3 className="font-serif text-lg font-bold text-neutral-900 flex items-center gap-2">
