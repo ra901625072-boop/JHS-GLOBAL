@@ -41,13 +41,14 @@ export const productService = {
       let subId = parseInt(filters.sub, 10);
       if (isNaN(subId)) {
         const subSlugClean = filters.sub.replace(/^food-ingredients-|^food-food-ingredients-/, '');
+        const cleanPattern = subSlugClean.replace(/-/g, '%');
         const foundSub = await Category.findOne({
           where: {
             [Op.or]: [
               { slug: filters.sub },
               { slug: `food-food-ingredients-${subSlugClean}` },
-              { slug: { [Op.iLike]: `%${subSlugClean}%` } },
-              { name: { [Op.iLike]: `%${subSlugClean.replace(/-/g, ' ')}%` } },
+              { slug: { [Op.iLike]: `%${cleanPattern}%` } },
+              { name: { [Op.iLike]: `%${cleanPattern}%` } },
             ],
             isActive: true,
           },
