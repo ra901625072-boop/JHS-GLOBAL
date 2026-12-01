@@ -83,7 +83,11 @@ export const ProductDetailPage = () => {
 
   if (isLoading) {
     return (
-      <div className="py-16 px-4 max-w-7xl mx-auto space-y-8">
+      <>
+        <Helmet>
+          <title>Loading Product Specification — JHS GLOBAL</title>
+        </Helmet>
+        <div className="py-16 px-4 max-w-7xl mx-auto space-y-8">
         <div className="h-6 w-48 bg-neutral-100 rounded animate-pulse" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div className="h-96 bg-neutral-100 rounded-2xl animate-pulse" />
@@ -94,6 +98,7 @@ export const ProductDetailPage = () => {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -227,7 +232,7 @@ export const ProductDetailPage = () => {
             {/* Quick Metadata Matrix */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-card border border-surface-border text-xs">
               <div>
-                <span className="text-neutral-400 block text-[11px]">Origin:</span>
+                <span className="text-neutral-600 block text-[11px]">Origin:</span>
                 <span className="font-semibold text-neutral-900">
                   {Array.isArray(product.origin) && product.origin.length > 0 && product.origin[0] !== 'India'
                     ? product.origin.join(', ')
@@ -235,32 +240,32 @@ export const ProductDetailPage = () => {
                 </span>
               </div>
               <div>
-                <span className="text-neutral-400 block text-[11px]">Availability:</span>
+                <span className="text-neutral-600 block text-[11px]">Availability:</span>
                 <span className="font-semibold text-neutral-900">{product.availability || 'Year-round'}</span>
               </div>
               {product.shelfLife ? (
                 <div>
-                  <span className="text-neutral-400 block text-[11px]">Shelf Life:</span>
+                  <span className="text-neutral-600 block text-[11px]">Shelf Life:</span>
                   <span className="font-semibold text-neutral-900">{product.shelfLife}</span>
                 </div>
               ) : null}
               {product.leadTime ? (
                 <div>
-                  <span className="text-neutral-400 block text-[11px]">Lead Time:</span>
+                  <span className="text-neutral-600 block text-[11px]">Lead Time:</span>
                   <span className="font-semibold text-neutral-900">{product.leadTime}</span>
                 </div>
               ) : null}
               <div>
-                <span className="text-neutral-400 block text-[11px]">Incoterms 2020:</span>
+                <span className="text-neutral-600 block text-[11px]">Incoterms 2020:</span>
                 <span className="font-semibold text-neutral-900">FOB / CIF / CFR</span>
               </div>
               <div>
-                <span className="text-neutral-400 block text-[11px]">Commercial Terms:</span>
-                <span className="font-semibold text-accent-600">Price on Request</span>
+                <span className="text-neutral-600 block text-[11px]">Commercial Terms:</span>
+                <span className="font-semibold text-accent-700">Price on Request</span>
               </div>
               {Array.isArray(product.forms) && product.forms.length > 0 ? (
                 <div className="col-span-2 sm:col-span-3 pt-2 border-t border-surface-border">
-                  <span className="text-neutral-400 block text-[11px] mb-1.5 font-medium">Available Commercial Forms:</span>
+                  <span className="text-neutral-600 block text-[11px] mb-1.5 font-medium">Available Commercial Forms:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {product.forms.map((form, idx) => (
                       <span

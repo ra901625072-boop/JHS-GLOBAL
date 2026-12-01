@@ -31,10 +31,10 @@ export const Tabs = ({
             <span>{tab.label}</span>
             {tab.count !== undefined && (
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-admin-sm font-mono ${
+                className={`text-[11px] px-1.5 py-0.2 rounded-admin-sm font-sans font-medium tabular-nums ${
                   isActive
                     ? 'bg-[var(--admin-surface-subtle)] text-[var(--admin-text-primary)] font-bold'
-                    : 'bg-[#F1F3F5] text-[var(--admin-text-muted)]'
+                    : 'bg-[#F1F3F5] text-[var(--admin-text-secondary)]'
                 }`}
               >
                 {tab.count}

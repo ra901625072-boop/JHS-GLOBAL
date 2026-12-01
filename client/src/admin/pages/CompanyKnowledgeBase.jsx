@@ -551,7 +551,7 @@ export const CompanyKnowledgeBase = () => {
             <Cpu className="w-5 h-5 text-primary-900" />
           </div>
           <div>
-            <div className="text-xs font-mono uppercase tracking-wider text-primary-900 font-semibold flex items-center space-x-2">
+            <div className="type-eyebrow text-primary-900 flex items-center space-x-2">
               <span>pgvector Embedding Store</span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             </div>

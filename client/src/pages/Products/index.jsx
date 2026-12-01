@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { PackageOpen, ChevronLeft, ChevronRight, AlertCircle, Filter, Search, X } from 'lucide-react';
@@ -23,6 +23,13 @@ export const ProductsPage = () => {
   const [searchQuery, setSearchQuery] = useState(initialQ);
   const [selectedSort, setSelectedSort] = useState(initialSort);
   const [currentPage, setCurrentPage] = useState(initialPage);
+
+  // Keep filter state synced when navigating via Header links or browser history
+  useEffect(() => {
+    setSearchQuery(searchParams.get('q') || '');
+    setSelectedSort(searchParams.get('sort') || '-createdAt');
+    setCurrentPage(parseInt(searchParams.get('page'), 10) || 1);
+  }, [searchParams]);
 
   // Sync state with URL
   const updateQueryParam = (key, value) => {
@@ -101,15 +108,15 @@ export const ProductsPage = () => {
       <PageHeader
         eyebrow="International Digital Catalogue"
         title="Export Raw Materials, Active Ingredients & Animal Feed"
-        description="Explore manufacturer-grade export lines across 3 divisions with full HS classification, container loading parameters, and lot-by-lot batch analysis specs. All quotes issued on formal proforma terms."
+        description={`Explore manufacturer-grade export lines across ${categories.length > 0 ? categories.length : 4} divisions with full HS classification, container loading parameters, and lot-by-lot batch analysis specs. All quotes issued on formal proforma terms.`}
       />
 
       {/* Main Content Area */}
       <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Filter Sidebar (Desktop Sticky until footer) */}
+          {/* Filter Sidebar (Desktop Sticky) */}
           <div className="hidden lg:block lg:col-span-1">
-            <div className="sticky top-28 xl:top-32 max-h-[calc(100vh-8.5rem)] overflow-y-auto no-scrollbar">
+            <aside className="sticky top-28 xl:top-32" aria-label="Catalogue filters">
               <ProductFilters
                 categories={categories}
                 selectedCategory={selectedCategory}
@@ -121,7 +128,7 @@ export const ProductsPage = () => {
                 onResetFilters={handleResetFilters}
                 totalResults={meta.total}
               />
-            </div>
+            </aside>
           </div>
 
           {/* Product Grid Area */}

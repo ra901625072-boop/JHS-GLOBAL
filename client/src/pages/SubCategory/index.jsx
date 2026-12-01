@@ -272,7 +272,7 @@ export const SubCategoryPage = () => {
               <div>
                 <label
                   htmlFor="sub-search"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5"
+                  className="block type-label-eyebrow text-neutral-600 mb-1.5"
                 >
                   Search in {currentSubMeta.name}
                 </label>
@@ -301,7 +301,7 @@ export const SubCategoryPage = () => {
               {/* Form Chips (where available) */}
               {currentSubMeta.forms && currentSubMeta.forms.length > 0 && (
                 <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+                  <span className="block type-label-eyebrow text-neutral-600 mb-2">
                     Available Forms
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -338,7 +338,7 @@ export const SubCategoryPage = () => {
               <div>
                 <label
                   htmlFor="sub-sort"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5"
+                  className="block type-label-eyebrow text-neutral-600 mb-1.5"
                 >
                   Sort Order
                 </label>
@@ -355,7 +355,7 @@ export const SubCategoryPage = () => {
               </div>
 
               {/* Quality & Packing Assurance */}
-              <div className="pt-3 border-t border-surface-border text-[11px] text-neutral-500 space-y-2">
+              <div className="pt-3 border-t border-surface-border type-caption text-neutral-600 space-y-2">
                 <div className="flex items-start gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-accent-600 shrink-0 mt-0.5" />
                   <span>Direct origin procurement across India's key growing belts.</span>
@@ -369,7 +369,7 @@ export const SubCategoryPage = () => {
           </aside>
 
           {/* Product Grid Area */}
-          <main className="lg:col-span-3 space-y-6">
+          <div className="lg:col-span-3 space-y-6">
             {/* Mobile Filter & Search Bar */}
             <div className="lg:hidden space-y-3">
               <div className="flex items-center gap-2">
@@ -557,7 +557,7 @@ export const SubCategoryPage = () => {
                 ))}
               </div>
             )}
-          </main>
+          </div>
         </div>
 
         {/* Unlisted Sourcing Banner */}

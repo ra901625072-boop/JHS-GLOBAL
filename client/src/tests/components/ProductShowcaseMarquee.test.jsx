@@ -60,8 +60,8 @@ describe('UI Component: ProductShowcaseMarquee Suite', () => {
     const castorImg = castorLink.querySelector('img');
     expect(castorImg).toBeInTheDocument();
     expect(castorImg).toHaveAttribute('src', '/images/products/castor-oil-and-derivatives.webp');
-    expect(castorImg).toHaveAttribute('width', '88');
-    expect(castorImg).toHaveAttribute('height', '88');
+    expect(castorImg).toHaveAttribute('width', '96');
+    expect(castorImg).toHaveAttribute('height', '96');
     expect(castorImg.className).toContain('rounded-full');
   });
 

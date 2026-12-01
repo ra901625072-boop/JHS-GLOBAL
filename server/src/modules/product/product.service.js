@@ -216,7 +216,7 @@ export const productService = {
         {
           model: Category,
           as: 'category',
-          attributes: ['id', 'name', 'slug', 'description', 'hsChapter'],
+          attributes: ['id', 'name', 'slug', 'description'],
         },
         {
           model: Category,

@@ -85,7 +85,7 @@ export const ProductCard = ({ product }) => {
               </span>
             ) : null}
             {product.isFeatured && (
-              <span className="text-[10px] font-semibold bg-accent-500 text-white px-2 py-0.5 rounded shadow-sm">
+              <span className="text-[11px] font-semibold bg-accent-700 text-white px-2.5 py-0.5 rounded shadow-sm">
                 Export Grade
               </span>
             )}
@@ -96,12 +96,12 @@ export const ProductCard = ({ product }) => {
         <div className="p-5">
           <div className="flex flex-wrap items-center gap-1.5 mb-2">
             {(product.category?.name || product.categoryId?.name) && (
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded border border-accent-200/50">
+              <span className="type-label-eyebrow text-[10px] text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded border border-accent-200/50">
                 {product.category?.name || product.categoryId?.name}
               </span>
             )}
             {(product.subCategory?.name || product.subcategory?.name) && (
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-800 bg-primary-50 px-2 py-0.5 rounded border border-primary-200/60">
+              <span className="type-label-eyebrow text-[10px] text-primary-800 bg-primary-50 px-2 py-0.5 rounded border border-primary-200/60">
                 {product.subCategory?.name || product.subcategory?.name}
               </span>
             )}
@@ -113,7 +113,7 @@ export const ProductCard = ({ product }) => {
             </Link>
           </h3>
 
-          <p className="mt-2 text-xs text-neutral-600 line-clamp-2 leading-relaxed">
+          <p className="mt-2 type-subtext text-neutral-600 line-clamp-2">
             {product.shortDescription || 'Manufacturer-grade raw material meeting international specifications.'}
           </p>
 
@@ -137,25 +137,25 @@ export const ProductCard = ({ product }) => {
           )}
 
           {/* Specifications Snapshot */}
-          <div className="mt-4 pt-3 border-t border-surface-border space-y-1.5 text-xs text-neutral-600">
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-neutral-500 shrink-0 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+          <div className="mt-4 pt-3 border-t border-surface-border space-y-1.5 type-caption text-neutral-600">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-neutral-600 shrink-0 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
                 <span>Origin:</span>
               </span>
-              <span className="font-medium text-neutral-800 text-right truncate max-w-[170px]" title={originText}>
+              <span className="font-medium text-neutral-800 text-right truncate min-w-0" title={originText}>
                 {originText}
               </span>
             </div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-neutral-500 shrink-0">MOQ:</span>
-              <span className="font-medium text-neutral-800 text-right truncate max-w-[170px]" title={moqText}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-neutral-600 shrink-0">MOQ:</span>
+              <span className="font-medium text-neutral-800 text-right truncate min-w-0" title={moqText}>
                 {moqText}
               </span>
             </div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-neutral-500 shrink-0">Packing:</span>
-              <span className="font-medium text-neutral-800 text-right truncate max-w-[170px]" title={packingText}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-neutral-600 shrink-0">Packing:</span>
+              <span className="font-medium text-neutral-800 text-right truncate min-w-0" title={packingText}>
                 {packingText}
               </span>
             </div>

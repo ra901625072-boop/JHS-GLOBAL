@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag, ShieldCheck, ArrowRight, Clock, ChevronDown } from 'lucide-react';
 import { useQuoteBasket } from '../../features/quoteBasket/context';
@@ -8,17 +8,31 @@ import MobileMenuDrawer from './MobileMenuDrawer';
 export const Header = () => {
   const queryClient = useSafeQueryClient();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsMenuOpen, setProductsMenuOpen] = useState(false);
+  const productsMenuRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [badgeBump, setBadgeBump] = useState(false);
   const { totalItemCount, setIsDrawerOpen } = useQuoteBasket();
   const location = useLocation();
+  const activeCategorySlug = new URLSearchParams(location.search).get('category') || '';
 
   const brandName = import.meta.env.VITE_BRAND_NAME || 'JHS GLOBAL';
 
-  // Automatically close mobile menu on route changes
+  const closeProductsMenu = () => {
+    setProductsMenuOpen(false);
+    if (
+      document.activeElement &&
+      productsMenuRef.current?.contains(document.activeElement)
+    ) {
+      document.activeElement.blur();
+    }
+  };
+
+  // Automatically close menus on route or category query changes
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+    setProductsMenuOpen(false);
+  }, [location.pathname, location.search]);
 
   // Track scroll position to subtly adjust header elevation and backdrop blur
   useEffect(() => {
@@ -60,31 +74,31 @@ export const Header = () => {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 transform-gpu ${
         isScrolled
-          ? 'bg-white/98 backdrop-blur-md border-b border-neutral-200/90 shadow-card'
+          ? 'bg-white/95 backdrop-blur-md border-b border-neutral-200/90 shadow-card'
           : 'bg-white backdrop-blur-sm border-b border-neutral-200/60 shadow-subtle'
       }`}
       style={{ transitionTimingFunction: 'var(--ease-standard)' }}
     >
       {/* Top Utility / Trust Bar */}
-      <div className="bg-primary-950 text-white text-[11px] xl:text-xs py-1.5 px-4 hidden sm:block border-b border-primary-900/60">
-        <div className="max-w-7xl mx-auto flex justify-between items-center tracking-normal">
-          <div className="flex items-center gap-3 xl:gap-4">
+      <div className="bg-primary-950 text-white text-[10.5px] xl:text-xs py-1.5 px-4 hidden sm:block border-b border-primary-900/60">
+        <div className="max-w-7xl mx-auto flex justify-between items-center gap-3 tracking-normal">
+          <div className="flex items-center gap-2.5 xl:gap-4 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-accent-400 font-semibold whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>FSSAI • APEDA • FIEO • Spices Board Certified Exporter</span>
             </span>
-            <span className="text-primary-700 select-none">•</span>
-            <span className="text-neutral-300 whitespace-nowrap">
+            <span className="text-primary-400 select-none hidden xl:inline">•</span>
+            <span className="text-neutral-300 whitespace-nowrap hidden xl:inline">
               Complete Indian Supply Chain Management
             </span>
           </div>
-          <div className="flex items-center gap-3 xl:gap-4 text-neutral-300">
+          <div className="flex items-center gap-2.5 xl:gap-4 text-neutral-300 shrink-0">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <Clock className="w-3.5 h-3.5 text-accent-400 shrink-0" />
               <span>Guaranteed 48h RFQ Turnaround</span>
             </span>
-            <span className="text-primary-700 select-none">•</span>
-            <span className="text-accent-400 font-medium whitespace-nowrap">
+            <span className="text-primary-400 select-none hidden lg:inline">•</span>
+            <span className="text-accent-400 font-medium whitespace-nowrap hidden lg:inline">
               Multi-Commodity Export Sourcing
             </span>
           </div>
@@ -92,8 +106,8 @@ export const Header = () => {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20 gap-4 xl:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20 gap-2 xl:gap-8">
           {/* Brand Logo & Wordmark */}
           <Link
             to="/"
@@ -112,25 +126,47 @@ export const Header = () => {
               <span className="font-serif font-bold text-lg sm:text-xl text-neutral-900 tracking-tight leading-none whitespace-nowrap group-hover:text-primary-900 transition-colors duration-150">
                 {brandName}
               </span>
-              <span className="text-[9px] xl:text-[10px] uppercase tracking-[0.22em] text-[#b8860b] font-sans font-semibold whitespace-nowrap mt-1 leading-none">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-accent-700 font-sans font-semibold whitespace-nowrap mt-1 leading-none">
                 INDIA • TO THE WORLD
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav Links (Home, About Us, Products, Quality, Process, FAQ, Contact) */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-6 2xl:gap-8">
             {navLinks.map((link) => {
               if (link.name === 'Products') {
                 return (
-                  <div key={link.name} className="relative group/nav">
+                  <div
+                    key={link.name}
+                    ref={productsMenuRef}
+                    className="relative"
+                    onMouseEnter={() => setProductsMenuOpen(true)}
+                    onMouseLeave={() => setProductsMenuOpen(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') {
+                        closeProductsMenu();
+                      }
+                    }}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setProductsMenuOpen(false);
+                      }
+                    }}
+                  >
                     <NavLink
                       to={link.path}
                       end={link.end}
+                      onClick={closeProductsMenu}
                       onPointerEnter={() => prefetchRouteData(link.path, queryClient)}
-                      onFocus={() => prefetchRouteData(link.path, queryClient)}
+                      onFocus={() => {
+                        prefetchRouteData(link.path, queryClient);
+                        setProductsMenuOpen(true);
+                      }}
+                      aria-expanded={productsMenuOpen}
+                      aria-haspopup="true"
                       className={({ isActive }) =>
-                        `relative py-2 text-sm xl:text-[15px] transition-colors duration-150 whitespace-nowrap inline-flex items-center gap-1 group font-medium ${
+                        `relative py-2 text-[13px] xl:text-[15px] transition-colors duration-150 whitespace-nowrap inline-flex items-center gap-1 group font-medium ${
                           isActive
                             ? 'text-primary-950 font-semibold'
                             : 'text-neutral-700 hover:text-primary-900'
@@ -140,7 +176,11 @@ export const Header = () => {
                       {({ isActive }) => (
                         <>
                           <span>{link.name}</span>
-                          <ChevronDown className="w-3.5 h-3.5 text-neutral-400 group-hover/nav:rotate-180 transition-transform duration-200" />
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${
+                              productsMenuOpen ? 'rotate-180 text-primary-900' : ''
+                            }`}
+                          />
                           {isActive && (
                             <span
                               className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-7 h-[2.5px] bg-[#c59b27] rounded-full animate-in fade-in zoom-in-75 duration-200"
@@ -152,57 +192,102 @@ export const Header = () => {
                     </NavLink>
 
                     {/* Rich Category Dropdown */}
-                    <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible focus-within:opacity-100 focus-within:visible transition-all duration-200 transform-gpu z-50">
-                      <div className="w-72 bg-white rounded-xl border border-neutral-200 shadow-xl p-3 space-y-1">
-                        <div className="text-[10px] uppercase tracking-wider font-semibold text-neutral-400 px-3 py-1 font-mono">
+                    <div
+                      className={`absolute top-full left-0 pt-2 transition-all duration-200 transform-gpu z-50 ${
+                        productsMenuOpen
+                          ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                          : 'opacity-0 invisible -translate-y-1 pointer-events-none'
+                      }`}
+                    >
+                      <div className="w-80 bg-white rounded-xl border border-neutral-200 shadow-xl p-3 space-y-1">
+                        <div className="type-label-eyebrow text-neutral-600 px-3.5 py-1.5">
                           Export Divisions
                         </div>
                         <Link
                           to="/products?category=food-food-ingredients"
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-50 hover:text-primary-900 group/item transition-colors"
+                          onClick={closeProductsMenu}
+                          className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors group/item ${
+                            activeCategorySlug === 'food-food-ingredients'
+                              ? 'bg-primary-50 text-primary-900'
+                              : 'text-neutral-800 hover:bg-neutral-50 hover:text-primary-900'
+                          }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-accent-500" />
-                            <span>Food & Food Ingredients</span>
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                                activeCategorySlug === 'food-food-ingredients'
+                                  ? 'bg-accent-500'
+                                  : 'bg-neutral-300 group-hover/item:bg-accent-500'
+                              }`}
+                            />
+                            <span className="leading-snug">Food & Food Ingredients</span>
                           </div>
-                          <span className="text-[10px] font-mono text-neutral-400 group-hover/item:text-primary-800">
+                          <span className="type-meta text-neutral-600 group-hover/item:text-primary-800 shrink-0">
                             7 Subs
                           </span>
                         </Link>
                         <Link
                           to="/products?category=personal-care-raw-materials"
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-50 hover:text-primary-900 group/item transition-colors"
+                          onClick={closeProductsMenu}
+                          className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors group/item ${
+                            activeCategorySlug === 'personal-care-raw-materials'
+                              ? 'bg-primary-50 text-primary-900'
+                              : 'text-neutral-800 hover:bg-neutral-50 hover:text-primary-900'
+                          }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-neutral-300" />
-                            <span>Personal Care Raw Materials</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-neutral-400">Ch. 33</span>
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                              activeCategorySlug === 'personal-care-raw-materials'
+                                ? 'bg-accent-500'
+                                : 'bg-neutral-300 group-hover/item:bg-accent-500'
+                            }`}
+                          />
+                          <span className="leading-snug">Personal Care Raw Materials</span>
                         </Link>
                         <Link
                           to="/products?category=nutraceutical-raw-materials"
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-50 hover:text-primary-900 group/item transition-colors"
+                          onClick={closeProductsMenu}
+                          className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors group/item ${
+                            activeCategorySlug === 'nutraceutical-raw-materials'
+                              ? 'bg-primary-50 text-primary-900'
+                              : 'text-neutral-800 hover:bg-neutral-50 hover:text-primary-900'
+                          }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-neutral-300" />
-                            <span>Nutraceutical Raw Materials</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-neutral-400">Ch. 13</span>
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                              activeCategorySlug === 'nutraceutical-raw-materials'
+                                ? 'bg-accent-500'
+                                : 'bg-neutral-300 group-hover/item:bg-accent-500'
+                            }`}
+                          />
+                          <span className="leading-snug">Nutraceutical Raw Materials</span>
                         </Link>
                         <Link
                           to="/products?category=animal-feed"
-                          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-neutral-800 hover:bg-neutral-50 hover:text-primary-900 group/item transition-colors"
+                          onClick={closeProductsMenu}
+                          className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors group/item ${
+                            activeCategorySlug === 'animal-feed'
+                              ? 'bg-primary-50 text-primary-900'
+                              : 'text-neutral-800 hover:bg-neutral-50 hover:text-primary-900'
+                          }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-neutral-300" />
-                            <span>Animal Feed & Meals</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-neutral-400">Ch. 23</span>
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                              activeCategorySlug === 'animal-feed'
+                                ? 'bg-accent-500'
+                                : 'bg-neutral-300 group-hover/item:bg-accent-500'
+                            }`}
+                          />
+                          <span className="leading-snug">Animal Feed & Meals</span>
                         </Link>
-                        <div className="pt-2 mt-1 border-t border-neutral-100 flex items-center justify-between px-3 py-1 text-[11px]">
-                          <Link to="/products" className="text-primary-800 font-semibold hover:underline flex items-center gap-1">
+                        <div className="pt-2 mt-1 border-t border-neutral-100 flex items-center justify-between px-3.5 py-1.5 text-xs">
+                          <Link
+                            to="/products"
+                            onClick={closeProductsMenu}
+                            className="text-primary-800 font-semibold hover:underline flex items-center gap-1.5"
+                          >
                             <span>Browse All 115+ Commodities</span>
-                            <ArrowRight className="w-3 h-3" />
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       </div>
@@ -219,7 +304,7 @@ export const Header = () => {
                   onPointerEnter={() => prefetchRouteData(link.path, queryClient)}
                   onFocus={() => prefetchRouteData(link.path, queryClient)}
                   className={({ isActive }) =>
-                    `relative py-2 text-sm xl:text-[15px] transition-colors duration-150 whitespace-nowrap inline-flex flex-col items-center group font-medium ${
+                    `relative py-2 text-[13px] xl:text-[15px] transition-colors duration-150 whitespace-nowrap inline-flex flex-col items-center group font-medium ${
                       isActive
                         ? 'text-primary-950 font-semibold'
                         : 'text-neutral-700 hover:text-primary-900'
@@ -248,7 +333,7 @@ export const Header = () => {
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="relative p-2.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 active:scale-[0.96] text-neutral-700 hover:text-primary-800 transition-all duration-150 shadow-2xs focus:ring-2 focus:ring-primary-800 focus:outline-none flex items-center justify-center shrink-0 min-h-[42px] min-w-[42px]"
+              className="relative p-2.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 active:scale-[0.96] text-neutral-700 hover:text-primary-800 transition-all duration-150 shadow-2xs focus:ring-2 focus:ring-primary-800 focus:outline-none flex items-center justify-center shrink-0 min-h-[44px] min-w-[44px]"
               aria-label={`View Quote Basket (${totalItemCount} items)`}
             >
               <ShoppingBag className="w-4 h-4 xl:w-5 xl:h-5 transition-transform duration-150 group-hover:scale-105" />
@@ -268,7 +353,7 @@ export const Header = () => {
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0e3b2e] hover:bg-[#092b21] active:scale-[0.98] transform-gpu text-white text-xs xl:text-sm font-semibold shadow-sm hover:shadow transition-all duration-150 whitespace-nowrap shrink-0 group focus:outline-none focus:ring-2 focus:ring-primary-800 focus:ring-offset-2"
+              className="hidden sm:inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 min-h-[44px] rounded-lg bg-[#0e3b2e] hover:bg-[#092b21] active:scale-[0.98] transform-gpu text-white text-xs xl:text-sm font-semibold shadow-sm hover:shadow transition-all duration-150 whitespace-nowrap shrink-0 group focus:outline-none focus:ring-2 focus:ring-primary-800 focus:ring-offset-2"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />

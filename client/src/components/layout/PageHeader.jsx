@@ -97,7 +97,7 @@ export const PageHeader = ({
           {badge ? (
             <div className="page-header-eyebrow mb-3">{badge}</div>
           ) : eyebrow ? (
-            <span className="page-header-eyebrow text-xs font-semibold uppercase tracking-widest text-accent-400 block mb-2.5">
+            <span className="page-header-eyebrow type-eyebrow text-accent-400 block mb-2.5">
               {eyebrow}
             </span>
           ) : null}

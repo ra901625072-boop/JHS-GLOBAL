@@ -386,7 +386,7 @@ export const SampleRequestPage = () => {
                   <div key={idx} className="flex items-center justify-between p-3 border border-surface-border rounded-lg bg-white">
                     <span className="text-xs font-medium text-neutral-900">{p.productName}</span>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-neutral-500 font-mono">{p.qty}</span>
+                      <span className="type-meta text-neutral-600">{p.qty}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveSampleItem(idx)}

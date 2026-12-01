@@ -188,6 +188,8 @@ export const WorldTradeMap = () => {
   const [isPaused, setIsPaused] = useState(false);
 
   const trackRef = useRef(null);
+  const setWidthRef = useRef(0);
+  const isTrackVisibleRef = useRef(false);
   const isInteractingRef = useRef(false);
   const resumeTimeoutRef = useRef(null);
   const animationFrameRef = useRef(null);
@@ -223,7 +225,7 @@ export const WorldTradeMap = () => {
   const handleScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const setWidth = el.scrollWidth / 3;
+    const setWidth = setWidthRef.current || el.scrollWidth / 3;
     if (setWidth <= 0) return;
 
     // Wrap seamlessly forward or backward
@@ -283,23 +285,40 @@ export const WorldTradeMap = () => {
     scheduleResume();
   }, [startInteraction, scheduleResume]);
 
-  // Ultra-calm auto-scroll animation loop (slow speed ~22px/second)
+  // Ultra-calm auto-scroll animation loop (slow speed ~22px/second, mobile/tablet <1024px only)
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
 
-    // Respect user motion preferences
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) return;
+    // Respect user motion preferences and skip entirely on desktop (>=1024px) where mobile track is hidden
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(max-width: 1023px)');
+    if (reducedMotionQuery.matches || !mobileQuery.matches) return;
 
-    // Center scroll position on middle set on initial render
+    const updateDimensions = () => {
+      if (!trackRef.current) return;
+      isTrackVisibleRef.current = mobileQuery.matches && trackRef.current.offsetParent !== null;
+      setWidthRef.current = trackRef.current.scrollWidth / 3;
+    };
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        requestAnimationFrame(updateDimensions);
+      });
+      resizeObserver.observe(el);
+    }
+
+    // Center scroll position on middle set after first paint
     const initTimer = setTimeout(() => {
-      if (el && el.scrollWidth > 0 && el.scrollLeft === 0) {
-        el.scrollLeft = el.scrollWidth / 3;
+      updateDimensions();
+      if (el && setWidthRef.current > 0 && el.scrollLeft === 0) {
+        el.scrollLeft = setWidthRef.current;
       }
     }, 150);
 
     const SPEED_PX_PER_SEC = 22; // Slow, calm reading velocity
+    let virtualScrollLeft = null;
 
     const animate = (timestamp) => {
       if (!lastTimestampRef.current) {
@@ -308,18 +327,22 @@ export const WorldTradeMap = () => {
       const delta = (timestamp - lastTimestampRef.current) / 1000;
       lastTimestampRef.current = timestamp;
 
-      // Only run auto-scroll if visible and user is not interacting
-      if (!isInteractingRef.current && el && el.offsetWidth > 0) {
-        const setWidth = el.scrollWidth / 3;
-        if (setWidth > 0) {
-          el.scrollLeft += delta * SPEED_PX_PER_SEC;
-
-          if (el.scrollLeft >= setWidth * 2) {
-            el.scrollLeft -= setWidth;
-          } else if (el.scrollLeft <= 10) {
-            el.scrollLeft += setWidth;
-          }
+      // Only run auto-scroll if visible (cached via ResizeObserver) and user is not interacting
+      const setWidth = setWidthRef.current;
+      if (!isInteractingRef.current && el && isTrackVisibleRef.current && setWidth > 0) {
+        if (virtualScrollLeft === null) {
+          virtualScrollLeft = el.scrollLeft;
         }
+        virtualScrollLeft += delta * SPEED_PX_PER_SEC;
+
+        if (virtualScrollLeft >= setWidth * 2) {
+          virtualScrollLeft -= setWidth;
+        } else if (virtualScrollLeft <= 10) {
+          virtualScrollLeft += setWidth;
+        }
+        el.scrollLeft = virtualScrollLeft;
+      } else {
+        virtualScrollLeft = null;
       }
 
       animationFrameRef.current = requestAnimationFrame(animate);
@@ -329,6 +352,7 @@ export const WorldTradeMap = () => {
 
     return () => {
       clearTimeout(initTimer);
+      if (resizeObserver) resizeObserver.disconnect();
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
@@ -342,19 +366,19 @@ export const WorldTradeMap = () => {
     <>
       {/* Mobile: Interactive Bidirectional Auto-Scrolling Shipping Corridors (<1024px) */}
       <div className="lg:hidden w-full select-none py-2 space-y-3">
-        <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-bold text-accent-300 uppercase tracking-wider">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="text-[11px] sm:text-xs font-bold text-accent-300 uppercase tracking-wider leading-tight">
               Global Shipping Corridors
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Live Auto-Scroll / Paused Status Indicator */}
-            <span className="inline-flex items-center gap-1.5 text-[9px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-800/60 transition-colors">
+            <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium text-emerald-300 bg-emerald-950/90 px-2.5 py-1 rounded-full border border-emerald-800/60 transition-colors whitespace-nowrap shrink-0">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                   isPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-ping'
                 }`}
               />
@@ -367,17 +391,17 @@ export const WorldTradeMap = () => {
                 type="button"
                 onClick={() => nudge(-1)}
                 aria-label="Scroll corridor backward"
-                className="w-6 h-6 flex items-center justify-center rounded bg-primary-900/90 border border-primary-700/70 text-neutral-300 hover:text-white hover:border-accent-400 active:scale-95 transition-all"
+                className="w-11 h-11 flex items-center justify-center rounded-lg bg-primary-900/90 border border-primary-700/70 text-neutral-300 hover:text-white hover:border-accent-400 active:scale-95 transition-all"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => nudge(1)}
                 aria-label="Scroll corridor forward"
-                className="w-6 h-6 flex items-center justify-center rounded bg-primary-900/90 border border-primary-700/70 text-neutral-300 hover:text-white hover:border-accent-400 active:scale-95 transition-all"
+                className="w-11 h-11 flex items-center justify-center rounded-lg bg-primary-900/90 border border-primary-700/70 text-neutral-300 hover:text-white hover:border-accent-400 active:scale-95 transition-all"
               >
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -428,12 +452,16 @@ export const WorldTradeMap = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-lg leading-none shrink-0">{port.flag}</span>
-                        <h4 className="text-xs font-bold text-white leading-tight truncate">{port.name}</h4>
+                        <span className="px-1.5 py-0.5 rounded bg-primary-800 border border-accent-500/30 text-[10px] font-mono font-bold text-accent-300 shrink-0">
+                          {port.code.slice(0, 2)}
+                        </span>
+                        <p className="text-xs font-bold text-white leading-tight truncate">{port.name}</p>
                       </div>
-                      <p className="text-[10px] text-neutral-400 mt-1 font-mono truncate">{port.code} • {port.country}</p>
+                      <p className="type-caption text-neutral-300 mt-1 truncate">
+                        <span className="font-mono text-neutral-200">{port.code}</span> • {port.country}
+                      </p>
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-700/50 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="type-meta font-semibold text-emerald-300 bg-emerald-950/90 border border-emerald-700/50 px-2 py-0.5 rounded-full shrink-0">
                       {port.transit}
                     </span>
                   </div>
@@ -515,53 +543,50 @@ export const WorldTradeMap = () => {
             </filter>
           </defs>
 
-          {/* Maritime Flow Animation Keyframes & Radiating Radar Wave Styling */}
+          {/* Composited Maritime & Radar Wave Keyframes */}
           <style>
             {`
-              @keyframes maritimeFlowAnim {
-                from { stroke-dashoffset: 96; }
-                to { stroke-dashoffset: 0; }
+              @keyframes maritimePulse {
+                0%, 100% { opacity: 0.65; }
+                50% { opacity: 1; }
               }
               .maritime-flow {
-                animation: maritimeFlowAnim 2.0s linear infinite;
+                animation: maritimePulse 3.2s ease-in-out infinite;
+                will-change: opacity;
               }
               .maritime-flow-active {
-                animation: maritimeFlowAnim 1.0s linear infinite;
+                animation: maritimePulse 1.4s ease-in-out infinite;
+                will-change: opacity;
               }
-              @keyframes radarExpand {
-                0% {
-                  r: 12px;
-                  opacity: 0.85;
-                  stroke-width: 1.6px;
-                }
-                60% {
-                  opacity: 0.4;
-                }
-                100% {
-                  r: 48px;
-                  opacity: 0;
-                  stroke-width: 0.4px;
-                }
+              @keyframes radarPulse {
+                0%, 100% { opacity: 0.75; }
+                50% { opacity: 0.15; }
               }
               .radar-ring-1 {
-                animation: radarExpand 3.2s cubic-bezier(0.2, 0.8, 0.35, 1) infinite;
+                animation: radarPulse 3.2s ease-in-out infinite;
+                will-change: opacity;
               }
               .radar-ring-2 {
-                animation: radarExpand 3.2s cubic-bezier(0.2, 0.8, 0.35, 1) infinite;
+                animation: radarPulse 3.2s ease-in-out infinite;
                 animation-delay: 1.6s;
+                will-change: opacity;
               }
               @keyframes portBeacon {
-                0%, 100% {
-                  transform: scale(1);
-                  opacity: 0.4;
-                }
-                50% {
-                  transform: scale(1.4);
-                  opacity: 0.85;
-                }
+                0%, 100% { opacity: 0.35; }
+                50% { opacity: 0.9; }
               }
               .port-beacon {
                 animation: portBeacon 2.6s ease-in-out infinite;
+                will-change: opacity;
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .maritime-flow,
+                .maritime-flow-active,
+                .radar-ring-1,
+                .radar-ring-2,
+                .port-beacon {
+                  animation: none !important;
+                }
               }
             `}
           </style>
@@ -660,10 +685,12 @@ export const WorldTradeMap = () => {
 
           {/* CENTRAL ORIGIN BEACON: INDIA (Gateway Ports) */}
           <g className="origin-hub-layer select-none">
-            {/* Concentric Radiating Radar Waves */}
+            {/* Concentric Radiating Radar Rings */}
             <circle
               cx={origin.x}
               cy={origin.y}
+              r={20}
+              strokeWidth={1.2}
               className="radar-ring-1"
               fill="none"
               stroke="#D2B684"
@@ -671,6 +698,8 @@ export const WorldTradeMap = () => {
             <circle
               cx={origin.x}
               cy={origin.y}
+              r={34}
+              strokeWidth={1}
               className="radar-ring-2"
               fill="none"
               stroke="#D2B684"
@@ -781,9 +810,9 @@ export const WorldTradeMap = () => {
                 filter="url(#corridorGlow)"
               />
 
-              {/* Country Flag & Port Name */}
+              {/* Country Code & Port Name */}
               <text x="-98" y="22" fill="#FFFFFF" fontSize="12" fontWeight="bold" fontFamily="sans-serif">
-                {activePort.flag} {activePort.name}
+                {activePort.name}
               </text>
 
               {/* Port Code & Country */}

@@ -22,7 +22,7 @@ export const WhatsAppButton = () => {
       >
         <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
         <span className="whitespace-nowrap">Chat with Export Desk</span>
-        <span className="text-[10px] text-neutral-400 font-mono">| Instant</span>
+        <span className="type-caption text-neutral-300">| Instant</span>
       </div>
 
       {/* Floating Action Button */}
@@ -31,7 +31,7 @@ export const WhatsAppButton = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat directly on WhatsApp with JHS GLOBAL Export Desk"
-        className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] active:bg-[#1DA851] text-white flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(37,211,102,0.45),0_4px_10px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_14px_30px_-5px_rgba(37,211,102,0.55),0_6px_12px_-2px_rgba(0,0,0,0.15)] hover:scale-108 active:scale-95 transform-gpu transition-all duration-200 min-h-[48px] min-w-[48px] focus:outline-none focus:ring-3 focus:ring-[#25D366] focus:ring-offset-2 ring-offset-white"
+        className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] active:bg-[#1DA851] text-white flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(37,211,102,0.45),0_4px_10px_-2px_rgba(0,0,0,0.1)] hover:shadow-[0_14px_30px_-5px_rgba(37,211,102,0.55),0_6px_12px_-2px_rgba(0,0,0,0.15)] hover:scale-105 active:scale-95 transform-gpu transition-all duration-200 min-h-[48px] min-w-[48px] focus:outline-none focus:ring-4 focus:ring-[#25D366] focus:ring-offset-2 ring-offset-white"
       >
         {/* Subtle Ambient Pulse Ring */}
         <span

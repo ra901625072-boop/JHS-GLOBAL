@@ -180,7 +180,7 @@ export const AboutPage = ({ isLoading = false, isError = false, onRetry }) => {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-bold text-primary-900 bg-primary-50 w-12 h-12 rounded-xl flex items-center justify-center border border-primary-200 group-hover:bg-primary-900 group-hover:text-accent-400 group-hover:border-primary-900 transition-all duration-300 shadow-xs">
+                    <span className="font-serif text-2xl font-bold text-primary-900 bg-primary-50 w-12 h-12 rounded-xl flex items-center justify-center border border-primary-200 group-hover:bg-primary-900 group-hover:text-accent-400 group-hover:border-primary-900 transition-all duration-300 shadow-xs">
                       {pillar.num}
                     </span>
                     <div className="flex items-center gap-2">
@@ -389,7 +389,7 @@ export const AboutPage = ({ isLoading = false, isError = false, onRetry }) => {
                     key={vIdx}
                     className="p-4 rounded-xl bg-surface-subtle border border-surface-border/90 flex flex-col justify-between space-y-2 hover:border-primary-700/40 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    <span className="font-mono text-xs font-bold text-primary-900 bg-primary-50 px-2 py-0.5 rounded border border-primary-200 inline-block w-fit">
+                    <span className="type-label-eyebrow text-primary-900 bg-primary-50 px-2.5 py-0.5 rounded border border-primary-200 inline-block w-fit">
                       VALUE 0{vIdx + 1}
                     </span>
                     <p className="font-sans text-sm font-semibold text-neutral-900 leading-snug">
@@ -433,7 +433,7 @@ export const AboutPage = ({ isLoading = false, isError = false, onRetry }) => {
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-bold text-primary-900 bg-primary-50 w-12 h-12 rounded-xl flex items-center justify-center border border-primary-200 group-hover:bg-primary-900 group-hover:text-accent-400 group-hover:border-primary-900 transition-all duration-300 shadow-xs">
+                    <span className="font-serif text-2xl font-bold text-primary-900 bg-primary-50 w-12 h-12 rounded-xl flex items-center justify-center border border-primary-200 group-hover:bg-primary-900 group-hover:text-accent-400 group-hover:border-primary-900 transition-all duration-300 shadow-xs">
                       {cm.num}
                     </span>
                     <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-200/60 shadow-2xs">

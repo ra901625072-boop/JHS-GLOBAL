@@ -190,10 +190,10 @@ export const GovCertificationsSection = () => {
             <button
               type="button"
               onClick={() => setShowAllDocs(false)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all duration-150 ${
                 !showAllDocs
                   ? 'bg-white text-neutral-900 shadow-xs'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
               Primary Export Documents (4)
@@ -201,10 +201,10 @@ export const GovCertificationsSection = () => {
             <button
               type="button"
               onClick={() => setShowAllDocs(true)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all duration-150 ${
                 showAllDocs
                   ? 'bg-white text-neutral-900 shadow-xs'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  : 'text-neutral-700 hover:text-neutral-900'
               }`}
             >
               All Statutory Accreditations ({GOV_DOCUMENTS.length})
@@ -241,7 +241,7 @@ export const GovCertificationsSection = () => {
                 className="group relative h-full bg-white rounded-2xl border border-neutral-200/90 p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-800"
               >
                 {/* Document Thumbnail Paper Mount */}
-                <div className="relative aspect-[1/1.25] sm:aspect-[1/1.22] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/70 p-2 sm:p-2.5 flex items-center justify-center shadow-inner group-hover:border-primary-700/30 transition-colors">
+                <div className="relative aspect-[4/4.3] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/70 p-2 sm:p-2.5 flex items-center justify-center shadow-inner group-hover:border-primary-700/30 transition-colors">
                   {doc.isTextBadge || !doc.image ? (
                     <div className="w-full h-full bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/70 rounded-lg border border-amber-200/70 p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-inner group-hover:border-primary-700/40 transition-colors">
                       <div className="w-11 h-11 rounded-full bg-amber-100/90 border border-amber-300 flex items-center justify-center mb-2 shadow-2xs group-hover:scale-105 transition-transform">
@@ -253,7 +253,7 @@ export const GovCertificationsSection = () => {
                       <span className="text-[10px] text-amber-800 font-medium uppercase tracking-wider mt-1.5">
                         Ministry of Commerce · Govt. of India
                       </span>
-                      <span className="text-[9px] text-neutral-500 font-mono mt-2 bg-white px-2 py-0.5 rounded border border-neutral-200 shadow-2xs">
+                      <span className="type-label-eyebrow text-[10px] text-neutral-600 mt-2 bg-white px-2 py-0.5 rounded border border-neutral-200 shadow-2xs">
                         Official Text Badge
                       </span>
                     </div>
@@ -282,7 +282,7 @@ export const GovCertificationsSection = () => {
                   </div>
 
                   {/* Subtle top-right statutory badge */}
-                  <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/90 backdrop-blur-xs border border-neutral-200 text-[9px] font-mono font-bold text-neutral-700 uppercase tracking-wider shadow-2xs group-hover:opacity-0 transition-opacity">
+                  <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-neutral-200 type-label-eyebrow text-[10px] text-neutral-700 shadow-2xs group-hover:opacity-0 transition-opacity">
                     Verified
                   </div>
                 </div>
@@ -292,15 +292,15 @@ export const GovCertificationsSection = () => {
                   <h3 className="font-serif text-lg sm:text-xl font-bold text-neutral-900 group-hover:text-primary-800 transition-colors duration-150 tracking-tight">
                     {doc.code}
                   </h3>
-                  <p className="mt-1 text-xs text-neutral-600 font-medium leading-snug">
+                  <p className="mt-1 type-subtext text-neutral-600 font-medium leading-snug">
                     {doc.title}
                   </p>
 
                   <div className="mt-2.5 pt-2.5 border-t border-neutral-100 flex items-center justify-center gap-1.5">
-                    <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider">
+                    <span className="type-label-eyebrow text-[10px] text-neutral-600">
                       Reg:
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-neutral-700 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200/80">
+                    <span className="text-[11px] font-mono font-semibold text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200/80">
                       {doc.regNumber}
                     </span>
                   </div>
@@ -351,7 +351,7 @@ export const GovCertificationsSection = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-accent-400 uppercase tracking-wider">
+                      <span className="type-eyebrow text-accent-400">
                         {activeModalDoc.code}
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">

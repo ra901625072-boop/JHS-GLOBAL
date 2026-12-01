@@ -60,9 +60,9 @@ export const ProductShowcaseMarquee = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 border border-accent-200/70 text-accent-700 text-xs font-semibold mb-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 border border-accent-200/70 text-accent-700 mb-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-600 animate-pulse" />
-              <span className="font-mono text-[11px] tracking-wider uppercase">
+              <span className="type-label-eyebrow text-accent-700">
                 EXPORT COMMODITY PORTFOLIO
               </span>
             </div>
@@ -134,7 +134,7 @@ const ProductMarqueeItem = ({ product, isDuplicate = false }) => {
       data-testid={isDuplicate ? undefined : `marquee-product-${product.slug}`}
     >
       {/* Circular Product Photography Frame ("cercal") */}
-      <div className="relative w-18 h-18 sm:w-22 sm:h-22 rounded-full p-1 bg-white border-2 border-surface-border shadow-xs group-hover:border-accent-500 group-hover:shadow-card group-hover:scale-105 transition-all duration-300">
+      <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-white border-2 border-surface-border shadow-xs group-hover:border-accent-500 group-hover:shadow-card group-hover:scale-105 transition-all duration-300">
         <div className="w-full h-full rounded-full overflow-hidden bg-neutral-100 aspect-square">
           {typeof product.image === 'string' && product.image.endsWith('.webp') ? (
             <picture className="w-full h-full">
@@ -149,8 +149,8 @@ const ProductMarqueeItem = ({ product, isDuplicate = false }) => {
               <img
                 src={product.image}
                 alt={isDuplicate ? '' : product.name}
-                width="88"
-                height="88"
+                width="96"
+                height="96"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover rounded-full transform-gpu group-hover:scale-110 transition-transform duration-500 ease-out"
@@ -160,8 +160,8 @@ const ProductMarqueeItem = ({ product, isDuplicate = false }) => {
             <img
               src={product.image || '/images/placeholder.webp'}
               alt={isDuplicate ? '' : product.name}
-              width="88"
-              height="88"
+              width="96"
+              height="96"
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover rounded-full transform-gpu group-hover:scale-110 transition-transform duration-500 ease-out"
@@ -170,17 +170,17 @@ const ProductMarqueeItem = ({ product, isDuplicate = false }) => {
         </div>
 
         {/* Division Badge */}
-        <span className="absolute -bottom-1 -right-0.5 px-1.5 py-0.5 rounded-full bg-primary-950 text-accent-400 border border-accent-500/40 text-[9px] font-mono font-bold shadow-xs">
+        <span className="absolute -bottom-1 -right-0.5 px-1.5 py-0.5 rounded-full bg-primary-950 text-accent-400 border border-accent-500/40 font-sans text-[10px] font-bold tracking-[0.04em] shadow-xs">
           {product.divisionBadge}
         </span>
       </div>
 
       {/* Product Name ("line under circle") */}
       <div className="flex flex-col items-center w-full">
-        <span className="text-xs font-semibold text-neutral-800 group-hover:text-primary-900 transition-colors duration-150 leading-tight line-clamp-2">
+        <span className="text-[13px] font-semibold text-neutral-900 group-hover:text-primary-900 transition-colors duration-150 leading-snug line-clamp-2">
           {product.shortName}
         </span>
-        <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 font-medium mt-0.5">
+        <span className="type-label-eyebrow text-[10px] text-neutral-600 mt-0.5 leading-snug">
           {product.category}
         </span>
         {/* Subtle accent line indicator */}

@@ -91,6 +91,43 @@ export const typography = {
     sans: ['"Plus Jakarta Sans"', '"Plus Jakarta Sans Fallback"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
     mono: ['"JetBrains Mono"', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
   },
+  subtextScale: {
+    eyebrow: {
+      fontFamily: 'sans',
+      fontSize: '0.75rem', // 12px
+      fontWeight: 600,
+      lineHeight: 1.4,
+      letterSpacing: '0.06em',
+    },
+    labelEyebrow: {
+      fontFamily: 'sans',
+      fontSize: '0.6875rem', // 11px
+      fontWeight: 600,
+      lineHeight: 1.4,
+      letterSpacing: '0.06em',
+    },
+    meta: {
+      fontFamily: 'sans',
+      fontSize: '0.75rem', // 12px
+      fontWeight: 500,
+      lineHeight: 1.4,
+      letterSpacing: '0em',
+    },
+    subtext: {
+      fontFamily: 'sans',
+      fontSize: '0.8125rem', // 13px
+      fontWeight: 400,
+      lineHeight: 1.55,
+      letterSpacing: '0em',
+    },
+    caption: {
+      fontFamily: 'sans',
+      fontSize: '0.75rem', // 12px
+      fontWeight: 400,
+      lineHeight: 1.5,
+      letterSpacing: '0em',
+    },
+  },
 };
 
 export const spacing = {

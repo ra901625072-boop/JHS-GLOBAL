@@ -27,16 +27,16 @@ export const SpecTable = ({ specs = [], title = 'Technical Quality Specification
               <span className="text-xs font-semibold text-neutral-900 leading-tight flex items-center gap-1.5">
                 {spec.key}
                 {(spec.verified === true || spec.isVerified === true) ? (
-                  <span className="text-[9px] font-sans font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded">
+                  <span className="text-[9px] font-sans font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
                     Guaranteed
                   </span>
                 ) : (
-                  <span className="text-[9px] font-sans font-medium text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded">
+                  <span className="text-[9px] font-sans font-medium text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
                     Typical
                   </span>
                 )}
               </span>
-              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-neutral-200/80 text-neutral-600 shrink-0">
+              <span className="type-label-eyebrow text-[10px] px-2 py-0.5 rounded bg-neutral-200/80 text-neutral-700 shrink-0">
                 {spec.unit || 'COA Method'}
               </span>
             </div>

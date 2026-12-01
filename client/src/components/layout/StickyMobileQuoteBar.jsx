@@ -57,7 +57,7 @@ export const StickyMobileQuoteBar = () => {
             <span className="text-[11px] font-bold text-neutral-900">
               {totalItemCount === 0 ? 'Basket' : `${totalItemCount} ${totalItemCount === 1 ? 'Item' : 'Items'}`}
             </span>
-            <span className="text-[9px] text-neutral-500 font-mono mt-0.5">FCL / MT</span>
+            <span className="font-sans text-[10px] font-medium text-neutral-600 mt-0.5">FCL / MT</span>
           </div>
         </button>
 
@@ -65,7 +65,7 @@ export const StickyMobileQuoteBar = () => {
         <button
           type="button"
           onClick={handlePrimaryAction}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cta-500 hover:bg-cta-600 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all duration-150 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-cta-500"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cta-600 hover:bg-cta-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all duration-150 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-cta-600"
         >
           {isContactPage ? (
             <>

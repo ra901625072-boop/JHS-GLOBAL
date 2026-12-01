@@ -29,6 +29,7 @@ export const QualityPage = () => {
   const { data: certificates = [], isLoading } = useCertificates();
   const [activeLightboxDoc, setActiveLightboxDoc] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const [failedImages, setFailedImages] = useState({});
 
   // Keyboard accessibility and smooth scroll isolation when modal is active
   useEffect(() => {
@@ -162,6 +163,19 @@ export const QualityPage = () => {
       code: 'FIEO',
       isTextBadge: true,
     },
+    halal: {
+      _id: 'cert-halal',
+      name: 'Halal Export Accreditation',
+      fullName: 'Halal Export Compliance Accreditation',
+      issuedBy: 'Recognized Halal Certification Authority, India',
+      number: 'Available on Lot Request',
+      form: 'Export Halal Compliance',
+      scope: 'Halal-compliant ingredient processing and segregation standards for Middle East & Southeast Asian shipments.',
+      file: { url: '/documents/halal-certificate.pdf' },
+      image: '',
+      code: 'HALAL',
+      isTextBadge: true,
+    },
   };
 
   const resolveCert = (c) => {
@@ -174,8 +188,10 @@ export const QualityPage = () => {
     else if (text.includes('spice') || text.includes('cres')) key = 'spices';
     else if (text.includes('msme') || text.includes('udyam')) key = 'msme';
     else if (text.includes('fieo') || text.includes('federation')) key = 'fieo';
+    else if (text.includes('halal')) key = 'halal';
 
     const fallback = CERT_METADATA_REGISTRY[key] || {};
+    const resolvedImage = key === 'halal' ? '' : (c.image || c.imageUrl || c.image_url || fallback.image);
     return {
       _id: c._id || c.id || fallback._id,
       name: c.name || fallback.name,
@@ -184,10 +200,12 @@ export const QualityPage = () => {
       number: (c.number && !c.number.includes('TODO')) ? c.number : (fallback.number || ''),
       form: c.form || fallback.form,
       scope: c.scope || fallback.scope,
-      image: c.image || c.imageUrl || c.image_url || fallback.image,
+      image: resolvedImage,
+      avifSrcSet: fallback.avifSrcSet || '',
+      webpSrcSet: fallback.webpSrcSet || '',
       file: c.file || (c.fileUrl || c.file_url ? { url: c.fileUrl || c.file_url } : fallback.file),
       code: c.code || fallback.code,
-      isTextBadge: c.isTextBadge || fallback.isTextBadge || !c.image,
+      isTextBadge: c.isTextBadge || fallback.isTextBadge || !resolvedImage,
     };
   };
 
@@ -228,7 +246,7 @@ export const QualityPage = () => {
       {/* All 6 Government Approved Certificates Grid with Lightbox Preview */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <Reveal direction="up" className="max-w-3xl mb-14">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent-600 block mb-2">
+          <span className="type-eyebrow text-accent-700 block mb-2">
             Statutory Transparency
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
@@ -261,27 +279,27 @@ export const QualityPage = () => {
                   {/* Document Preview Mount */}
                   <div
                     onClick={() => setActiveLightboxDoc(cert)}
-                    className="relative aspect-[1/1.22] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/80 p-2 sm:p-3 flex items-center justify-center cursor-pointer group-hover:border-primary-700/30 transition-colors shadow-inner"
+                    className="relative aspect-[4/4.3] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/80 p-2 sm:p-3 flex items-center justify-center cursor-pointer group-hover:border-primary-700/30 transition-colors shadow-inner"
                   >
-                    {cert.isTextBadge || !cert.image ? (
+                    {cert.isTextBadge || !cert.image || failedImages[cert._id] ? (
                       <div className="w-full h-full bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/70 rounded-lg border border-amber-200/70 p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-inner group-hover:border-primary-700/40 transition-colors">
                         <div className="w-11 h-11 rounded-full bg-amber-100/90 border border-amber-300 flex items-center justify-center mb-2 shadow-2xs group-hover:scale-105 transition-transform">
                           <Award className="w-5 h-5 text-amber-800" />
                         </div>
                         <span className="font-serif font-bold text-xs sm:text-sm text-neutral-900 tracking-tight leading-snug">
-                          Federation of Indian Export Organisations
+                          {cert.fullName || cert.name}
                         </span>
                         <span className="text-[10px] text-amber-800 font-medium uppercase tracking-wider mt-1.5">
-                          Ministry of Commerce · Govt. of India
+                          {cert.issuedBy}
                         </span>
-                        <span className="text-[9px] text-neutral-500 font-mono mt-2 bg-white px-2 py-0.5 rounded border border-neutral-200 shadow-2xs">
-                          Official Text Badge
+                        <span className="type-label-eyebrow text-[10px] text-neutral-600 mt-2 bg-white px-2 py-0.5 rounded border border-neutral-200 shadow-2xs">
+                          Official Accreditation
                         </span>
                       </div>
                     ) : (
                       <picture className="w-full h-full flex items-center justify-center">
-                        <source type="image/avif" srcSet={cert.avifSrcSet} sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 300px" />
-                        <source type="image/webp" srcSet={cert.webpSrcSet} sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 300px" />
+                        {cert.avifSrcSet && <source type="image/avif" srcSet={cert.avifSrcSet} sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 300px" />}
+                        {cert.webpSrcSet && <source type="image/webp" srcSet={cert.webpSrcSet} sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 300px" />}
                         <img
                           src={cert.image}
                           alt={cert.name}
@@ -289,6 +307,7 @@ export const QualityPage = () => {
                           height="375"
                           loading="lazy"
                           decoding="async"
+                          onError={() => setFailedImages((prev) => ({ ...prev, [cert._id]: true }))}
                           className="w-full h-full object-contain rounded filter contrast-[1.02] shadow-2xs group-hover:scale-[1.03] transition-transform duration-300"
                         />
                       </picture>
@@ -302,23 +321,23 @@ export const QualityPage = () => {
                       </span>
                     </div>
 
-                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/90 backdrop-blur-xs border border-neutral-200 text-[9px] font-mono font-bold text-neutral-700 uppercase tracking-wider shadow-2xs group-hover:opacity-0 transition-opacity">
+                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-neutral-200 type-label-eyebrow text-[10px] text-neutral-700 shadow-2xs group-hover:opacity-0 transition-opacity">
                       Verified
                     </div>
                   </div>
 
                   {/* Cert Info */}
                   <div className="pt-4">
-                    <span className="text-[10px] font-mono font-semibold text-accent-700 uppercase tracking-wider block mb-1">
+                    <span className="type-label-eyebrow text-accent-700 block mb-1">
                       {cert.form || 'Statutory Export License'}
                     </span>
                     <h3 className="font-serif text-lg font-bold text-neutral-900 group-hover:text-primary-800 transition-colors mb-1">
                       {cert.name}
                     </h3>
-                    <p className="text-xs text-neutral-500 font-medium line-clamp-1 mb-2">
+                    <p className="type-caption text-neutral-600 font-medium line-clamp-1 mb-2">
                       {cert.issuedBy}
                     </p>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-sans line-clamp-2">
+                    <p className="type-subtext text-neutral-600 line-clamp-2">
                       {cert.scope}
                     </p>
                   </div>
@@ -326,7 +345,7 @@ export const QualityPage = () => {
 
                 <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-neutral-400 font-mono">Reg:</span>
+                    <span className="type-caption text-neutral-600 font-medium">Reg:</span>
                     <span className="text-[11px] font-mono font-semibold text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200/80">
                       {(cert.number || 'ACTIVE-RCMC').replace(/\s*TODO\(client\)/gi, '').trim() || 'ACTIVE-RCMC'}
                     </span>
@@ -419,7 +438,7 @@ export const QualityPage = () => {
                     <FileCheck2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-bold text-accent-400 uppercase tracking-wider block">
+                    <span className="type-eyebrow text-accent-400 block">
                       {activeLightboxDoc.form || 'Government Document'}
                     </span>
                     <h3 className="font-serif text-base sm:text-lg font-bold text-white tracking-tight">
@@ -441,35 +460,36 @@ export const QualityPage = () => {
               {/* Modal Body */}
               <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-neutral-100 flex flex-col items-center justify-center">
                 <div className="max-w-2xl w-full bg-white rounded-xl shadow-lg border border-neutral-300 p-2 sm:p-4 flex items-center justify-center">
-                  {activeLightboxDoc.isTextBadge || !activeLightboxDoc.image ? (
+                  {activeLightboxDoc.isTextBadge || !activeLightboxDoc.image || failedImages[activeLightboxDoc._id] ? (
                     <div className="w-full aspect-[4/3] bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/70 rounded-xl border border-amber-200/80 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-inner">
                       <div className="w-16 h-16 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center mb-3 shadow-xs">
                         <Award className="w-8 h-8 text-amber-800" />
                       </div>
                       <span className="font-serif font-bold text-lg sm:text-xl text-neutral-900 tracking-tight">
-                        Federation of Indian Export Organisations (FIEO)
+                        {activeLightboxDoc.fullName || activeLightboxDoc.name}
                       </span>
                       <span className="text-xs text-amber-900 font-semibold uppercase tracking-wider mt-1.5">
-                        Apex Trade Facilitation Organisation · Ministry of Commerce, Govt. of India
+                        {activeLightboxDoc.issuedBy}
                       </span>
                       <p className="text-xs sm:text-sm text-neutral-600 mt-3 max-w-md leading-relaxed font-sans">
-                        Apex trade facilitation body set up by the Ministry of Commerce, Government of India, representing Indian multi-commodity exporters in global commerce. Official statutory registration certificate dossier is provided with commercial quotations and customs documentation.
+                        {activeLightboxDoc.scope}
                       </p>
                       <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Official Trade Organisation Registration</span>
+                        <span>Official Statutory Accreditation</span>
                       </div>
                     </div>
                   ) : (
                     <picture className="flex items-center justify-center max-h-[58vh]">
-                      <source type="image/avif" srcSet={activeLightboxDoc.avifSrcSet} sizes="(max-width: 1024px) 100vw, 768px" />
-                      <source type="image/webp" srcSet={activeLightboxDoc.webpSrcSet} sizes="(max-width: 1024px) 100vw, 768px" />
+                      {activeLightboxDoc.avifSrcSet && <source type="image/avif" srcSet={activeLightboxDoc.avifSrcSet} sizes="(max-width: 1024px) 100vw, 768px" />}
+                      {activeLightboxDoc.webpSrcSet && <source type="image/webp" srcSet={activeLightboxDoc.webpSrcSet} sizes="(max-width: 1024px) 100vw, 768px" />}
                       <img
                         src={activeLightboxDoc.image}
                         alt={activeLightboxDoc.name}
                         width="768"
                         height="960"
                         decoding="async"
+                        onError={() => setFailedImages((prev) => ({ ...prev, [activeLightboxDoc._id]: true }))}
                         className="w-full h-auto max-h-[58vh] object-contain rounded"
                       />
                     </picture>
@@ -485,7 +505,7 @@ export const QualityPage = () => {
               {/* Modal Footer */}
               <div className="p-4 sm:p-5 bg-white border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-neutral-500 font-mono">License No:</span>
+                  <span className="type-caption text-neutral-600 font-medium">License No:</span>
                   <span className="text-xs font-mono font-bold text-neutral-900 bg-neutral-100 px-2.5 py-1 rounded border border-neutral-200">
                     {activeLightboxDoc.number}
                   </span>

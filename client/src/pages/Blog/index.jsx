@@ -94,7 +94,7 @@ export const BlogPage = () => {
       <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {isLoading ? (
           <div className="py-16 text-center text-neutral-500 flex flex-col items-center gap-3">
-            <div className="w-8 h-8 border-3 border-primary-800 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-primary-800 border-t-transparent rounded-full animate-spin" />
             <span className="text-xs font-medium">Loading trade intelligence articles...</span>
           </div>
         ) : posts.length === 0 ? (
@@ -151,10 +151,10 @@ export const BlogPage = () => {
                     <div className="absolute inset-0 bg-gradient-to-tr from-primary-950 via-primary-900 to-primary-800 opacity-90" />
                     <div className="relative z-10 text-center max-w-xs">
                       <ShieldCheck className="w-12 h-12 text-accent-400 mx-auto mb-3" />
-                      <span className="text-[10px] uppercase tracking-widest text-accent-400 font-semibold block">
+                      <span className="type-label-eyebrow text-accent-400 block">
                         Verified Export Quality
                       </span>
-                      <p className="text-xs text-neutral-200 mt-2 font-mono">
+                      <p className="type-subtext text-neutral-200 mt-2">
                         Standardized Assay & Certified Specification Compliance
                       </p>
                     </div>

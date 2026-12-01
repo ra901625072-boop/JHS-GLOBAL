@@ -37,7 +37,7 @@ export const BlogPostPage = () => {
     return (
       <div className="min-h-[50vh] flex items-center justify-center p-12">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-3 border-primary-800 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-primary-800 border-t-transparent rounded-full animate-spin" />
           <span className="text-xs text-neutral-500 font-medium">Loading technical intelligence report...</span>
         </div>
       </div>
@@ -162,7 +162,7 @@ export const BlogPostPage = () => {
 
       {/* Main Content Body */}
       <Reveal direction="up" delay={0.1} className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pb-16">
-        <main>
+        <div>
           <div className="bg-white border border-neutral-200 rounded-lg p-6 sm:p-10 shadow-xs">
           {/* Formatted Article Body */}
           <div className="prose prose-neutral max-w-none text-neutral-800 text-sm leading-relaxed space-y-4">
@@ -325,7 +325,7 @@ export const BlogPostPage = () => {
             </div>
           </Reveal>
         )}
-      </main>
+      </div>
     </Reveal>
     </>
   );

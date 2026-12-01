@@ -279,15 +279,15 @@ export const ExportProcessPage = () => {
               <div className="h-full bg-white rounded-2xl border border-surface-border p-6 shadow-subtle hover:shadow-card hover:border-primary-700/40 transition-all duration-200 flex flex-col justify-between group">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-2xl font-bold text-primary-900 bg-primary-50 w-11 h-11 rounded-xl flex items-center justify-center border border-primary-100 group-hover:bg-primary-900 group-hover:text-accent-400 transition-colors">
+                    <span className="font-serif text-2xl font-bold text-primary-900 bg-primary-50 w-11 h-11 rounded-xl flex items-center justify-center border border-primary-100 group-hover:bg-primary-900 group-hover:text-accent-400 transition-colors">
                       {ws.step}
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-accent-700 bg-accent-50 px-2 py-0.5 rounded border border-accent-200/60">
+                    <span className="type-meta font-semibold text-accent-700 bg-accent-50 px-2.5 py-0.5 rounded border border-accent-200/60">
                       {ws.turnaround}
                     </span>
                   </div>
 
-                  <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider block mb-1">
+                  <span className="type-label-eyebrow text-neutral-600 block mb-1">
                     {ws.headline}
                   </span>
 
@@ -295,13 +295,13 @@ export const ExportProcessPage = () => {
                     {ws.title}
                   </h3>
 
-                  <p className="text-xs text-neutral-600 leading-relaxed font-sans">
+                  <p className="type-subtext text-neutral-600">
                     {ws.detail}
                   </p>
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-neutral-100 space-y-1.5">
-                  <span className="text-[10px] font-mono text-neutral-400 font-semibold uppercase tracking-wider block">
+                  <span className="type-label-eyebrow text-neutral-600 block">
                     Key Documentation:
                   </span>
                   {ws.documents.map((doc, dIdx) => (
@@ -357,14 +357,14 @@ export const ExportProcessPage = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-surface-border">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-3xl font-extrabold text-primary-900">
+                    <span className="font-serif text-3xl font-extrabold text-primary-900">
                       {selectedTermData.code}
                     </span>
                     <span className="text-lg font-serif font-bold text-neutral-800">
                       — {selectedTermData.name}
                     </span>
                   </div>
-                  <span className="text-xs text-neutral-500 font-mono mt-1 block">
+                  <span className="type-caption text-neutral-600 mt-1 block">
                     Transfer Point: {selectedTermData.location}
                   </span>
                 </div>
@@ -401,8 +401,8 @@ export const ExportProcessPage = () => {
                       >
                         <span className="font-medium">{label}</span>
                         <span
-                          className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded ${
-                            isUs ? 'bg-emerald-600 text-white' : 'bg-neutral-200 text-neutral-800'
+                          className={`type-meta font-semibold px-2 py-0.5 rounded ${
+                            isUs ? 'bg-emerald-700 text-white' : 'bg-neutral-200 text-neutral-800'
                           }`}
                         >
                           {party}
@@ -443,11 +443,11 @@ export const ExportProcessPage = () => {
                     <FileCheck2 className="w-4 h-4" />
                   </span>
                   {doc.mandatory ? (
-                    <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                    <span className="type-meta font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200/70">
                       Mandatory
                     </span>
                   ) : (
-                    <span className="text-[10px] font-mono font-medium text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded">
+                    <span className="type-meta font-medium text-neutral-700 bg-neutral-100 px-2.5 py-0.5 rounded">
                       Buyer Request
                     </span>
                   )}
@@ -457,16 +457,16 @@ export const ExportProcessPage = () => {
                   {doc.name}
                 </h3>
 
-                <p className="text-xs text-neutral-600 leading-relaxed font-sans mb-3">
+                <p className="type-subtext text-neutral-600 mb-3">
                   {doc.purpose}
                 </p>
               </div>
 
               <div className="pt-3 border-t border-neutral-100">
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block">
+                <span className="type-label-eyebrow text-neutral-600 block">
                   Issuing Authority:
                 </span>
-                <span className="text-[11px] font-semibold text-neutral-700 block mt-0.5">
+                <span className="type-meta font-semibold text-neutral-800 block mt-0.5">
                   {doc.issuer}
                 </span>
               </div>

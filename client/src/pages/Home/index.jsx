@@ -29,11 +29,10 @@ import { useCategories, useProducts } from '../../features/products/hooks';
 import WorldTradeMap from '../../components/home/WorldTradeMap';
 import CertificationMarquee from '../../components/home/CertificationMarquee';
 import ProductShowcaseMarquee from '../../components/home/ProductShowcaseMarquee';
+import GovCertificationsSection from '../../components/home/GovCertificationsSection';
+import HomeFaqSection from '../../components/home/HomeFaqSection';
 import AnimatedCounter from '../../components/ui/AnimatedCounter';
 import { isReducedMotion } from '../../styles/motion';
-
-const GovCertificationsSection = React.lazy(() => import('../../components/home/GovCertificationsSection'));
-const HomeFaqSection = React.lazy(() => import('../../components/home/HomeFaqSection'));
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -225,7 +224,6 @@ export const HomePage = () => {
       slug: 'food-food-ingredients',
       count: '84 Commodities (7 Subcategories)',
       image: '/images/products/salem-turmeric.webp',
-      chapter: 'Ch. 09 / 10 / 12',
     },
     {
       name: 'Personal Care Raw Materials',
@@ -235,7 +233,6 @@ export const HomePage = () => {
       slug: 'personal-care-raw-materials',
       count: '12 Commodities',
       image: '/images/products/castor-oil.webp',
-      chapter: 'Ch. 33',
     },
     {
       name: 'Nutraceutical Raw Materials',
@@ -245,7 +242,6 @@ export const HomePage = () => {
       slug: 'nutraceutical-raw-materials',
       count: '9 Commodities',
       image: '/images/products/ashwagandha-extract.webp',
-      chapter: 'Ch. 13',
     },
     {
       name: 'Animal Feed & Nutrition',
@@ -255,7 +251,6 @@ export const HomePage = () => {
       slug: 'animal-feed',
       count: '10 Commodities',
       image: '/images/products/soybean-meal.webp',
-      chapter: 'Ch. 23',
     },
   ];
 
@@ -319,9 +314,9 @@ export const HomePage = () => {
             {/* Left Column: All Text, Eyebrow, CTAs & Trust Badges */}
             <div className="lg:col-span-6 xl:col-span-6 text-left max-w-xl lg:max-w-[540px] xl:max-w-xl 2xl:max-w-2xl h-full flex flex-col justify-between py-2 sm:py-3 lg:py-4">
               {/* Eyebrow Badge */}
-              <div className="hero-eyebrow self-start inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-primary-950/85 border border-accent-500/40 text-accent-400 text-[10px] sm:text-[11px] xl:text-xs font-semibold shadow-xs backdrop-blur-xs">
+              <div className="hero-eyebrow self-start inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-primary-950/85 border border-accent-500/40 text-accent-400 text-[10px] sm:text-[11px] xl:text-xs font-semibold shadow-xs backdrop-blur-xs max-w-full">
                 <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
-                <span className="tracking-wide sm:tracking-wider whitespace-nowrap">GLOBAL B2B EXPORT HOUSE • FOOD, PERSONAL CARE, NUTRACEUTICAL & FEED</span>
+                <span className="tracking-wide sm:tracking-wider leading-snug">GLOBAL B2B EXPORT HOUSE • FOOD, PERSONAL CARE, NUTRACEUTICAL & FEED</span>
               </div>
 
               {/* Masked Line-by-Line Headline */}
@@ -363,20 +358,20 @@ export const HomePage = () => {
 
               {/* Micro Trust Points - Balanced Single-Line Inline Strip */}
               <div className="pt-3.5 border-t border-white/10 w-full">
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-3 gap-x-2 sm:gap-x-0 w-full sm:divide-x sm:divide-white/15">
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:pr-2.5 lg:pr-2 xl:pr-3 shrink-0">
+                <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-y-2.5 gap-x-4 xl:gap-x-0 w-full xl:divide-x xl:divide-white/15">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:pr-3 shrink-0">
                     <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">48h Quote Turnaround</span>
                   </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:px-2.5 lg:px-2 xl:px-3 shrink-0">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:px-3 shrink-0">
                     <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">Verified Quality Assays</span>
                   </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:px-2.5 lg:px-2 xl:px-3 shrink-0">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:px-3 shrink-0">
                     <Anchor className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">Agreed Destination Delivery</span>
                   </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:pl-2.5 lg:pl-2 xl:pl-3 shrink-0">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:pl-3 shrink-0">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">
                       {totalDivisionsCount} Divisions / {totalProductsCount}+ Lines
@@ -444,7 +439,7 @@ export const HomePage = () => {
             {/* Left Column: Integrated Infrastructure Details */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal direction="up">
-                <span className="text-xs font-semibold uppercase tracking-widest text-accent-600 block mb-2 font-mono">
+                <span className="type-eyebrow text-accent-700 block mb-2">
                   INTEGRATED EXPORT INFRASTRUCTURE
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-neutral-900 leading-[1.18] tracking-tight">
@@ -467,20 +462,20 @@ export const HomePage = () => {
               {/* 3 Strategic Supply Chain Pillars */}
               <Reveal direction="up" delay={0.15} className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="font-mono text-xs text-accent-700 font-bold block mb-1">MULTI-CATEGORY CONSOLIDATION</span>
-                  <span className="text-xs text-neutral-600 font-medium block leading-snug">
+                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">MULTI-CATEGORY CONSOLIDATION</span>
+                  <span className="type-subtext text-neutral-600 font-medium block">
                     Consolidate food ingredients, botanical powders, and raw materials into a single container
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="font-mono text-xs text-accent-700 font-bold block mb-1">PROCESSING & FORM FLEXIBILITY</span>
-                  <span className="text-xs text-neutral-600 font-medium block leading-snug">
+                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">PROCESSING & FORM FLEXIBILITY</span>
+                  <span className="type-subtext text-neutral-600 font-medium block">
                     Whole, cut/sifted, powdered, tea-bag cut, flakes, and tailored packaging options
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="font-mono text-xs text-accent-700 font-bold block mb-1">DESTINATION DELIVERY</span>
-                  <span className="text-xs text-neutral-600 font-medium block leading-snug">
+                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">DESTINATION DELIVERY</span>
+                  <span className="type-subtext text-neutral-600 font-medium block">
                     Custom packaging, verified documentation, and delivery coordinated to your destination
                   </span>
                 </div>
@@ -493,7 +488,7 @@ export const HomePage = () => {
                 <div className="p-8 sm:p-10 rounded-3xl bg-[#091b13] text-white shadow-xl border border-primary-800/80 relative overflow-hidden flex flex-col justify-between">
                   <div className="absolute top-0 right-0 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
                   <div>
-                    <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#c59b27] font-bold block mb-6">
+                    <span className="type-eyebrow tracking-[0.14em] text-accent-400 block mb-6">
                       THE SOURCING PLEDGE
                     </span>
                     <blockquote className="font-serif text-lg sm:text-xl xl:text-2xl text-neutral-100 font-normal italic leading-relaxed">
@@ -502,8 +497,8 @@ export const HomePage = () => {
                   </div>
                   <div className="mt-8 pt-6 border-t border-primary-800/70 flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold text-white block">International Trade Desk</span>
-                      <span className="text-[11px] text-neutral-400 block font-mono mt-0.5">{brandName} · Export Platform</span>
+                      <span className="text-[13px] font-semibold text-white block">International Trade Desk</span>
+                      <span className="type-caption text-neutral-300 block mt-0.5">{brandName} · Export Platform</span>
                     </div>
                     <div className="w-9 h-9 rounded-xl bg-primary-900 border border-[#c59b27]/30 flex items-center justify-center text-[#c59b27] shrink-0">
                       <ShieldCheck className="w-5 h-5" />
@@ -547,7 +542,7 @@ export const HomePage = () => {
                     <div className="w-10 h-10 rounded-lg bg-primary-50 text-primary-800 flex items-center justify-center mb-3 group-hover:bg-primary-900 group-hover:text-accent-400 transition-colors duration-200">
                       <Icon className="w-5 h-5 shrink-0" />
                     </div>
-                    <span className="font-mono text-[10px] text-accent-600 font-bold uppercase tracking-widest block mb-1">
+                    <span className="type-label-eyebrow text-accent-700 block mb-1">
                       Pillar 0{index + 1}
                     </span>
                     <h3 className="font-serif text-sm font-bold text-neutral-900 mb-2 leading-snug group-hover:text-primary-800 transition-colors duration-150">
@@ -568,7 +563,7 @@ export const HomePage = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-surface-subtle border-b border-surface-border">
         <div className="max-w-7xl mx-auto">
           <Reveal direction="up" className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-accent-600 block mb-1">
+            <span className="type-eyebrow text-accent-700 block mb-1">
               Industrial Versatility
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-900">
@@ -605,13 +600,8 @@ export const HomePage = () => {
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-primary-950/20 to-transparent" />
-                      <div className="absolute top-3 right-3">
-                        <span className="font-mono text-[10px] font-semibold bg-white/95 text-primary-950 px-2 py-0.5 rounded shadow-sm">
-                          {sector.chapter}
-                        </span>
-                      </div>
                       <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-white drop-shadow-sm bg-primary-900/80 px-2 py-0.5 rounded">
+                        <span className="type-meta font-semibold text-white drop-shadow-sm bg-primary-900/90 px-2.5 py-0.5 rounded">
                           {sector.count}
                         </span>
                       </div>
@@ -658,7 +648,7 @@ export const HomePage = () => {
       {/* 4-Step Quality Assurance Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <Reveal direction="up" className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent-600 block mb-1">
+          <span className="type-eyebrow text-accent-700 block mb-1">
             Quality Assurance Protocol
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-900">
@@ -711,7 +701,7 @@ export const HomePage = () => {
                 className="p-6 rounded-xl bg-primary-800/80 border border-primary-700/80 hover:border-accent-400/60 transition-all duration-200 flex flex-col justify-between group"
               >
                 <div>
-                  <span className="font-mono text-2xl font-bold text-accent-400 block mb-3 group-hover:scale-105 transition-transform origin-left duration-200">
+                  <span className="font-serif text-2xl font-bold text-accent-400 block mb-3 group-hover:scale-105 transition-transform origin-left duration-200">
                     {step.num}
                   </span>
                   <h3 className="font-serif text-base font-bold text-white mb-2">{step.title}</h3>
@@ -736,7 +726,7 @@ export const HomePage = () => {
       <section className="bg-primary-950 text-white py-16 px-4 sm:px-6 lg:px-8 border-t border-primary-800">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal direction="up">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent-400 font-semibold block mb-3">
+            <span className="type-eyebrow text-accent-400 block mb-3">
               Our Core Philosophy
             </span>
             <blockquote className="font-serif text-xl sm:text-2xl md:text-3xl text-neutral-100 font-medium italic leading-relaxed">
@@ -750,14 +740,10 @@ export const HomePage = () => {
       </section>
 
       {/* Government Approved Certifications & Export Documents Showcase */}
-      <React.Suspense fallback={null}>
-        <GovCertificationsSection />
-      </React.Suspense>
+      <GovCertificationsSection />
 
       {/* Frequently Asked Questions (Conversion Support Section) */}
-      <React.Suspense fallback={null}>
-        <HomeFaqSection />
-      </React.Suspense>
+      <HomeFaqSection />
 
       {/* Conversion Banner: Start a Conversation */}
       <section className="bg-surface-canvas py-20 px-4 sm:px-6 lg:px-8">

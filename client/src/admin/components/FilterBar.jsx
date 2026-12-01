@@ -82,10 +82,10 @@ export const FilterBar = ({
                 <span>{opt.label}</span>
                 {opt.count !== undefined && (
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-admin-sm font-mono ${
+                    className={`text-[11px] px-1.5 py-0.2 rounded-admin-sm font-sans font-medium tabular-nums ${
                       isSelected
                         ? 'bg-white/20 text-white'
-                        : 'bg-[var(--admin-surface-subtle)] text-[var(--admin-text-muted)]'
+                        : 'bg-[var(--admin-surface-subtle)] text-[var(--admin-text-secondary)]'
                     }`}
                   >
                     {opt.count}

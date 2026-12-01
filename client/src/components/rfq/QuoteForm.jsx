@@ -450,9 +450,9 @@ export const QuoteForm = () => {
               <Sparkles className="w-4 h-4 text-accent-300" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 flex items-center gap-1.5">
+              <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 flex flex-wrap items-center gap-1.5">
                 <span>AI Quick-Fill Assistant</span>
-                <span className="text-[10px] font-medium bg-primary-200/70 text-primary-800 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-semibold bg-primary-200/70 text-primary-900 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
                   Time Saver
                 </span>
               </h4>
@@ -762,7 +762,7 @@ export const QuoteForm = () => {
                   <h4 className="text-sm font-semibold text-neutral-900 truncate">
                     {item.productName}
                   </h4>
-                  <span className="text-[11px] text-neutral-500 font-mono">
+                  <span className={`type-caption text-neutral-600 ${item.hsCode ? 'font-mono' : ''}`}>
                     {item.hsCode ? `HS: ${item.hsCode}` : 'Export Grade'}
                   </span>
                 </div>

@@ -82,7 +82,7 @@ export const ContactPage = () => {
               <div className="p-5 sm:p-6 rounded-2xl border border-surface-border bg-white space-y-4 shadow-card hover:shadow-hover transition-shadow duration-200">
                 <div className="flex items-center justify-between pb-3 border-b border-surface-border">
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-semibold block">
+                    <span className="type-label-eyebrow text-neutral-600 block">
                       Direct Export Desk
                     </span>
                     <h3 className="font-serif text-lg font-bold text-neutral-900 leading-tight mt-0.5">
@@ -102,14 +102,14 @@ export const ContactPage = () => {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
+                      <span className="type-label-eyebrow text-neutral-600 block">
                         Export Registered Office
                       </span>
-                      <p className="text-xs text-neutral-700 leading-snug font-medium mt-0.5">
+                      <p className="type-subtext text-neutral-700 font-medium mt-0.5">
                         401, Shyam-A, Vatsalya Villa Residency, Amroli, Surat, Gujarat - 394107, India
                       </p>
-                      <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-neutral-600 font-mono bg-neutral-100/80 px-2 py-0.5 rounded border border-neutral-200/60">
-                        <Anchor className="w-3 h-3 text-accent-600 shrink-0" />
+                      <div className="mt-1.5 inline-flex items-center gap-1.5 type-caption text-neutral-700 font-medium bg-neutral-100/80 px-2.5 py-0.5 rounded border border-neutral-200/80">
+                        <Anchor className="w-3 h-3 text-accent-700 shrink-0" />
                         <span>Port of Loading: Agreed per order</span>
                       </div>
                     </div>
@@ -176,7 +176,7 @@ export const ContactPage = () => {
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <span>Statutory Credentials</span>
                   </div>
-                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/60 font-medium">
+                  <span className="type-label-eyebrow text-emerald-300 bg-emerald-950/90 px-2.5 py-0.5 rounded border border-emerald-800/60">
                     Govt. Verified
                   </span>
                 </div>

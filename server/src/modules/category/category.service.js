@@ -8,6 +8,7 @@ export const categoryService = {
   async getCategoryTree() {
     const categories = await Category.findAll({
       where: { isActive: true },
+      attributes: { exclude: ['hsChapter'] },
       order: [
         ['order', 'ASC'],
         ['name', 'ASC'],
@@ -39,11 +40,13 @@ export const categoryService = {
         ],
         isActive: true,
       },
+      attributes: { exclude: ['hsChapter'] },
     });
     if (!category) return null;
 
     const children = await Category.findAll({
       where: { parentId: category.id, isActive: true },
+      attributes: { exclude: ['hsChapter'] },
       order: [
         ['order', 'ASC'],
         ['name', 'ASC'],

@@ -130,7 +130,7 @@ export const AnimatedCounter = ({
   return (
     <Component
       ref={containerRef}
-      className={className}
+      className={`tabular-nums ${className}`.trim()}
       aria-label={String(value)}
     >
       {displayValue}

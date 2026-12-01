@@ -153,7 +153,7 @@ const getPagePrompts = (pathname) => {
     'What products does JHS Global export?',
     'Which export licenses and registrations do you hold?',
     'How do I request a formal proforma quote?',
-    '¿Cuáles son las especificaciones de exportación?',
+    'What export Incoterms and MOQs do you offer?',
   ];
 };
 
@@ -171,6 +171,7 @@ export const ChatWidget = () => {
   const { addItem, setIsDrawerOpen } = useQuoteBasket();
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const triggerBtnRef = useRef(null);
   const dialogRef = useRef(null);
   const messagesContainerRef = useRef(null);
   const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '+917202907720').replace(/[^0-9]/g, '');
@@ -390,6 +391,19 @@ export const ChatWidget = () => {
     }
   };
 
+  // Close on Escape key press and restore focus to trigger button
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        setTimeout(() => triggerBtnRef.current?.focus(), 0);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [isOpen]);
+
   // Listen for global open-ai-chat events triggered from MobileMenuDrawer, Header, or other buttons
   useEffect(() => {
     const handleOpenAiChat = (e) => {
@@ -425,6 +439,7 @@ export const ChatWidget = () => {
           Ask Export Desk AI
         </span>
         <button
+          ref={triggerBtnRef}
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
@@ -441,7 +456,7 @@ export const ChatWidget = () => {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500" />
               </span>
               {/* Distinct Mobile "AI" Indicator Badge */}
-              <span className="absolute -bottom-2 -right-1 px-1.5 py-0.2 rounded-full bg-[#c59b27] text-neutral-950 font-black text-[8px] tracking-wider uppercase shadow-xs border border-primary-950">
+              <span className="absolute -bottom-2 -right-1 px-1.5 py-0.5 rounded-full bg-[#c59b27] text-neutral-950 font-black text-[8px] tracking-wider uppercase shadow-xs border border-primary-950">
                 AI
               </span>
             </div>
@@ -481,7 +496,7 @@ export const ChatWidget = () => {
                   JHS Global Assistant
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Online & Grounded in DB" />
                 </h2>
-                <p className="text-[10px] text-neutral-400">
+                <p className="text-[11px] text-neutral-300">
                   Verified Specs, MOQ & Export Terms
                 </p>
               </div>
@@ -492,7 +507,7 @@ export const ChatWidget = () => {
                 <button
                   type="button"
                   onClick={handleClearHistory}
-                  className="text-neutral-400 hover:text-white p-1 rounded transition-colors text-[10px] flex items-center gap-1"
+                  className="text-neutral-300 hover:text-white p-1.5 rounded transition-colors text-[11px] flex items-center gap-1 min-h-[36px]"
                   title="Clear chat history"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -500,8 +515,11 @@ export const ChatWidget = () => {
                 </button>
               )}
               <button
-                onClick={() => setIsOpen(false)}
-                className="text-neutral-400 hover:text-white p-1.5 rounded transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
+                onClick={() => {
+                  setIsOpen(false);
+                  setTimeout(() => triggerBtnRef.current?.focus(), 0);
+                }}
+                className="text-neutral-300 hover:text-white p-1.5 rounded transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                 aria-label="Close assistant"
               >
                 <X className="w-4 h-4" />
@@ -584,7 +602,7 @@ export const ChatWidget = () => {
 
                     return (
                       <div className="mt-3 pt-2.5 border-t border-neutral-100 space-y-2">
-                        <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">
+                        <span className="type-label-eyebrow text-neutral-600 block">
                           Referenced Catalogue Items:
                         </span>
                         {productSources.slice(0, 3).map((src, sIdx) => (

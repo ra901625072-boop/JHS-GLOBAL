@@ -26,11 +26,11 @@ export const Button = ({
 
   const variants = {
     // High-contrast conversion button
-    cta: 'bg-cta-500 hover:bg-cta-600 text-white shadow-card hover:shadow-hover focus:ring-cta-500 font-semibold',
+    cta: 'bg-cta-600 hover:bg-cta-700 text-white shadow-card hover:shadow-hover focus:ring-cta-600 font-semibold',
     // Trust brand primary
     primary: 'bg-primary-800 hover:bg-primary-900 text-white focus:ring-primary-800 shadow-subtle hover:shadow-card',
     // Sparing gold accent
-    accent: 'bg-accent-500 hover:bg-accent-600 text-white focus:ring-accent-500 hover:bg-accent-600',
+    accent: 'bg-accent-700 hover:bg-accent-800 text-white focus:ring-accent-700',
     // Outline (for light surfaces)
     outline: 'border border-primary-800 text-primary-800 hover:bg-primary-50 focus:ring-primary-800',
     // Outline on dark backgrounds (Hero, dark sections)

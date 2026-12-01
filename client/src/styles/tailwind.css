@@ -104,6 +104,51 @@
   }
 }
 
+/* Reusable Subtext Typography Hierarchy (Plus Jakarta Sans) */
+@layer components {
+  .type-eyebrow {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .type-label-eyebrow {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .type-meta {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0em;
+  }
+
+  .type-subtext {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0em;
+  }
+
+  .type-caption {
+    font-family: theme('fontFamily.sans');
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0em;
+  }
+}
+
 /* Custom utilities */
 @layer utilities {
   .tap-target {
@@ -203,11 +248,9 @@
 @keyframes routeEnter {
   0% {
     opacity: 0.88;
-    transform: translate3d(0, 6px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -277,8 +320,8 @@
 }
 
 .animate-route-enter {
-  animation: routeEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+  animation: routeEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
 }
 
 .animate-image-fade {

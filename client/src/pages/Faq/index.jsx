@@ -182,7 +182,7 @@ export const FaqPage = () => {
               <span
                 key={index}
                 title={innerNote}
-                className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200/80 mx-1"
+                className="inline-flex items-center px-2 py-0.5 rounded type-caption font-medium bg-amber-50 text-amber-900 border border-amber-200/80 mx-1"
               >
                 [Subject to destination confirmation]
               </span>
@@ -287,10 +287,10 @@ export const FaqPage = () => {
               >
                 <span>{grp.label}</span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                  className={`type-meta px-2 py-0.5 rounded-full ${
                     isSelected
                       ? 'bg-white/20 text-white'
-                      : 'bg-neutral-100 text-neutral-600'
+                      : 'bg-neutral-100 text-neutral-700'
                   }`}
                 >
                   {count}
@@ -301,8 +301,8 @@ export const FaqPage = () => {
         </div>
 
         {/* Toolbar: Match Count & Expand/Collapse All */}
-        <div className="flex items-center justify-between gap-4 pt-1 text-xs text-neutral-500 border-b border-surface-border/60 pb-3">
-          <div className="font-mono">
+        <div className="flex items-center justify-between gap-4 pt-1 type-caption text-neutral-600 border-b border-surface-border/60 pb-3">
+          <div className="type-meta text-neutral-600">
             {searchFilter ? (
               <span>
                 Found <strong className="text-neutral-900">{filteredFaqs.length}</strong> matching{' '}
@@ -443,7 +443,7 @@ export const FaqPage = () => {
                           {faq.question}
                         </span>
                         <div className="flex items-center gap-2">
-                          <span className="inline-block font-mono text-[10px] text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded-md uppercase tracking-wider font-semibold border border-accent-200/50">
+                          <span className="inline-block type-label-eyebrow text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded-md border border-accent-200/50">
                             {faq.group}
                           </span>
                         </div>
@@ -497,7 +497,7 @@ export const FaqPage = () => {
         {/* Bottom Conversion CTA Card */}
         <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-surface-subtle via-white to-surface-subtle border border-surface-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-subtle">
           <div className="space-y-1.5 max-w-xl">
-            <span className="font-mono text-[10px] font-bold text-accent-700 uppercase tracking-wider">
+            <span className="type-label-eyebrow text-accent-700 block">
               Direct Commercial Support
             </span>
             <h3 className="font-serif text-lg sm:text-xl font-bold text-neutral-900">

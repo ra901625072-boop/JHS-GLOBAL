@@ -173,7 +173,7 @@ export const MobileFilterSheet = ({
           <div className="flex-1 overflow-y-auto p-4 space-y-5">
             {/* Sort Options */}
             <div>
-              <span className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">
+              <span className="block type-label-eyebrow text-neutral-600 mb-2">
                 Sort Commodities
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -202,14 +202,14 @@ export const MobileFilterSheet = ({
 
             {/* Category Filter */}
             <div>
-              <span className="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">
+              <span className="block type-label-eyebrow text-neutral-600 mb-2">
                 Export Category
               </span>
-              <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+              <div className="space-y-1.5">
                 <button
                   type="button"
                   onClick={() => onSelectCategory('')}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all min-h-[44px] flex items-center justify-between border ${
+                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-all min-h-[44px] flex items-center justify-between gap-2 border ${
                     !selectedCategory
                       ? 'bg-primary-900 text-white border-primary-900'
                       : 'bg-neutral-50 text-neutral-800 border-neutral-200 hover:bg-neutral-100'
@@ -226,25 +226,14 @@ export const MobileFilterSheet = ({
                       key={cat._id}
                       type="button"
                       onClick={() => onSelectCategory(cat.slug)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all min-h-[44px] flex items-center justify-between border ${
+                      className={`w-full text-left px-3.5 py-2.5 rounded-lg text-[13px] font-semibold leading-snug transition-all min-h-[44px] flex items-center justify-between gap-2 border ${
                         isSelected
                           ? 'bg-primary-900 text-white border-primary-900'
                           : 'bg-neutral-50 text-neutral-800 border-neutral-200 hover:bg-neutral-100'
                       }`}
                     >
-                      <span className="truncate pr-2">{cat.name}</span>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {cat.hsChapter && (
-                          <span
-                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                              isSelected ? 'bg-primary-800 text-accent-300' : 'bg-neutral-200 text-neutral-600'
-                            }`}
-                          >
-                            Ch.{cat.hsChapter}
-                          </span>
-                        )}
-                        {isSelected && <Check className="w-3.5 h-3.5 text-accent-400" />}
-                      </div>
+                      <span>{cat.name}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-accent-400 shrink-0" />}
                     </button>
                   );
                 })}
@@ -255,10 +244,10 @@ export const MobileFilterSheet = ({
             <div className="p-3.5 rounded-xl bg-primary-50/70 border border-primary-200/80 space-y-2.5">
               <div className="flex items-center justify-between text-xs font-bold text-primary-950">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-accent-600" />
+                  <Sparkles className="w-3.5 h-3.5 text-accent-700" />
                   <span>AI Natural Specification Search</span>
                 </span>
-                <span className="text-[10px] font-mono text-primary-700 uppercase">Grounded</span>
+                <span className="type-label-eyebrow text-primary-800">Grounded</span>
               </div>
               <form onSubmit={handleRunSmartSearch} className="space-y-2">
                 <input
@@ -266,7 +255,7 @@ export const MobileFilterSheet = ({
                   value={smartQuery}
                   onChange={(e) => setSmartQuery(e.target.value)}
                   placeholder="e.g. 10 MT Castor oil or Ashwagandha 5%"
-                  className="w-full text-xs rounded-lg border border-primary-200 bg-white px-3 py-2.5 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-800 min-h-[44px]"
+                  className="w-full text-xs rounded-lg border border-primary-200 bg-white px-3 py-2.5 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-800 min-h-[44px]"
                   maxLength={500}
                 />
                 <button

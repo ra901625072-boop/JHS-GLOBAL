@@ -86,7 +86,6 @@ export const Categories = () => {
   const defaultFormData = {
     name: '',
     slug: '',
-    hsChapter: '',
     description: '',
     icon: '',
     parentId: '',
@@ -242,7 +241,6 @@ export const Categories = () => {
       ...defaultFormData,
       parentId: defaultParentId,
       level: computedLevel,
-      hsChapter: parentCat?.hsChapter || '',
     });
     setIsDrawerOpen(true);
   };
@@ -257,7 +255,6 @@ export const Categories = () => {
     setFormData({
       name: category.name || '',
       slug: category.slug || '',
-      hsChapter: category.hsChapter || '',
       description: category.description || '',
       icon: category.icon || '',
       parentId: category.parentId ? String(category.parentId) : '',
@@ -287,15 +284,11 @@ export const Categories = () => {
   const handleParentChange = (parentIdVal) => {
     const parentIdNum = parentIdVal ? parseInt(parentIdVal, 10) : null;
     let computedLevel = 1;
-    let inheritedHs = formData.hsChapter;
 
     if (parentIdNum) {
       const parentObj = allCategories.find((c) => c.id === parentIdNum);
       if (parentObj) {
         computedLevel = Math.min(3, (parentObj.level || 1) + 1);
-        if (!inheritedHs && parentObj.hsChapter) {
-          inheritedHs = parentObj.hsChapter;
-        }
       }
     }
 
@@ -303,7 +296,6 @@ export const Categories = () => {
       ...prev,
       parentId: parentIdVal,
       level: computedLevel,
-      hsChapter: inheritedHs,
     }));
   };
 
@@ -321,7 +313,6 @@ export const Categories = () => {
     const payload = {
       name: formData.name.trim(),
       slug: formData.slug.trim() || slugify(formData.name),
-      hsChapter: formData.hsChapter ? formData.hsChapter.trim() : '',
       description: formData.description ? formData.description.trim() : '',
       icon: formData.icon ? formData.icon.trim() : '',
       parentId: formData.parentId ? parseInt(formData.parentId, 10) : null,
@@ -415,12 +406,12 @@ export const Categories = () => {
                     {row.name}
                   </button>
                   <span
-                    className={`text-[9px] px-1.5 py-0.2 rounded-full font-mono font-medium tracking-tight ${
+                    className={`font-sans text-[10px] px-2 py-0.5 rounded-full font-semibold tracking-normal ${
                       isDivision
                         ? 'bg-[[var(--admin-brand)]] text-white'
                         : isSub
                         ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                        : 'bg-neutral-100 text-neutral-600'
+                        : 'bg-neutral-100 text-neutral-700'
                     }`}
                   >
                     {isDivision ? 'Division' : isSub ? 'Subcategory' : 'Micro-segment'}
@@ -441,8 +432,8 @@ export const Categories = () => {
       render: (_, row) => {
         if (!row.parent && (!row.parentId || row.level === 1)) {
           return (
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
               Master Root
             </span>
           );
@@ -453,18 +444,6 @@ export const Categories = () => {
           </span>
         );
       },
-    },
-    {
-      key: 'hsChapter',
-      label: 'HS Chapter',
-      render: (_, row) =>
-        row.hsChapter ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono tabular-nums font-bold bg-neutral-100 text-[[var(--admin-brand)]] border border-[[var(--admin-border)]]">
-            Ch. {row.hsChapter}
-          </span>
-        ) : (
-          <span className="text-neutral-400 text-xs">—</span>
-        ),
     },
     {
       key: 'order',
@@ -675,7 +654,7 @@ export const Categories = () => {
               return prev;
             });
           }}
-          searchPlaceholder="Search categories by name, slug, or HS chapter..."
+          searchPlaceholder="Search categories by name or slug..."
           statusOptions={[
             { id: 'all', label: 'All Statuses' },
             { id: 'active', label: 'Active on Mega-Menu' },
@@ -855,7 +834,7 @@ export const Categories = () => {
         }
       >
         <form onSubmit={handleFormSubmit} className="space-y-6">
-          {/* TAB 1: DETAILS & HS CHAPTER */}
+          {/* TAB 1: DETAILS */}
           {drawerTab === 'details' && (
             <div className="space-y-4">
               <div>
@@ -870,44 +849,25 @@ export const Categories = () => {
                   required
                   className="w-full px-3.5 py-2 text-xs bg-neutral-50 border border-[[var(--admin-border)]] rounded-lg focus:bg-white focus:ring-2 focus:ring-[[var(--admin-brand)]] focus:outline-none"
                 />
-                <p className="text-[11px] text-neutral-400 mt-1">
+                <p className="type-caption text-neutral-600 mt-1">
                   Official commercial title used across catalogue headers and visitor navigation.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                    Slug Identifier
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.slug}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, slug: slugify(e.target.value) }))}
-                    placeholder="e.g. carrier-oils"
-                    className="w-full px-3.5 py-2 text-xs font-mono bg-neutral-50 border border-[[var(--admin-border)]] rounded-lg focus:bg-white focus:ring-2 focus:ring-[[var(--admin-brand)]] focus:outline-none"
-                  />
-                  <p className="text-[11px] text-neutral-400 mt-1">
-                    Unique URL path segment: /categories/{formData.slug || 'slug'}
-                  </p>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                    HS Chapter (2-digit)
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={10}
-                    value={formData.hsChapter}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, hsChapter: e.target.value }))}
-                    placeholder="e.g. 33 (Cosmetics), 13 (Botanicals), 23 (Feed)"
-                    className="w-full px-3.5 py-2 text-xs font-mono tabular-nums bg-neutral-50 border border-[[var(--admin-border)]] rounded-lg focus:bg-white focus:ring-2 focus:ring-[[var(--admin-brand)]] focus:outline-none"
-                  />
-                  <p className="text-[11px] text-neutral-400 mt-1">
-                    Harmonized System 2-digit chapter classification for customs tariffs.
-                  </p>
-                </div>
+              <div>
+                <label className="block text-xs font-semibold text-neutral-700 mb-1">
+                  Slug Identifier
+                </label>
+                <input
+                  type="text"
+                  value={formData.slug}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, slug: slugify(e.target.value) }))}
+                  placeholder="e.g. carrier-oils"
+                  className="w-full px-3.5 py-2 text-xs font-mono bg-neutral-50 border border-[[var(--admin-border)]] rounded-lg focus:bg-white focus:ring-2 focus:ring-[[var(--admin-brand)]] focus:outline-none"
+                />
+                <p className="type-caption text-neutral-600 mt-1">
+                  Unique URL path segment: /categories/{formData.slug || 'slug'}
+                </p>
               </div>
 
               <div>

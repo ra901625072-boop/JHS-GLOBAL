@@ -1,9 +1,9 @@
 import React, { lazy, Suspense } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import App from './App';
+import HomePage from '../pages/Home';
 
 // Buyer Public Pages
-const HomePage = lazy(() => import('../pages/Home'));
 const AboutPage = lazy(() => import('../pages/About'));
 const ProductsPage = lazy(() => import('../pages/Products'));
 const SubCategoryPage = lazy(() => import('../pages/SubCategory'));
@@ -35,7 +35,7 @@ const AdminUsers = lazy(() => import('../admin/pages/Users'));
 const AdminSettings = lazy(() => import('../admin/pages/Settings'));
 
 const RouteLoader = () => (
-  <div className="min-h-[50vh] flex items-center justify-center p-8 animate-in fade-in duration-150">
+  <div className="min-h-screen flex items-center justify-center p-8 animate-in fade-in duration-150">
     <div className="flex flex-col items-center gap-3">
       <div className="w-8 h-8 border-2 border-primary-800 border-t-transparent rounded-full animate-spin" />
       <span className="text-xs text-neutral-500 font-medium">Loading export specifications...</span>
@@ -51,11 +51,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: (
-          <Suspense fallback={<RouteLoader />}>
-            <HomePage />
-          </Suspense>
-        ),
+        element: <HomePage />,
       },
       {
         path: 'about-us',

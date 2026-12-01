@@ -24,7 +24,7 @@ export const RouteTransition = ({ children }) => {
   return (
     <div
       key={location.pathname}
-      className="w-full transform-gpu animate-route-enter motion-reduce:animate-none"
+      className="w-full animate-route-enter motion-reduce:animate-none"
     >
       {children}
     </div>

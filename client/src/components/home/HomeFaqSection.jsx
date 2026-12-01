@@ -133,7 +133,7 @@ export const HomeFaqSection = () => {
                           <span className="font-serif text-sm sm:text-base font-bold text-neutral-900 group-hover:text-primary-900 transition-colors block leading-snug">
                             {faq.question}
                           </span>
-                          <span className="inline-block font-mono text-[10px] text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded uppercase tracking-wider font-semibold border border-accent-200/50">
+                          <span className="inline-block type-label-eyebrow text-accent-700 bg-accent-50/80 px-2 py-0.5 rounded border border-accent-200/50">
                             {faq.group}
                           </span>
                         </div>
@@ -161,7 +161,7 @@ export const HomeFaqSection = () => {
                             <div>
                               <Link
                                 to={`/faq#${faq.slug}`}
-                                className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-primary-800 hover:text-primary-900 link-underline"
+                                className="inline-flex items-center gap-1 type-meta font-semibold text-primary-800 hover:text-primary-900 link-underline"
                               >
                                 <span>Deep-link to this question in full FAQ</span>
                                 <ArrowRight className="w-3 h-3" />

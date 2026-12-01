@@ -10,10 +10,28 @@ import {
   fetchSearchSuggestions,
 } from './api';
 
+const DIVISION_ORDER = [
+  'food-food-ingredients',
+  'personal-care-raw-materials',
+  'nutraceutical-raw-materials',
+  'animal-feed',
+];
+
+const sortExportDivisions = (categories = []) =>
+  [...categories].sort((a, b) => {
+    const ia = DIVISION_ORDER.indexOf(a.slug);
+    const ib = DIVISION_ORDER.indexOf(b.slug);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return (a.name || '').localeCompare(b.name || '');
+  });
+
 export const useCategories = () => {
   return useQuery({
     queryKey: ['categories'],
     queryFn: fetchCategories,
+    select: sortExportDivisions,
     staleTime: 10 * 60 * 1000, // 10 minutes
     gcTime: 2 * 60 * 60 * 1000,
     refetchOnWindowFocus: true,

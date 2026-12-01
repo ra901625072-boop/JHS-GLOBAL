@@ -51,22 +51,18 @@ export const Footer = () => {
     {
       name: 'Personal Care Raw Materials',
       slug: 'personal-care-raw-materials',
-      chapter: 'Ch. 33',
     },
     {
       name: 'Nutraceutical Raw Materials',
       slug: 'nutraceutical-raw-materials',
-      chapter: 'Ch. 13',
     },
     {
       name: 'Animal Feed',
       slug: 'animal-feed',
-      chapter: 'Ch. 23',
     },
     {
       name: 'Food & Food Ingredients',
       slug: 'food-food-ingredients',
-      chapter: 'Ch. 09',
     },
   ];
 
@@ -74,18 +70,10 @@ export const Footer = () => {
     if (Array.isArray(categoriesData) && categoriesData.length > 0) {
       const topLevel = categoriesData.filter((c) => !c.parentId || c.level === 0 || c.level === 1);
       if (topLevel.length > 0) {
-        return topLevel.slice(0, 4).map((c) => {
-          let chapter = '';
-          if (c.slug.includes('personal')) chapter = 'Ch. 33';
-          else if (c.slug.includes('nutra')) chapter = 'Ch. 13';
-          else if (c.slug.includes('feed')) chapter = 'Ch. 23';
-          else if (c.slug.includes('food')) chapter = 'Ch. 09';
-          return {
-            name: c.name,
-            slug: c.slug,
-            chapter,
-          };
-        });
+        return topLevel.slice(0, 4).map((c) => ({
+          name: c.name,
+          slug: c.slug,
+        }));
       }
     }
     return divisions;
@@ -101,7 +89,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-primary-900 text-neutral-300 border-t border-primary-800">
+    <footer className="bg-primary-900 text-neutral-300 border-t border-primary-800 pb-20 lg:pb-0">
       {/* Upper Pre-footer Banner */}
       <div className="border-b border-primary-800/60 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
@@ -116,7 +104,7 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="px-6 py-3 rounded-md bg-cta-500 hover:bg-cta-600 text-white font-semibold text-sm transition-all shadow-card inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-md bg-cta-600 hover:bg-cta-700 text-white font-semibold text-sm transition-all shadow-card inline-flex items-center gap-2 min-h-[44px]"
             >
               <span>Submit Detailed RFQ</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -175,22 +163,22 @@ export const Footer = () => {
                 {brandName}
               </span>
               {isUnlocking ? (
-                <span className="text-[10px] font-mono font-semibold text-accent-400 tracking-wider flex items-center gap-1 animate-pulse">
+                <span className="type-label-eyebrow text-accent-400 flex items-center gap-1 animate-pulse">
                   <span>Opening Admin Console</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               ) : firstClickFeedback ? (
-                <span className="text-[10px] font-mono text-accent-300/80 tracking-wider">
+                <span className="type-caption text-accent-300">
                   Click once more...
                 </span>
               ) : null}
             </div>
           </div>
-          <p className="mt-4 text-sm text-neutral-400 leading-relaxed max-w-sm">
+          <p className="mt-4 type-subtext text-neutral-300 max-w-sm">
             At JHS GLOBAL, our commitment begins long before the shipment leaves India — and lasts long after it reaches you. Supplying export-grade food ingredients, personal care raw materials, botanical extracts, and animal feed directly to international manufacturers and commercial importers worldwide.
           </p>
 
-          <div className="mt-6 flex flex-col gap-2.5 text-xs text-neutral-400">
+          <div className="mt-6 flex flex-col gap-2.5 type-caption text-neutral-300">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-accent-400 shrink-0" />
               <span>DGFT IEC Registered • APEDA, FIEO & Spices Board of India Member</span>
@@ -207,7 +195,7 @@ export const Footer = () => {
               href="https://instagram.com/TODO_client"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-accent-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 type-meta text-accent-400 hover:text-white transition-colors"
               aria-label="Follow JHS GLOBAL on Instagram"
             >
               <Instagram className="w-4 h-4" />
@@ -216,31 +204,28 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* 3 Export Product Divisions */}
+        {/* Export Product Divisions */}
         <div>
-          <h4 className="font-sans text-xs uppercase tracking-wider text-accent-400 font-semibold mb-4">
+          <h4 className="type-eyebrow text-accent-400 mb-4">
             Commercial Divisions
           </h4>
-          <ul className="space-y-2 text-xs">
+          <ul className="space-y-2 text-[13px]">
             {displayedDivisions.map((div) => (
               <li key={div.slug}>
                 <Link
                   to={`/products?category=${div.slug}`}
-                  className="hover:text-white transition-colors block py-0.5 font-medium flex items-center justify-between group"
+                  className="hover:text-white transition-colors block py-0.5 font-medium text-neutral-200 leading-snug"
                 >
-                  <span>{div.name}</span>
-                  <span className="font-mono text-[10px] text-accent-400/80 group-hover:text-accent-300">
-                    {div.chapter}
-                  </span>
+                  {div.name}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <h5 className="font-sans text-[11px] uppercase tracking-wider text-neutral-400 font-semibold mt-5 mb-2.5">
+          <h5 className="type-label-eyebrow text-neutral-300 mt-5 mb-2.5">
             Key Export Lines
           </h5>
-          <ul className="space-y-1.5 text-xs text-neutral-400">
+          <ul className="space-y-1.5 text-[13px] text-neutral-300">
             {keyProducts.map((p) => (
               <li key={p.slug}>
                 <Link
@@ -256,10 +241,10 @@ export const Footer = () => {
 
         {/* Trade & Export Information */}
         <div>
-          <h4 className="font-sans text-xs uppercase tracking-wider text-accent-400 font-semibold mb-4">
+          <h4 className="type-eyebrow text-accent-400 mb-4">
             Company & Trade
           </h4>
-          <ul className="space-y-2 text-xs">
+          <ul className="space-y-2 text-[13px]">
             <li>
               <Link to="/about-us" className="hover:text-white transition-colors">
                 About Us
@@ -295,10 +280,10 @@ export const Footer = () => {
 
         {/* Export Desk Contact */}
         <div>
-          <h4 className="font-sans text-xs uppercase tracking-wider text-accent-400 font-semibold mb-4">
+          <h4 className="type-eyebrow text-accent-400 mb-4">
             Registered Office
           </h4>
-          <div className="space-y-3 text-xs text-neutral-300">
+          <div className="space-y-3 text-[13px] text-neutral-300">
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-accent-400 shrink-0 mt-0.5" />
               <span className="leading-relaxed">
@@ -318,7 +303,7 @@ export const Footer = () => {
               </a>
             </div>
             <div className="pt-2 border-t border-primary-800/80">
-              <span className="block text-[11px] text-neutral-400">Supply Chain Control:</span>
+              <span className="block type-caption text-neutral-300">Supply Chain Control:</span>
               <span className="text-white font-medium">End-to-end multi-commodity consolidation</span>
             </div>
           </div>
@@ -326,10 +311,10 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Copyright & Disclaimer */}
-      <div className="border-t border-primary-800/80 py-6 px-4 text-center text-xs text-neutral-500">
+      <div className="border-t border-primary-800/80 py-6 px-4 text-center type-caption text-neutral-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} {brandName}. All rights reserved. International B2B Trade Only.</p>
-          <p className="text-neutral-400">
+          <p className="text-neutral-300">
             Commercial terms: Prices strictly on formal request • Standard Incoterms 2020 (FOB / CIF / CFR)
           </p>
         </div>
