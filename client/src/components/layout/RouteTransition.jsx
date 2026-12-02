@@ -26,57 +26,42 @@ export const RouteTransition = ({ children }) => {
   const currentContent = outlet ?? children;
 
   const [displayedPath, setDisplayedPath] = useState(location.pathname);
-  const [displayedContent, setDisplayedContent] = useState(currentContent);
+  const [exitingContent, setExitingContent] = useState(null);
   const [phase, setPhase] = useState('idle'); // 'idle' | 'exiting' | 'pre-enter' | 'entering'
 
-  const latestContentRef = useRef(currentContent);
-  latestContentRef.current = currentContent;
+  const displayedPathRef = useRef(displayedPath);
+  displayedPathRef.current = displayedPath;
+
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   const latestPathRef = useRef(location.pathname);
   latestPathRef.current = location.pathname;
 
-  // Keep same-route updates (e.g., query param filters, state updates) synced immediately
+  // Snapshot the live route element only while on the displayed route and not exiting,
+  // avoiding a useEffect dependency on `useOutlet()` (which creates a new element each render).
+  const stableContentRef = useRef(currentContent);
+  if (location.pathname === displayedPath && phase !== 'exiting') {
+    stableContentRef.current = currentContent;
+  }
+
+  // Orchestrate exit -> invisible scroll reset -> enter on pathname changes.
+  // Depends strictly on location.pathname so updating displayedPath/phase inside
+  // the transition does not trigger cleanup and cancel the enter rAFs/timers.
   useEffect(() => {
-    if (location.pathname === displayedPath && phase === 'idle') {
-      setDisplayedContent(currentContent);
-    }
-  }, [currentContent, location.pathname, displayedPath, phase]);
-
-  // Orchestrate exit -> invisible scroll reset -> enter on pathname changes
-  useEffect(() => {
-    if (location.pathname === displayedPath) return;
-
-    const reduced = isReducedMotion();
-    if (reduced) {
-      resetScrollTop();
-      setDisplayedPath(location.pathname);
-      setDisplayedContent(latestContentRef.current);
-      setPhase('pre-enter');
-      const raf = window.requestAnimationFrame(() => {
-        setPhase('entering');
-      });
-      const timer = window.setTimeout(() => {
-        setPhase('idle');
-      }, motionTokens.duration.reduced + 20);
-      return () => {
-        window.cancelAnimationFrame(raf);
-        window.clearTimeout(timer);
-      };
-    }
-
-    setPhase('exiting');
-
+    let exitTimer = null;
+    let enterTimer = null;
     let raf1 = null;
     let raf2 = null;
-    let enterTimer = null;
 
-    const exitTimer = window.setTimeout(() => {
-      // Scroll reset happens at opacity: 0 before mounting the incoming page
-      resetScrollTop();
-      setDisplayedPath(latestPathRef.current);
-      setDisplayedContent(latestContentRef.current);
-      setPhase('pre-enter');
+    const clearPending = () => {
+      if (exitTimer !== null) window.clearTimeout(exitTimer);
+      if (enterTimer !== null) window.clearTimeout(enterTimer);
+      if (raf1 !== null) window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
 
+    const scheduleEnter = (durationMs) => {
       raf1 = window.requestAnimationFrame(() => {
         raf2 = window.requestAnimationFrame(() => {
           setPhase('entering');
@@ -85,16 +70,47 @@ export const RouteTransition = ({ children }) => {
 
       enterTimer = window.setTimeout(() => {
         setPhase('idle');
-      }, motionTokens.duration.page + 30);
+      }, durationMs + 60);
+    };
+
+    if (location.pathname === displayedPathRef.current) {
+      if (phaseRef.current === 'exiting') {
+        setExitingContent(null);
+        setPhase('idle');
+      }
+      return clearPending;
+    }
+
+    const reduced = isReducedMotion();
+    if (reduced) {
+      resetScrollTop();
+      displayedPathRef.current = location.pathname;
+      setDisplayedPath(location.pathname);
+      setExitingContent(null);
+      setPhase('pre-enter');
+      scheduleEnter(motionTokens.duration.reduced);
+      return clearPending;
+    }
+
+    setExitingContent(stableContentRef.current);
+    setPhase('exiting');
+
+    exitTimer = window.setTimeout(() => {
+      // Scroll reset happens at opacity: 0 before mounting the incoming page
+      resetScrollTop();
+      displayedPathRef.current = latestPathRef.current;
+      setDisplayedPath(latestPathRef.current);
+      setExitingContent(null);
+      setPhase('pre-enter');
+      scheduleEnter(motionTokens.duration.page);
     }, motionTokens.duration.pageExit);
 
-    return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(enterTimer);
-      if (raf1) window.cancelAnimationFrame(raf1);
-      if (raf2) window.cancelAnimationFrame(raf2);
-    };
-  }, [location.pathname, displayedPath]);
+    return clearPending;
+  }, [location.pathname]);
+
+  const renderedContent =
+    exitingContent ??
+    (location.pathname === displayedPath ? currentContent : stableContentRef.current);
 
   const reduced = isReducedMotion();
 
@@ -134,7 +150,7 @@ export const RouteTransition = ({ children }) => {
 
   return (
     <div key={displayedPath} className="w-full" style={style}>
-      {displayedContent}
+      {renderedContent}
     </div>
   );
 };
