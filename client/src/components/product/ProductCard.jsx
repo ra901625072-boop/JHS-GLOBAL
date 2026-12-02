@@ -167,7 +167,8 @@ export const ProductCard = ({ product }) => {
       <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2">
         <Link
           to={`/products/${product.slug}`}
-          className="w-full inline-flex items-center justify-center text-xs font-semibold px-2 sm:px-3 py-2 rounded-lg border border-neutral-300 hover:border-primary-800 text-neutral-700 hover:text-primary-800 hover:bg-neutral-50 active:scale-[0.98] transition-all duration-150 min-h-[44px] lg:min-h-0 lg:h-10 whitespace-nowrap"
+          className="w-full inline-flex items-center justify-center text-xs font-semibold px-2 sm:px-3 py-2 rounded-lg border border-neutral-300 hover:border-primary-800 text-neutral-700 hover:text-primary-800 hover:bg-neutral-50 active:scale-[0.97] transition-[transform,border-color,color,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] lg:min-h-0 lg:h-10 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800"
+          style={{ transitionTimingFunction: 'var(--ease-standard)' }}
         >
           <span>View Specs</span>
         </Link>

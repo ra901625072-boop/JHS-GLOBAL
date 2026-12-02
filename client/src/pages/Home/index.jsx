@@ -32,7 +32,7 @@ import ProductShowcaseMarquee from '../../components/home/ProductShowcaseMarquee
 import GovCertificationsSection from '../../components/home/GovCertificationsSection';
 import HomeFaqSection from '../../components/home/HomeFaqSection';
 import AnimatedCounter from '../../components/ui/AnimatedCounter';
-import { isReducedMotion } from '../../styles/motion';
+import { motionTokens, isReducedMotion } from '../../styles/motion';
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -45,73 +45,101 @@ export const HomePage = () => {
   const brandName = import.meta.env.VITE_BRAND_NAME || 'JHS GLOBAL';
   const heroRef = useRef(null);
 
-  // Signature Moment: The Port Gateway Unveil (Home Hero)
+  // Signature Moment: Staggered Home Hero Unveil (compositor-only, 60ms stagger, max 5 items)
   useEffect(() => {
-    if (isReducedMotion() || !heroRef.current) return;
+    const container = heroRef.current;
+    if (!container) return;
 
-    let ctx = null;
-    let isCancelled = false;
+    const groups = [
+      container.querySelector('.hero-eyebrow'),
+      ...Array.from(container.querySelectorAll('.hero-line')),
+      container.querySelector('.hero-subtext'),
+      container.querySelector('.hero-cta'),
+    ].filter(Boolean);
 
-    import('gsap').then(({ gsap }) => {
-      if (isCancelled || !heroRef.current) return;
+    const trustItems = Array.from(container.querySelectorAll('.hero-trust-item'));
+    const maps = Array.from(container.querySelectorAll('.hero-map'));
+    const allTargets = [...groups, ...trustItems, ...maps];
+    if (allTargets.length === 0) return;
 
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const reduced = isReducedMotion();
+    const durationMs = reduced ? motionTokens.duration.reduced : motionTokens.duration.hero;
+    const staggerMs = reduced ? 0 : motionTokens.stagger.ms;
+    const ease = reduced ? 'ease-out' : motionTokens.easing.standard;
+    const travel = reduced ? 0 : motionTokens.distance.hero;
 
-        // 1. World Trade Map ascends with soft dimensional scale & fade
-        tl.fromTo(
-          '.hero-map',
-          { opacity: 0, scale: 0.95, y: 15 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: 'power3.out' },
-          0.05
-        )
-        // 2. Accreditation Pill settles in promptly
-        .fromTo(
-          '.hero-eyebrow',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' },
-          0.08
-        )
-        // 3. Line-masked headline ascending reveal (crisp, noble 0.75s, 20px travel)
-        .fromTo(
-          '.hero-line',
-          { opacity: 0, y: 22 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            ease: 'power3.out',
-            stagger: 0.08,
-          },
-          0.18
-        )
-        // 4. Subtext description paragraph
-        .fromTo(
-          '.hero-subtext',
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
-          0.42
-        )
-        // 5. Conversion CTAs glide into place
-        .fromTo(
-          '.hero-cta',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' },
-          0.52
-        )
-        // 6. Micro trust points sequential entry
-        .fromTo(
-          '.hero-trust-item',
-          { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.04 },
-          0.62
+    allTargets.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = travel ? `translate3d(0, ${travel}px, 0)` : 'none';
+    });
+
+    const timers = [];
+    const raf = window.requestAnimationFrame(() => {
+      groups.forEach((el, idx) => {
+        const delayMs = Math.min(idx, motionTokens.stagger.maxItems - 1) * staggerMs;
+        el.style.willChange = reduced ? 'opacity' : 'transform, opacity';
+        el.style.transitionProperty = reduced ? 'opacity' : 'opacity, transform';
+        el.style.transitionDuration = `${durationMs}ms`;
+        el.style.transitionTimingFunction = ease;
+        el.style.transitionDelay = `${delayMs}ms`;
+        void el.offsetWidth;
+        el.style.opacity = '1';
+        el.style.transform = reduced ? 'none' : 'translate3d(0, 0, 0)';
+
+        timers.push(
+          window.setTimeout(() => {
+            el.style.willChange = 'auto';
+            el.style.transition = '';
+            el.style.transform = '';
+          }, durationMs + delayMs + 60)
         );
-      }, heroRef);
+      });
+
+      const trustBaseDelay = reduced ? 0 : Math.min(groups.length, 4) * staggerMs;
+      trustItems.forEach((el, idx) => {
+        const delayMs = trustBaseDelay + Math.min(idx, 4) * (reduced ? 0 : 40);
+        el.style.willChange = reduced ? 'opacity' : 'transform, opacity';
+        el.style.transitionProperty = reduced ? 'opacity' : 'opacity, transform';
+        el.style.transitionDuration = `${durationMs}ms`;
+        el.style.transitionTimingFunction = ease;
+        el.style.transitionDelay = `${delayMs}ms`;
+        void el.offsetWidth;
+        el.style.opacity = '1';
+        el.style.transform = reduced ? 'none' : 'translate3d(0, 0, 0)';
+
+        timers.push(
+          window.setTimeout(() => {
+            el.style.willChange = 'auto';
+            el.style.transition = '';
+            el.style.transform = '';
+          }, durationMs + delayMs + 60)
+        );
+      });
+
+      maps.forEach((el) => {
+        el.style.willChange = reduced ? 'opacity' : 'transform, opacity';
+        el.style.transitionProperty = reduced ? 'opacity' : 'opacity, transform';
+        el.style.transitionDuration = `${reduced ? motionTokens.duration.reduced : motionTokens.duration.reveal}ms`;
+        el.style.transitionTimingFunction = ease;
+        el.style.transitionDelay = reduced ? '0ms' : '60ms';
+        void el.offsetWidth;
+        el.style.opacity = '1';
+        el.style.transform = reduced ? 'none' : 'translate3d(0, 0, 0)';
+
+        timers.push(
+          window.setTimeout(() => {
+            el.style.willChange = 'auto';
+            el.style.transition = '';
+            el.style.transform = '';
+          }, (reduced ? motionTokens.duration.reduced : motionTokens.duration.reveal) + 120)
+        );
+      });
     });
 
     return () => {
-      isCancelled = true;
-      if (ctx) ctx.revert();
+      window.cancelAnimationFrame(raf);
+      timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
@@ -340,17 +368,17 @@ export const HomePage = () => {
                   variant="cta"
                   size="lg"
                   onClick={() => setIsDrawerOpen(true)}
-                  className="shadow-hover flex items-center justify-center gap-2 h-12 px-7 text-xs sm:text-sm font-bold whitespace-nowrap rounded-xl transition-all"
+                  className="group shadow-hover flex items-center justify-center gap-2 h-12 px-7 text-xs sm:text-sm font-bold whitespace-nowrap rounded-xl"
                 >
                   <span>Request a Quote (RFQ)</span>
-                  <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 shrink-0 cta-arrow" />
                 </Button>
 
                 <Button
                   variant="outline-light"
                   size="lg"
                   onClick={() => navigate('/products')}
-                  className="border border-white/20 hover:border-accent-400/80 bg-white/[0.06] hover:bg-white/[0.12] text-white hover:text-accent-300 h-12 px-7 text-xs sm:text-sm font-semibold whitespace-nowrap shadow-xs flex items-center justify-center transition-all duration-200 backdrop-blur-xs rounded-xl"
+                  className="border border-white/20 hover:border-accent-400/80 bg-white/[0.06] hover:bg-white/[0.12] text-white hover:text-accent-300 h-12 px-7 text-xs sm:text-sm font-semibold whitespace-nowrap shadow-xs flex items-center justify-center transition-[transform,background-color,border-color,color] duration-[var(--duration-hover)] backdrop-blur-xs rounded-xl"
                 >
                   Explore Products
                 </Button>
@@ -447,7 +475,7 @@ export const HomePage = () => {
                 </h2>
               </Reveal>
 
-              <Reveal direction="up" delay={0.1} className="space-y-4 text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
+              <Reveal direction="up" delay={0.06} className="space-y-4 text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
                 <p>
                   <strong className="text-neutral-900 font-semibold">{brandName}</strong> manages the complete export lifecycle from agricultural growing belts and processing facilities to international container delivery. We bridge the gap between primary Indian production centers and discerning global buyers who require verified specifications, transparent communication, and reliable sea freight execution.
                 </p>
@@ -460,7 +488,7 @@ export const HomePage = () => {
               </Reveal>
 
               {/* 3 Strategic Supply Chain Pillars */}
-              <Reveal direction="up" delay={0.15} className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <Reveal direction="up" delay={0.12} className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
                   <span className="type-label-eyebrow text-accent-700 block mb-1.5">MULTI-CATEGORY CONSOLIDATION</span>
                   <span className="type-subtext text-neutral-600 font-medium block">
@@ -484,7 +512,7 @@ export const HomePage = () => {
 
             {/* Right Column: The Sourcing Pledge Dark Hero Card */}
             <div className="lg:col-span-5">
-              <Reveal direction="up" delay={0.15}>
+              <Reveal direction="up" delay={0.06}>
                 <div className="p-8 sm:p-10 rounded-3xl bg-[#091b13] text-white shadow-xl border border-primary-800/80 relative overflow-hidden flex flex-col justify-between">
                   <div className="absolute top-0 right-0 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
                   <div>
@@ -574,14 +602,14 @@ export const HomePage = () => {
             </p>
           </Reveal>
 
-          <Reveal direction="up" cascade stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {applicationSectors.map((sector, idx) => {
               const SectorIcon = sector.icon;
               return (
                 <Link
                   key={idx}
                   to={`/products?category=${sector.slug}`}
-                  className="rounded-xl border border-surface-border bg-white shadow-subtle hover:shadow-card hover:border-accent-500/50 hover:-translate-y-1.5 transition-all duration-300 transform-gpu flex flex-col justify-between group overflow-hidden"
+                  className="rounded-xl border border-surface-border bg-white shadow-subtle hover:shadow-card hover:border-accent-500/50 hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-[var(--duration-hover)] transform-gpu flex flex-col justify-between group overflow-hidden"
                   style={{ transitionTimingFunction: 'var(--ease-standard)' }}
                 >
                   <div>
@@ -623,9 +651,9 @@ export const HomePage = () => {
                   </div>
 
                   <div className="p-5 pt-0">
-                    <div className="pt-3 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-primary-800 group-hover:text-accent-600 transition-colors">
+                    <div className="pt-3 border-t border-surface-border flex items-center justify-between text-xs font-semibold text-primary-800 group-hover:text-accent-600 transition-colors duration-[var(--duration-hover)]">
                       <span>Explore Division</span>
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <ChevronRight className="w-3.5 h-3.5 cta-arrow" />
                     </div>
                   </div>
                 </Link>
@@ -633,13 +661,14 @@ export const HomePage = () => {
             })}
           </Reveal>
 
-          <Reveal direction="up" delay={0.15} className="mt-12 text-center">
+          <Reveal direction="up" delay={0.06} className="mt-12 text-center">
             <Link
               to="/products"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary-900 hover:bg-primary-950 text-white font-bold text-xs sm:text-sm shadow-card hover:shadow-hover transition-all duration-150 group"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary-900 hover:bg-primary-950 active:scale-[0.97] text-white font-bold text-xs sm:text-sm shadow-card hover:shadow-hover transition-[transform,background-color,box-shadow] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] group"
+              style={{ transitionTimingFunction: 'var(--ease-standard)' }}
             >
               <span>Explore Complete Export Catalogue ({totalProductsCount}+ Commodities)</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 cta-arrow" />
             </Link>
           </Reveal>
         </div>
@@ -659,7 +688,7 @@ export const HomePage = () => {
           </p>
         </Reveal>
 
-        <Reveal direction="up" cascade stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {qaSteps.map((step, idx) => (
             <div
               key={idx}
@@ -694,7 +723,7 @@ export const HomePage = () => {
             </p>
           </Reveal>
 
-          <Reveal direction="up" cascade stagger={0.07} className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {workflowSteps.map((step) => (
               <div
                 key={step.num}
@@ -749,9 +778,7 @@ export const HomePage = () => {
       <section className="bg-surface-canvas py-20 px-4 sm:px-6 lg:px-8">
         <Reveal
           direction="up"
-          distance={20}
-          duration={0.6}
-          className="max-w-4xl mx-auto text-center p-10 sm:p-14 rounded-2xl border border-surface-border bg-white shadow-card hover:shadow-hover transition-shadow duration-300"
+          className="max-w-4xl mx-auto text-center p-10 sm:p-14 rounded-2xl border border-surface-border bg-white shadow-card hover:shadow-hover transition-shadow duration-[var(--duration-ui)]"
         >
           <span className="px-3 py-1 rounded-full bg-cta-100 text-cta-700 text-xs font-semibold inline-block mb-4">
             Guaranteed 48-Hour Response Turnaround

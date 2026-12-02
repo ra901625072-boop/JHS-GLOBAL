@@ -77,10 +77,10 @@ export const CertificationMarquee = () => {
         <div className="shrink-0 z-10 bg-white pl-4 sm:pl-6 border-l border-surface-border hidden md:block">
           <a
             href="#certifications-documents"
-            className="text-primary-800 hover:text-accent-600 font-semibold text-xs inline-flex items-center gap-1 transition-colors duration-150 link-underline"
+            className="group text-primary-800 hover:text-accent-600 font-semibold text-xs inline-flex items-center gap-1 transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 rounded"
           >
             <span>Inspect Documents</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 cta-arrow" />
           </a>
         </div>
       </div>

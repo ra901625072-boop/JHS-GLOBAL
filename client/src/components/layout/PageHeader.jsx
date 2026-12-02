@@ -1,14 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { isReducedMotion } from '../../styles/motion';
+import { motionTokens, isReducedMotion } from '../../styles/motion';
 
 /**
  * PageHeader Component
  *
- * Signature calm, masked entrance header for secondary pages.
- * - Slow-feeling, noble typography reveal through overflow mask.
- * - Subtle background ambient drift and gold dot grid depth.
- * - Isolated GSAP context for zero memory leaks and automatic cleanup.
- * - Bypasses immediately when prefers-reduced-motion is active.
+ * Signature staggered hero header for secondary pages.
+ * - Staggers eyebrow, masked title, description, and actions using 60ms steps over 450ms.
+ * - Strictly compositor properties (`opacity` and `transform`), clearing `will-change` after settle.
+ * - Under prefers-reduced-motion: disables stagger and replaces transforms with a 150ms opacity fade.
  */
 export const PageHeader = ({
   eyebrow,
@@ -21,64 +20,60 @@ export const PageHeader = ({
   const headerRef = useRef(null);
 
   useEffect(() => {
-    if (isReducedMotion() || !headerRef.current) return;
+    const container = headerRef.current;
+    if (!container) return;
 
-    let ctx = null;
-    let isCancelled = false;
+    const selectors = [
+      '.page-header-eyebrow',
+      '.page-header-title',
+      '.page-header-desc',
+      '.page-header-actions',
+    ];
+    const items = selectors
+      .map((sel) => container.querySelector(sel))
+      .filter(Boolean);
 
-    import('gsap').then(({ gsap }) => {
-      if (isCancelled || !headerRef.current) return;
+    if (items.length === 0) return;
 
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const reduced = isReducedMotion();
+    const durationMs = reduced ? motionTokens.duration.reduced : motionTokens.duration.hero;
+    const staggerMs = reduced ? 0 : motionTokens.stagger.ms;
+    const ease = reduced ? 'ease-out' : motionTokens.easing.standard;
+    const travel = reduced ? 0 : motionTokens.distance.reveal;
 
-        // 1. Eyebrow badge / pill soft settle
-        if (eyebrow || badge) {
-          tl.fromTo(
-            '.page-header-eyebrow',
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.45 }
-          );
-        }
+    items.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = travel ? `translate3d(0, ${travel}px, 0)` : 'none';
+    });
 
-        // 2. Noble masked headline ascending reveal
-        tl.fromTo(
-          '.page-header-title',
-          { opacity: 0, y: 22 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-          },
-          eyebrow || badge ? '-=0.3' : 0
-        );
+    const timers = [];
+    const raf = window.requestAnimationFrame(() => {
+      items.forEach((el, idx) => {
+        const delayMs = idx * staggerMs;
+        el.style.willChange = reduced ? 'opacity' : 'transform, opacity';
+        el.style.transitionProperty = reduced ? 'opacity' : 'opacity, transform';
+        el.style.transitionDuration = `${durationMs}ms`;
+        el.style.transitionTimingFunction = ease;
+        el.style.transitionDelay = `${delayMs}ms`;
 
-        // 3. Subtext description paragraph
-        if (description) {
-          tl.fromTo(
-            '.page-header-desc',
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.55 },
-            '-=0.45'
-          );
-        }
+        void el.offsetWidth;
 
-        // 4. Optional actions
-        if (actions) {
-          tl.fromTo(
-            '.page-header-actions',
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.45 },
-            '-=0.35'
-          );
-        }
-      }, headerRef);
+        el.style.opacity = '1';
+        el.style.transform = reduced ? 'none' : 'translate3d(0, 0, 0)';
+
+        const t = window.setTimeout(() => {
+          el.style.willChange = 'auto';
+          el.style.transition = '';
+          el.style.transform = '';
+        }, durationMs + delayMs + 60);
+        timers.push(t);
+      });
     });
 
     return () => {
-      isCancelled = true;
-      if (ctx) ctx.revert();
+      window.cancelAnimationFrame(raf);
+      timers.forEach((t) => window.clearTimeout(t));
     };
   }, [eyebrow, title, description]);
 
@@ -102,7 +97,7 @@ export const PageHeader = ({
             </span>
           ) : null}
 
-          {/* Masked Headline for slow, noble reveal */}
+          {/* Masked Headline for crisp, noble reveal */}
           <div className="overflow-hidden">
             <h1 className="page-header-title font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
               {title}

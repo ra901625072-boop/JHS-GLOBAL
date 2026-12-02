@@ -6,8 +6,9 @@ import { clsx } from 'clsx';
  * Button Component
  *
  * Micro-interactions:
- * - 150ms hover duration with standard decelerated curve.
- * - 0.98x active press scaling for tactile feedback on click/tap.
+ * - 200ms hover duration with standard decelerated curve.
+ * - 0.97x active press scaling over 120ms for tactile feedback on click/tap.
+ * - Keyboard-only :focus-visible ring; mouse hover/click never displays focus ring.
  * - Disabled state prevents pointer events and scaling.
  */
 export const Button = ({
@@ -22,23 +23,23 @@ export const Button = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-md transition-all duration-150 active:scale-[0.98] transform-gpu focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 select-none min-h-[44px]';
+    'group inline-flex items-center justify-center font-medium rounded-md transition-[transform,background-color,border-color,box-shadow,color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] active:scale-[0.97] motion-reduce:active:scale-100 transform-gpu focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 select-none min-h-[44px]';
 
   const variants = {
     // High-contrast conversion button
-    cta: 'bg-cta-600 hover:bg-cta-700 text-white shadow-card hover:shadow-hover focus:ring-cta-600 font-semibold',
+    cta: 'bg-cta-600 hover:bg-cta-700 text-white shadow-card hover:shadow-hover focus-visible:ring-cta-600 font-semibold',
     // Trust brand primary
-    primary: 'bg-primary-800 hover:bg-primary-900 text-white focus:ring-primary-800 shadow-subtle hover:shadow-card',
+    primary: 'bg-primary-800 hover:bg-primary-900 text-white focus-visible:ring-primary-800 shadow-subtle hover:shadow-card',
     // Sparing gold accent
-    accent: 'bg-accent-700 hover:bg-accent-800 text-white focus:ring-accent-700',
+    accent: 'bg-accent-700 hover:bg-accent-800 text-white focus-visible:ring-accent-700',
     // Outline (for light surfaces)
-    outline: 'border border-primary-800 text-primary-800 hover:bg-primary-50 focus:ring-primary-800',
+    outline: 'border border-primary-800 text-primary-800 hover:bg-primary-50 focus-visible:ring-primary-800',
     // Outline on dark backgrounds (Hero, dark sections)
-    'outline-light': 'border border-neutral-300/60 hover:border-white text-white hover:text-white bg-white/5 hover:bg-white/15 focus:ring-white/50 backdrop-blur-xs',
+    'outline-light': 'border border-neutral-300/60 hover:border-white text-white hover:text-white bg-white/5 hover:bg-white/15 focus-visible:ring-white/50 backdrop-blur-xs',
     // Secondary subtle
-    secondary: 'bg-neutral-100 hover:bg-neutral-200 text-neutral-800 focus:ring-neutral-400',
+    secondary: 'bg-neutral-100 hover:bg-neutral-200 text-neutral-800 focus-visible:ring-neutral-400',
     // Ghost
-    ghost: 'hover:bg-neutral-100 text-neutral-700 focus:ring-neutral-300',
+    ghost: 'hover:bg-neutral-100 text-neutral-700 focus-visible:ring-neutral-300',
   };
 
   const sizes = {

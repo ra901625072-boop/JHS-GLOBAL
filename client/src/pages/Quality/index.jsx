@@ -273,17 +273,27 @@ export const QualityPage = () => {
             {displayCertificates.map((cert) => (
               <div
                 key={cert._id}
-                className="bg-white rounded-2xl border border-surface-border p-5 shadow-subtle hover:shadow-card hover:border-primary-700/40 transition-all duration-300 flex flex-col justify-between group"
+                onClick={() => setActiveLightboxDoc(cert)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveLightboxDoc(cert);
+                  }
+                }}
+                aria-label={`Inspect ${cert.name}`}
+                className="bg-white rounded-2xl border border-surface-border p-5 shadow-subtle hover:scale-[1.02] hover:shadow-[0_20px_40px_-12px_rgba(5,20,11,0.16)] hover:border-primary-700/40 active:scale-[0.97] transition-[transform,box-shadow,border-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 transform-gpu motion-reduce:hover:scale-100"
+                style={{ transitionTimingFunction: 'var(--ease-standard)' }}
               >
                 <div>
                   {/* Document Preview Mount */}
                   <div
-                    onClick={() => setActiveLightboxDoc(cert)}
-                    className="relative aspect-[4/4.3] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/80 p-2 sm:p-3 flex items-center justify-center cursor-pointer group-hover:border-primary-700/30 transition-colors shadow-inner"
+                    className="relative aspect-[4/4.3] w-full bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/80 p-2 sm:p-3 flex items-center justify-center group-hover:border-primary-700/30 transition-colors duration-[var(--duration-hover)] shadow-inner"
                   >
                     {cert.isTextBadge || !cert.image || failedImages[cert._id] ? (
-                      <div className="w-full h-full bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/70 rounded-lg border border-amber-200/70 p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-inner group-hover:border-primary-700/40 transition-colors">
-                        <div className="w-11 h-11 rounded-full bg-amber-100/90 border border-amber-300 flex items-center justify-center mb-2 shadow-2xs group-hover:scale-105 transition-transform">
+                      <div className="w-full h-full bg-gradient-to-br from-amber-50/90 via-white to-emerald-50/70 rounded-lg border border-amber-200/70 p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-inner group-hover:border-primary-700/40 transition-colors duration-[var(--duration-hover)]">
+                        <div className="w-11 h-11 rounded-full bg-amber-100/90 border border-amber-300 flex items-center justify-center mb-2 shadow-2xs">
                           <Award className="w-5 h-5 text-amber-800" />
                         </div>
                         <span className="font-serif font-bold text-xs sm:text-sm text-neutral-900 tracking-tight leading-snug">
@@ -308,20 +318,26 @@ export const QualityPage = () => {
                           loading="lazy"
                           decoding="async"
                           onError={() => setFailedImages((prev) => ({ ...prev, [cert._id]: true }))}
-                          className="w-full h-full object-contain rounded filter contrast-[1.02] shadow-2xs group-hover:scale-[1.03] transition-transform duration-300"
+                          className="w-full h-full object-contain rounded filter contrast-[1.02] shadow-2xs"
                         />
                       </picture>
                     )}
 
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-neutral-950/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-xl p-3">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-900 text-xs font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-200">
+                    {/* 12% Light Scrim + Inspect Chip (no grey overlay) */}
+                    <div
+                      className="absolute inset-0 bg-white/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-[var(--duration-hover)] flex items-center justify-center rounded-xl p-3 pointer-events-none"
+                      style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+                    >
+                      <span
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-neutral-900 text-xs font-bold shadow-[0_8px_20px_-4px_rgba(5,20,11,0.22)] border border-primary-950/10 transform translate-y-1.5 group-hover:translate-y-0 transition-transform duration-[var(--duration-hover)]"
+                        style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+                      >
                         <Eye className="w-3.5 h-3.5 text-primary-800" />
-                        <span>Inspect Certificate</span>
+                        <span>Inspect</span>
                       </span>
                     </div>
 
-                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-neutral-200 type-label-eyebrow text-[10px] text-neutral-700 shadow-2xs group-hover:opacity-0 transition-opacity">
+                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-neutral-200 type-label-eyebrow text-[10px] text-neutral-700 shadow-2xs group-hover:opacity-0 transition-opacity duration-[var(--duration-hover)]">
                       Verified
                     </div>
                   </div>
@@ -355,7 +371,8 @@ export const QualityPage = () => {
                     <a
                       href={cert.file.url}
                       download
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-800 hover:text-accent-600 transition-colors p-1"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-800 hover:text-accent-600 transition-colors p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 rounded"
                       title="Download Official PDF"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -364,7 +381,8 @@ export const QualityPage = () => {
                   ) : (
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-800 hover:text-accent-600 transition-colors p-1"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-800 hover:text-accent-600 transition-colors p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 rounded"
                       title="Request Official Accreditation Dossier"
                     >
                       <FileText className="w-3.5 h-3.5" />
@@ -423,13 +441,13 @@ export const QualityPage = () => {
             role="dialog"
             aria-modal="true"
             data-lenis-prevent
-            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-neutral-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-neutral-950/80 backdrop-blur-sm motion-fade-in"
             onClick={() => setActiveLightboxDoc(null)}
           >
             <div
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-neutral-200 flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+              className="relative w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-neutral-200 flex flex-col overflow-hidden motion-modal-enter"
             >
               {/* Modal Header */}
               <div className="p-4 sm:p-5 bg-primary-950 text-white flex items-center justify-between border-b border-primary-800">

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { sendAiChatMessage, submitAiChatFeedback } from '../../features/ai/api';
 import { useQuoteBasket } from '../../features/quoteBasket/context';
+import { useFooterClearance } from '../../hooks/useFooterClearance';
 import WhatsAppIcon from '../common/WhatsAppIcon';
 
 export { openAiAssistant } from './chatEvents';
@@ -169,6 +170,7 @@ export const ChatWidget = () => {
 
   const location = useLocation();
   const { addItem, setIsDrawerOpen } = useQuoteBasket();
+  const isOverFooter = useFooterClearance();
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const triggerBtnRef = useRef(null);
@@ -430,38 +432,49 @@ export const ChatWidget = () => {
         />
       )}
 
-      {/* Floating Trigger Button: Reliably placed above WhatsApp on mobile with clear AI badge */}
+      {/* Floating Trigger Button: 400ms delayed entrance + never overlaps footer CTA */}
       <aside
         aria-label="Interactive AI Export Assistant"
-        className="fixed bottom-[140px] sm:bottom-36 lg:bottom-24 right-4 sm:right-6 z-40 flex items-center group select-none"
+        className={`fixed bottom-[140px] sm:bottom-36 lg:bottom-24 right-4 sm:right-6 z-40 select-none transition-[opacity,transform] duration-[var(--duration-hover)] motion-reduce:transition-opacity ${
+          isOverFooter && !isOpen
+            ? 'opacity-0 translate-y-2 scale-90 motion-reduce:translate-y-0 motion-reduce:scale-100 pointer-events-none'
+            : 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
+        }`}
+        style={{ transitionTimingFunction: 'var(--ease-standard)' }}
       >
-        <span className="hidden sm:inline-block mr-3 px-3 py-1.5 rounded-md bg-neutral-900/90 text-white text-xs font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-          Ask Export Desk AI
-        </span>
-        <button
-          ref={triggerBtnRef}
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? 'Close Trade Assistant' : 'Open Trade Assistant'}
-          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary-950 hover:bg-primary-900 active:scale-95 text-accent-400 border border-accent-500/40 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(14,59,46,0.5),0_4px_10px_-2px_rgba(0,0,0,0.2)] hover:shadow-xl hover:scale-105 transition-all duration-200 min-h-[44px] min-w-[44px] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500"
-        >
-          {isOpen ? (
-            <X className="w-6 h-6 text-neutral-100" />
-          ) : (
-            <div className="relative flex items-center justify-center">
-              <Bot className="w-6 h-6 sm:w-7 sm:h-7 text-accent-400" />
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500" />
-              </span>
-              {/* Distinct Mobile "AI" Indicator Badge */}
-              <span className="absolute -bottom-2 -right-1 px-1.5 py-0.5 rounded-full bg-[#c59b27] text-neutral-950 font-black text-[8px] tracking-wider uppercase shadow-xs border border-primary-950">
-                AI
-              </span>
-            </div>
-          )}
-        </button>
+        <div className="flex items-center group motion-fab-enter">
+          <span
+            className="hidden sm:inline-block mr-3 px-3 py-1.5 rounded-md bg-neutral-900/90 text-white text-xs font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-[var(--duration-hover)] pointer-events-none"
+            style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+          >
+            Ask Export Desk AI
+          </span>
+          <button
+            ref={triggerBtnRef}
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? 'Close Trade Assistant' : 'Open Trade Assistant'}
+            className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary-950 hover:bg-primary-900 active:scale-[0.97] text-accent-400 border border-accent-500/40 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(14,59,46,0.5),0_4px_10px_-2px_rgba(0,0,0,0.2)] hover:shadow-xl hover:scale-105 transition-[transform,background-color,box-shadow] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] min-w-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-500 motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+            style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+          >
+            {isOpen ? (
+              <X className="w-6 h-6 text-neutral-100" />
+            ) : (
+              <div className="relative flex items-center justify-center">
+                <Bot className="w-6 h-6 sm:w-7 sm:h-7 text-accent-400" />
+                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500" />
+                </span>
+                {/* Distinct Mobile "AI" Indicator Badge */}
+                <span className="absolute -bottom-2 -right-1 px-1.5 py-0.5 rounded-full bg-[#c59b27] text-neutral-950 font-black text-[8px] tracking-wider uppercase shadow-xs border border-primary-950">
+                  AI
+                </span>
+              </div>
+            )}
+          </button>
+        </div>
       </aside>
 
       {/* Chat Popover / Mobile Bottom Sheet Window */}

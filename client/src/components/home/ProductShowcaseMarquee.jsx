@@ -76,10 +76,10 @@ export const ProductShowcaseMarquee = () => {
 
           <Link
             to="/products"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-900 hover:text-accent-700 transition-colors duration-150 group shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-900 hover:text-accent-700 transition-colors duration-[var(--duration-hover)] group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 rounded"
           >
-            <span>Explore Full 20+ Commodity Catalogue</span>
-            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-200" />
+            <span className="link-underline">Explore Full 20+ Commodity Catalogue</span>
+            <ArrowRight className="w-4 h-4 cta-arrow" />
           </Link>
         </div>
       </div>

@@ -42,7 +42,7 @@ export const StickyMobileQuoteBar = () => {
         <button
           type="button"
           onClick={() => setIsDrawerOpen(true)}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-[0.97] transition-all min-h-[44px] shrink-0 border border-neutral-200/80 focus:outline-none focus:ring-2 focus:ring-primary-800"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-[0.97] transition-[transform,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] shrink-0 border border-neutral-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800"
           aria-label={`View Quote Basket (${totalItemCount} commodities)`}
         >
           <div className="relative flex items-center justify-center">
@@ -65,7 +65,7 @@ export const StickyMobileQuoteBar = () => {
         <button
           type="button"
           onClick={handlePrimaryAction}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cta-600 hover:bg-cta-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition-all duration-150 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-cta-600"
+          className="group flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cta-600 hover:bg-cta-700 active:scale-[0.97] text-white text-xs font-bold shadow-sm transition-[transform,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cta-600"
         >
           {isContactPage ? (
             <>
@@ -75,7 +75,7 @@ export const StickyMobileQuoteBar = () => {
           ) : (
             <>
               <span className="truncate">Request a Quote (RFQ)</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 cta-arrow" />
             </>
           )}
         </button>

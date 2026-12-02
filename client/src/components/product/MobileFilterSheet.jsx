@@ -105,18 +105,25 @@ export const MobileFilterSheet = ({
   const content = (
     <div
       data-lenis-prevent
-      className={`fixed inset-0 z-50 lg:hidden overflow-hidden transition-all duration-300 ${
-        isOpen
-          ? 'opacity-100 pointer-events-auto visible'
-          : 'opacity-0 pointer-events-none invisible'
+      className={`fixed inset-0 z-50 lg:hidden overflow-hidden ${
+        isOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
       }`}
+      style={{
+        transitionProperty: 'visibility',
+        transitionDuration: '0s',
+        transitionDelay: isOpen ? '0ms' : 'var(--duration-drawer-exit)',
+      }}
       aria-hidden={!isOpen}
     >
       {/* Backdrop */}
       <div
-        className={`absolute inset-0 bg-neutral-900/50 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-neutral-900/35 backdrop-blur-[6px] transition-opacity ${
           isOpen ? 'opacity-100' : 'opacity-0'
         }`}
+        style={{
+          transitionDuration: isOpen ? 'var(--duration-ui)' : 'var(--duration-drawer-exit)',
+          transitionTimingFunction: isOpen ? 'var(--ease-standard)' : 'var(--ease-exit)',
+        }}
         onClick={onClose}
       />
 
@@ -126,10 +133,13 @@ export const MobileFilterSheet = ({
           role="dialog"
           aria-modal="true"
           aria-label="Filter and Sort Catalogue"
-          className={`w-full bg-white shadow-2xl flex flex-col rounded-t-2xl max-h-[88dvh] pointer-events-auto transform-gpu transition-transform duration-300 ${
+          className={`w-full bg-white shadow-2xl flex flex-col rounded-t-2xl max-h-[88dvh] pointer-events-auto transition-transform ${
             isOpen ? 'translate-y-0' : 'translate-y-full'
           }`}
-          style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+          style={{
+            transitionDuration: isOpen ? 'var(--duration-drawer)' : 'var(--duration-drawer-exit)',
+            transitionTimingFunction: isOpen ? 'var(--ease-standard)' : 'var(--ease-exit)',
+          }}
         >
           {/* Drag Pill */}
           <div

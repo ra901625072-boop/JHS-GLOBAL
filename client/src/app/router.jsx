@@ -35,7 +35,7 @@ const AdminUsers = lazy(() => import('../admin/pages/Users'));
 const AdminSettings = lazy(() => import('../admin/pages/Settings'));
 
 const RouteLoader = () => (
-  <div className="min-h-screen flex items-center justify-center p-8 animate-in fade-in duration-150">
+  <div className="min-h-screen flex items-center justify-center p-8 motion-fade-in">
     <div className="flex flex-col items-center gap-3">
       <div className="w-8 h-8 border-2 border-primary-800 border-t-transparent rounded-full animate-spin" />
       <span className="text-xs text-neutral-500 font-medium">Loading export specifications...</span>

@@ -141,7 +141,7 @@ export const FounderCard = ({ founder }) => {
                   onClick={toggleExpand}
                   aria-expanded={isExpanded}
                   aria-controls={bioId}
-                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-primary-900 hover:text-accent-700 bg-primary-50/80 hover:bg-primary-100/80 border border-primary-200/70 px-3 py-1.5 rounded-lg transition-all min-h-[44px] cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-accent-500 mt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-primary-900 hover:text-accent-700 bg-primary-50/80 hover:bg-primary-100/80 border border-primary-200/70 px-3 py-1.5 rounded-lg active:scale-[0.97] transition-[transform,background-color,color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 mt-2"
                 >
                   <span>{isExpanded ? 'Show Less' : 'Read Full Biography'}</span>
                   {isExpanded ? (

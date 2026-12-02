@@ -243,7 +243,7 @@ export const ContactPage = () => {
                   />
                 </button>
                 {openFaqIndex === idx && (
-                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans border-t border-neutral-100 pt-3 animate-in fade-in duration-150">
+                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans border-t border-neutral-100 pt-3 motion-fade-in">
                     {faq.a}
                   </div>
                 )}

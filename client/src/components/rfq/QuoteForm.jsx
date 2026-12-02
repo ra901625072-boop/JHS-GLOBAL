@@ -270,9 +270,9 @@ export const QuoteForm = () => {
   // Success State View
   if (submissionSuccess) {
     return (
-      <div id="rfq-success-card" className="p-8 sm:p-12 rounded-2xl border-2 border-emerald-600/30 bg-white shadow-card text-center animate-in fade-in duration-300 relative overflow-hidden">
+      <div id="rfq-success-card" className="p-8 sm:p-12 rounded-2xl border-2 border-emerald-600/30 bg-white shadow-card text-center motion-fade-in relative overflow-hidden">
         {/* Animated checkmark icon */}
-        <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-6 ring-8 ring-emerald-500/10 animate-in zoom-in-95 duration-300">
+        <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-6 ring-8 ring-emerald-500/10 motion-modal-enter">
           <CheckCircle2 className="w-10 h-10 text-emerald-600 stroke-[2.2]" />
         </div>
 
@@ -472,7 +472,7 @@ export const QuoteForm = () => {
         </div>
 
         {quickFillOpen && (
-          <div className="mt-4 pt-3 border-t border-primary-200/60 space-y-3 animate-in fade-in duration-200">
+          <div className="mt-4 pt-3 border-t border-primary-200/60 space-y-3 motion-fade-in">
             <label htmlFor="raw-rfq-text" className="block text-xs font-medium text-neutral-700">
               Procurement Message / Tender Specifications:
             </label>
@@ -526,7 +526,7 @@ export const QuoteForm = () => {
         )}
 
         {parseNotice && (
-          <div className="mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2 animate-in fade-in">
+          <div className="mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2 motion-fade-in">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
               <span className="font-semibold block">
@@ -973,7 +973,7 @@ export const QuoteForm = () => {
       {(submitError || Object.keys(formErrors).length > 0) && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-red-50 border-2 border-status-error/40 text-xs text-status-error space-y-2 animate-in fade-in"
+          className="p-4 rounded-xl bg-red-50 border-2 border-status-error/40 text-xs text-status-error space-y-2 motion-fade-in"
         >
           <div className="flex items-center gap-2 font-bold text-sm text-status-error">
             <AlertCircle className="w-5 h-5 shrink-0" />

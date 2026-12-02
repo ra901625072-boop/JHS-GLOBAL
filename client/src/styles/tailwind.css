@@ -7,12 +7,22 @@
 :root {
   /* Motion Tokens */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 150ms;
+  --duration-hover: 280ms;
+  --duration-ui: 400ms;
+  --duration-drawer: 440ms;
+  --duration-drawer-exit: 320ms;
+  --duration-page-exit: 240ms;
+  --duration-page: 560ms;
+  --duration-reveal: 760ms;
+  --duration-reduced: 150ms;
   --duration-fast: 150ms;
-  --duration-base: 300ms;
-  --duration-slow: 600ms;
-  --duration-hero: 900ms;
+  --duration-base: 280ms;
+  --duration-slow: 760ms;
+  --duration-hero: 680ms;
 
   /* Skeleton Tokens (Derived strictly from approved brand surface & primary tokens) */
   --skeleton-base: #E8E8E3;
@@ -69,12 +79,27 @@
     color: #0D2818;
   }
 
-  /* Accessibility: Strict prefers-reduced-motion overrides */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Accessibility: prefers-reduced-motion replaces transforms with 150ms opacity fades */
   @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+    :root {
+      --duration-micro: 150ms;
+      --duration-hover: 150ms;
+      --duration-ui: 150ms;
+      --duration-drawer: 150ms;
+      --duration-page-exit: 0ms;
+      --duration-page: 150ms;
+      --duration-reveal: 150ms;
+      --duration-fast: 150ms;
+      --duration-base: 150ms;
+      --duration-slow: 150ms;
+      --duration-hero: 150ms;
+    }
+
+    html {
       scroll-behavior: auto !important;
     }
 
@@ -82,14 +107,26 @@
     .animate-float-gentle,
     .animate-pulse,
     .animate-spin,
+    .animate-ping,
     .animate-marquee,
     .animate-product-marquee,
     .animate-corridor-scroll,
     .animate-ambient-drift,
-    .animate-route-enter,
     .skeleton-shimmer,
     .skeleton-shimmer-dark {
       animation: none !important;
+    }
+
+    .motion-popover-enter,
+    .animate-popover-enter,
+    .motion-modal-enter,
+    .motion-slide-left,
+    .motion-fab-enter,
+    .animate-route-enter {
+      animation-name: motion-opacity-fade !important;
+      animation-duration: 150ms !important;
+      animation-delay: 0ms !important;
+      animation-timing-function: ease-out !important;
     }
 
     .skeleton-shimmer {
@@ -169,22 +206,32 @@
   }
 
   /* Standard Motion Utilities */
+  .transition-motion-micro {
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-micro);
+  }
+
+  .transition-motion-hover {
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-hover);
+  }
+
   .transition-motion-standard {
     transition-timing-function: var(--ease-standard);
-    transition-duration: var(--duration-base);
+    transition-duration: var(--duration-ui);
   }
 
   .transition-motion-fast {
     transition-timing-function: var(--ease-standard);
-    transition-duration: var(--duration-fast);
+    transition-duration: var(--duration-micro);
   }
 
   .transition-motion-slow {
-    transition-timing-function: var(--ease-enter);
-    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--duration-reveal);
   }
 
-  /* Editorial Link Underline with directional expand/collapse */
+  /* Editorial Link Underline: draws cleanly from the left */
   .link-underline {
     position: relative;
     display: inline-block;
@@ -199,13 +246,33 @@
     height: 1.5px;
     background-color: currentColor;
     transform: scaleX(0);
-    transform-origin: right;
-    transition: transform var(--duration-base) var(--ease-standard);
+    transform-origin: left;
+    transition: transform var(--duration-hover) var(--ease-standard);
   }
 
-  .link-underline:hover::after {
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  /* CTA Arrow Micro-interaction: 4px slide on hover */
+  .cta-arrow {
+    transition: transform var(--duration-hover) var(--ease-standard);
+  }
+
+  .group:hover .cta-arrow,
+  .group:focus-visible .cta-arrow {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-arrow,
+    .group:hover .cta-arrow,
+    .group:focus-visible .cta-arrow {
+      transform: none !important;
+      transition: opacity 150ms ease-out !important;
+    }
   }
 }
 
@@ -268,7 +335,38 @@
 @keyframes popover-enter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.98);
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes motion-opacity-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-slide-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-fab-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.88);
   }
   100% {
     opacity: 1;
@@ -320,18 +418,32 @@
 }
 
 .animate-route-enter {
-  animation: routeEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: opacity;
+  animation: routeEnter var(--duration-page) var(--ease-standard) forwards;
 }
 
 .animate-image-fade {
-  animation: image-crossfade 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+  animation: image-crossfade var(--duration-ui) var(--ease-standard) forwards;
 }
 
-.animate-popover-enter {
-  animation: popover-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+.animate-popover-enter,
+.motion-popover-enter {
+  animation: popover-enter var(--duration-hover) var(--ease-standard) forwards;
+}
+
+.motion-fade-in {
+  animation: motion-opacity-fade var(--duration-hover) var(--ease-standard) forwards;
+}
+
+.motion-modal-enter {
+  animation: popover-enter var(--duration-hover) var(--ease-standard) forwards;
+}
+
+.motion-slide-left {
+  animation: motion-slide-left var(--duration-ui) var(--ease-standard) forwards;
+}
+
+.motion-fab-enter {
+  animation: motion-fab-enter var(--duration-ui) var(--ease-standard) 500ms both;
 }
 
 @keyframes skeleton-shimmer {

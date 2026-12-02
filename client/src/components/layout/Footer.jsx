@@ -91,7 +91,7 @@ export const Footer = () => {
   return (
     <footer className="bg-primary-900 text-neutral-300 border-t border-primary-800 pb-20 lg:pb-0">
       {/* Upper Pre-footer Banner */}
-      <div className="border-b border-primary-800/60 py-12 px-4 sm:px-6 lg:px-8">
+      <div data-footer-cta className="border-b border-primary-800/60 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="font-serif text-2xl text-white font-semibold">
@@ -104,14 +104,16 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/contact"
-              className="px-6 py-3 rounded-md bg-cta-600 hover:bg-cta-700 text-white font-semibold text-sm transition-all shadow-card inline-flex items-center gap-2 min-h-[44px]"
+              className="group px-6 py-3 rounded-md bg-cta-600 hover:bg-cta-700 active:scale-[0.97] text-white font-semibold text-sm transition-[transform,background-color,box-shadow] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] shadow-card inline-flex items-center gap-2 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+              style={{ transitionTimingFunction: 'var(--ease-standard)' }}
             >
               <span>Submit Detailed RFQ</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 cta-arrow" />
             </Link>
             <Link
               to="/sample-request"
-              className="px-5 py-3 rounded-md border border-neutral-600 hover:border-accent-400 text-neutral-200 hover:text-accent-300 text-sm font-medium transition-all"
+              className="px-5 py-3 rounded-md border border-neutral-600 hover:border-accent-400 text-neutral-200 hover:text-accent-300 active:scale-[0.97] text-sm font-medium transition-[transform,border-color,color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+              style={{ transitionTimingFunction: 'var(--ease-standard)' }}
             >
               Request Product Samples
             </Link>
@@ -246,32 +248,32 @@ export const Footer = () => {
           </h4>
           <ul className="space-y-2 text-[13px]">
             <li>
-              <Link to="/about-us" className="hover:text-white transition-colors">
+              <Link to="/about-us" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 About Us
               </Link>
             </li>
             <li>
-              <Link to="/quality" className="hover:text-white transition-colors">
+              <Link to="/quality" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 Our Certifications
               </Link>
             </li>
             <li>
-              <Link to="/export-process" className="hover:text-white transition-colors">
+              <Link to="/export-process" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 Export Process & Incoterms
               </Link>
             </li>
             <li>
-              <Link to="/contact" className="hover:text-white transition-colors">
+              <Link to="/contact" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 Request a Quote
               </Link>
             </li>
             <li>
-              <Link to="/sample-request" className="hover:text-white transition-colors">
+              <Link to="/sample-request" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 Commercial Sample Policy
               </Link>
             </li>
             <li>
-              <Link to="/faq" className="hover:text-white transition-colors">
+              <Link to="/faq" className="hover:text-white transition-colors duration-[var(--duration-hover)] link-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 rounded">
                 Procurement FAQ
               </Link>
             </li>

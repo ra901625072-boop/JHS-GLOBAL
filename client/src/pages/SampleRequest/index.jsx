@@ -171,8 +171,8 @@ export const SampleRequestPage = () => {
 
       <div className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {submissionSuccess ? (
-          <div id="sample-success-card" className="p-8 sm:p-12 rounded-2xl border-2 border-emerald-600/30 bg-white shadow-card text-center max-w-2xl mx-auto animate-in fade-in duration-300 relative overflow-hidden">
-            <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-6 ring-8 ring-emerald-500/10 animate-in zoom-in-95 duration-300">
+          <div id="sample-success-card" className="p-8 sm:p-12 rounded-2xl border-2 border-emerald-600/30 bg-white shadow-card text-center max-w-2xl mx-auto motion-fade-in relative overflow-hidden">
+            <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-6 ring-8 ring-emerald-500/10 motion-modal-enter">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 stroke-[2.2]" />
             </div>
 

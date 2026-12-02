@@ -54,7 +54,7 @@ export const HomeFaqSection = () => {
                   <Link to="/faq">
                     <Button variant="cta" size="md" className="group">
                       <span>View All FAQs</span>
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 ml-2 cta-arrow" />
                     </Button>
                   </Link>
                 </div>
@@ -106,7 +106,7 @@ export const HomeFaqSection = () => {
                 </button>
               </div>
             ) : (
-              <Reveal direction="up" cascade stagger={0.04} className="space-y-3.5">
+              <Reveal direction="up" cascade stagger={0.06} className="space-y-3.5">
                 {faqs.map((faq, index) => {
                   // If none explicitly selected, first question (index 0) is open by default
                   const isOpen = openSlug === null ? index === 0 : openSlug === faq.slug;

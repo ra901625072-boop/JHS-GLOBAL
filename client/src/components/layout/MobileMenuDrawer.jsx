@@ -141,15 +141,14 @@ export const MobileMenuDrawer = ({ isOpen, onClose }) => {
     >
       {/* Blurred Backdrop */}
       <div
-        className="fixed inset-0 bg-neutral-950/75 backdrop-blur-xs transition-opacity duration-300"
+        className="fixed inset-0 bg-neutral-950/35 backdrop-blur-[6px] motion-fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Slide-In Minimal Dark Luxury Drawer */}
       <aside
-        className="relative w-72 sm:w-80 max-w-[85vw] h-[100dvh] h-screen bg-gradient-to-b from-[#05140B] via-[#0A2619] to-[#04120A] text-neutral-200 border-r border-primary-800/80 flex flex-col justify-between z-10 mr-auto overflow-hidden animate-in slide-in-from-left duration-200 shadow-2xl"
-        style={{ transitionTimingFunction: 'var(--ease-standard)' }}
+        className="relative w-72 sm:w-80 max-w-[85vw] h-[100dvh] h-screen bg-gradient-to-b from-[#05140B] via-[#0A2619] to-[#04120A] text-neutral-200 border-r border-primary-800/80 flex flex-col justify-between z-10 mr-auto overflow-hidden motion-slide-left shadow-2xl"
       >
         <div className="flex flex-col flex-1 overflow-y-auto admin-scrollbar">
           {/* Top Header: Official JHS Global Logo, Serif Wordmark & Gold Subtitle */}
@@ -183,7 +182,7 @@ export const MobileMenuDrawer = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 text-neutral-300 hover:text-white hover:bg-white/10 active:scale-95 flex items-center justify-center transition-all focus:outline-none focus:ring-1 focus:ring-[#c59b27]"
+              className="w-9 h-9 rounded-full bg-white/5 border border-white/10 text-neutral-300 hover:text-white hover:bg-white/10 active:scale-[0.97] flex items-center justify-center transition-[transform,background-color,color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b27]"
               aria-label="Close navigation menu"
             >
               <X className="w-4 h-4" />

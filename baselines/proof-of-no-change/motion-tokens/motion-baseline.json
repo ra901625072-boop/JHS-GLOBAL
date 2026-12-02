@@ -1,45 +1,70 @@
 {
-  "timestamp": "2026-10-17T08:28:31.794Z",
+  "timestamp": "2026-12-02T08:58:03.303Z",
   "motionTokens": {
     "duration": {
       "instant": 0,
+      "micro": 150,
+      "hover": 280,
+      "ui": 400,
+      "drawer": 440,
+      "drawerExit": 320,
+      "pageExit": 240,
+      "page": 560,
+      "reveal": 760,
+      "reduced": 150,
       "fast": 150,
-      "base": 300,
-      "slow": 600,
-      "hero": 900
+      "base": 280,
+      "slow": 760,
+      "hero": 680
     },
     "durationCss": {
       "instant": "0ms",
+      "micro": "150ms",
+      "hover": "280ms",
+      "ui": "400ms",
+      "drawer": "440ms",
+      "drawerExit": "320ms",
+      "pageExit": "240ms",
+      "page": "560ms",
+      "reveal": "760ms",
+      "reduced": "150ms",
       "fast": "150ms",
-      "base": "300ms",
-      "slow": "600ms",
-      "hero": "900ms"
+      "base": "280ms",
+      "slow": "760ms",
+      "hero": "680ms"
     },
     "easing": {
       "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
-      "enter": "cubic-bezier(0.16, 1, 0.3, 1)",
-      "exit": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
       "linear": "linear"
     },
     "gsapEasing": {
       "standard": "power3.out",
+      "inOut": "power2.inOut",
       "enter": "power3.out",
       "exit": "power2.in",
       "linear": "none"
     },
     "stagger": {
-      "fast": 0.04,
-      "base": 0.06,
-      "maxItems": 6
+      "fast": 0.05,
+      "base": 0.08,
+      "ms": 80,
+      "maxItems": 5
     },
     "distance": {
       "micro": 4,
-      "subtle": 10,
-      "reveal": 20,
-      "hero": 28
+      "dropdown": 8,
+      "page": 12,
+      "subtle": 12,
+      "reveal": 22,
+      "hero": 26
     },
     "scrollTrigger": {
-      "start": "top 85%",
+      "start": "top 88%",
+      "rootMargin": "0px 0px -12% 0px",
+      "threshold": 0,
       "once": true
     }
   },
@@ -132,6 +157,43 @@
           "Courier New",
           "monospace"
         ]
+      },
+      "subtextScale": {
+        "eyebrow": {
+          "fontFamily": "sans",
+          "fontSize": "0.75rem",
+          "fontWeight": 600,
+          "lineHeight": 1.4,
+          "letterSpacing": "0.06em"
+        },
+        "labelEyebrow": {
+          "fontFamily": "sans",
+          "fontSize": "0.6875rem",
+          "fontWeight": 600,
+          "lineHeight": 1.4,
+          "letterSpacing": "0.06em"
+        },
+        "meta": {
+          "fontFamily": "sans",
+          "fontSize": "0.75rem",
+          "fontWeight": 500,
+          "lineHeight": 1.4,
+          "letterSpacing": "0em"
+        },
+        "subtext": {
+          "fontFamily": "sans",
+          "fontSize": "0.8125rem",
+          "fontWeight": 400,
+          "lineHeight": 1.55,
+          "letterSpacing": "0em"
+        },
+        "caption": {
+          "fontFamily": "sans",
+          "fontSize": "0.75rem",
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": "0em"
+        }
       }
     },
     "spacing": {
@@ -143,15 +205,15 @@
   "checksums": {
     "duration_instant": 0,
     "duration_fast": 150,
-    "duration_base": 300,
-    "duration_slow": 600,
-    "duration_hero": 900,
+    "duration_base": 280,
+    "duration_slow": 760,
+    "duration_hero": 680,
     "easing_standard": "cubic-bezier(0.22, 1, 0.36, 1)",
-    "easing_enter": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "easing_exit": "cubic-bezier(0.7, 0, 0.84, 0)",
-    "stagger_fast": 0.04,
-    "stagger_base": 0.06,
-    "distance_reveal": 20,
-    "distance_hero": 28
+    "easing_enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "stagger_fast": 0.05,
+    "stagger_base": 0.08,
+    "distance_reveal": 22,
+    "distance_hero": 26
   }
 }

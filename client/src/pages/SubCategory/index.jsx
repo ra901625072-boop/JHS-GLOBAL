@@ -414,7 +414,7 @@ export const SubCategoryPage = () => {
 
               {/* Mobile Filter Sheet Drawer (inline toggleable sheet) */}
               {isFilterSheetOpen && (
-                <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50 space-y-4 animate-in fade-in duration-150">
+                <div className="p-4 rounded-xl border border-neutral-200 bg-neutral-50 space-y-4 motion-fade-in">
                   <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
                     <span className="text-xs font-bold text-neutral-900">Filter Options</span>
                     <button
