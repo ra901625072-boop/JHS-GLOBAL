@@ -336,7 +336,7 @@ export const HomePage = () => {
       <CertificationMarquee />
 
       {/* Merchants of the Everyday Extraordinary & The Sourcing Pledge */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-surface-canvas border-b border-surface-border">
+      <section className="pt-12 pb-20 lg:pt-14 lg:pb-24 px-4 sm:px-6 lg:px-8 bg-surface-canvas border-b border-surface-border">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
             {/* Left Column: Merchants of the Everyday Extraordinary (from About Us) */}
@@ -375,7 +375,11 @@ export const HomePage = () => {
             {/* Right Column: The Sourcing Pledge Dark Hero Card */}
             <div className="lg:col-span-5">
               <Reveal direction="up" delay={0.06}>
-                <div className="p-8 sm:p-10 rounded-3xl bg-[#091b13] text-white shadow-xl border border-primary-800/80 relative overflow-hidden flex flex-col justify-between">
+                <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#06180E] via-[#0A2619] to-[#04120A] text-white shadow-xl border border-primary-800/80 relative overflow-hidden flex flex-col justify-between">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,40,24,0.5)_0%,transparent_72%)]"
+                  />
                   <div className="absolute top-0 right-0 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-6">
@@ -580,13 +584,25 @@ export const HomePage = () => {
       </section>
 
       {/* Company Philosophy Banner */}
-      <section className="bg-primary-950 text-white py-16 px-4 sm:px-6 lg:px-8 border-t border-primary-800">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#06180E] via-[#0A2619] to-[#04120A] text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-primary-800/80">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,40,24,0.5)_0%,transparent_72%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-400/45 to-transparent"
+        />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal direction="up">
-            <span className="type-eyebrow text-accent-400 block mb-3">
-              Our Core Philosophy
-            </span>
-            <blockquote className="font-serif text-xl sm:text-2xl md:text-3xl text-neutral-100 font-medium italic leading-relaxed">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="h-px w-6 bg-accent-400/60" aria-hidden="true" />
+              <span className="type-eyebrow text-accent-300 tracking-[0.14em]">
+                Our Core Philosophy
+              </span>
+              <span className="h-px w-6 bg-accent-400/60" aria-hidden="true" />
+            </div>
+            <blockquote className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-medium italic leading-relaxed">
               "At JHS GLOBAL, our commitment begins long before the shipment leaves India — and lasts long after it reaches you."
             </blockquote>
           </Reveal>
