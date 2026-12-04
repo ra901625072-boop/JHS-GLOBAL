@@ -19,65 +19,69 @@
     },
     "1509-basmati-rice": {
       "baseSrc": "/images/products/1509-basmati-rice.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/1509-basmati-rice-176w.webp 176w, /images/products/1509-basmati-rice-380w.webp 380w, /images/products/1509-basmati-rice-640w.webp 640w, /images/products/1509-basmati-rice-800w.webp 800w",
-      "srcSetAvif": "/images/products/1509-basmati-rice-176w.avif 176w, /images/products/1509-basmati-rice-380w.avif 380w, /images/products/1509-basmati-rice-640w.avif 640w, /images/products/1509-basmati-rice-800w.avif 800w",
+      "srcSetWebp": "/images/products/1509-basmati-rice-176w.webp 176w, /images/products/1509-basmati-rice-380w.webp 380w, /images/products/1509-basmati-rice-640w.webp 640w, /images/products/1509-basmati-rice-800w.webp 800w, /images/products/1509-basmati-rice-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/1509-basmati-rice-176w.avif 176w, /images/products/1509-basmati-rice-380w.avif 380w, /images/products/1509-basmati-rice-640w.avif 640w, /images/products/1509-basmati-rice-800w.avif 800w, /images/products/1509-basmati-rice-1200w.avif 1200w",
       "thumb176Webp": "/images/products/1509-basmati-rice-176w.webp",
       "thumb176Avif": "/images/products/1509-basmati-rice-176w.avif"
     },
     "ajwain-carom-seeds": {
       "baseSrc": "/images/products/ajwain-carom-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/ajwain-carom-seeds-176w.webp 176w, /images/products/ajwain-carom-seeds-380w.webp 380w, /images/products/ajwain-carom-seeds-640w.webp 640w, /images/products/ajwain-carom-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/ajwain-carom-seeds-176w.avif 176w, /images/products/ajwain-carom-seeds-380w.avif 380w, /images/products/ajwain-carom-seeds-640w.avif 640w, /images/products/ajwain-carom-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/ajwain-carom-seeds-176w.webp 176w, /images/products/ajwain-carom-seeds-380w.webp 380w, /images/products/ajwain-carom-seeds-640w.webp 640w, /images/products/ajwain-carom-seeds-800w.webp 800w, /images/products/ajwain-carom-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/ajwain-carom-seeds-176w.avif 176w, /images/products/ajwain-carom-seeds-380w.avif 380w, /images/products/ajwain-carom-seeds-640w.avif 640w, /images/products/ajwain-carom-seeds-800w.avif 800w, /images/products/ajwain-carom-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/ajwain-carom-seeds-176w.webp",
       "thumb176Avif": "/images/products/ajwain-carom-seeds-176w.avif"
     },
     "alfalfa-powder": {
       "baseSrc": "/images/products/alfalfa-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/alfalfa-powder-176w.webp 176w, /images/products/alfalfa-powder-380w.webp 380w, /images/products/alfalfa-powder-640w.webp 640w, /images/products/alfalfa-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/alfalfa-powder-176w.avif 176w, /images/products/alfalfa-powder-380w.avif 380w, /images/products/alfalfa-powder-640w.avif 640w, /images/products/alfalfa-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/alfalfa-powder-176w.webp 176w, /images/products/alfalfa-powder-380w.webp 380w, /images/products/alfalfa-powder-640w.webp 640w, /images/products/alfalfa-powder-800w.webp 800w, /images/products/alfalfa-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/alfalfa-powder-176w.avif 176w, /images/products/alfalfa-powder-380w.avif 380w, /images/products/alfalfa-powder-640w.avif 640w, /images/products/alfalfa-powder-800w.avif 800w, /images/products/alfalfa-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/alfalfa-powder-176w.webp",
       "thumb176Avif": "/images/products/alfalfa-powder-176w.avif"
     },
     "aloe-vera-powder": {
       "baseSrc": "/images/products/aloe-vera-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/aloe-vera-powder-176w.webp 176w, /images/products/aloe-vera-powder-380w.webp 380w, /images/products/aloe-vera-powder-640w.webp 640w, /images/products/aloe-vera-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/aloe-vera-powder-176w.avif 176w, /images/products/aloe-vera-powder-380w.avif 380w, /images/products/aloe-vera-powder-640w.avif 640w, /images/products/aloe-vera-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/aloe-vera-powder-176w.webp 176w, /images/products/aloe-vera-powder-380w.webp 380w, /images/products/aloe-vera-powder-640w.webp 640w, /images/products/aloe-vera-powder-800w.webp 800w, /images/products/aloe-vera-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/aloe-vera-powder-176w.avif 176w, /images/products/aloe-vera-powder-380w.avif 380w, /images/products/aloe-vera-powder-640w.avif 640w, /images/products/aloe-vera-powder-800w.avif 800w, /images/products/aloe-vera-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/aloe-vera-powder-176w.webp",
       "thumb176Avif": "/images/products/aloe-vera-powder-176w.avif"
     },
@@ -100,65 +104,69 @@
     },
     "amla-powder": {
       "baseSrc": "/images/products/amla-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/amla-powder-176w.webp 176w, /images/products/amla-powder-380w.webp 380w, /images/products/amla-powder-640w.webp 640w, /images/products/amla-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/amla-powder-176w.avif 176w, /images/products/amla-powder-380w.avif 380w, /images/products/amla-powder-640w.avif 640w, /images/products/amla-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/amla-powder-176w.webp 176w, /images/products/amla-powder-380w.webp 380w, /images/products/amla-powder-640w.webp 640w, /images/products/amla-powder-800w.webp 800w, /images/products/amla-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/amla-powder-176w.avif 176w, /images/products/amla-powder-380w.avif 380w, /images/products/amla-powder-640w.avif 640w, /images/products/amla-powder-800w.avif 800w, /images/products/amla-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/amla-powder-176w.webp",
       "thumb176Avif": "/images/products/amla-powder-176w.avif"
     },
     "animal-feed-millet": {
       "baseSrc": "/images/products/animal-feed-millet.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/animal-feed-millet-176w.webp 176w, /images/products/animal-feed-millet-380w.webp 380w, /images/products/animal-feed-millet-640w.webp 640w, /images/products/animal-feed-millet-800w.webp 800w",
-      "srcSetAvif": "/images/products/animal-feed-millet-176w.avif 176w, /images/products/animal-feed-millet-380w.avif 380w, /images/products/animal-feed-millet-640w.avif 640w, /images/products/animal-feed-millet-800w.avif 800w",
+      "srcSetWebp": "/images/products/animal-feed-millet-176w.webp 176w, /images/products/animal-feed-millet-380w.webp 380w, /images/products/animal-feed-millet-640w.webp 640w, /images/products/animal-feed-millet-800w.webp 800w, /images/products/animal-feed-millet-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/animal-feed-millet-176w.avif 176w, /images/products/animal-feed-millet-380w.avif 380w, /images/products/animal-feed-millet-640w.avif 640w, /images/products/animal-feed-millet-800w.avif 800w, /images/products/animal-feed-millet-1200w.avif 1200w",
       "thumb176Webp": "/images/products/animal-feed-millet-176w.webp",
       "thumb176Avif": "/images/products/animal-feed-millet-176w.avif"
     },
     "aseptic-fruit-pulp": {
       "baseSrc": "/images/products/aseptic-fruit-pulp.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/aseptic-fruit-pulp-176w.webp 176w, /images/products/aseptic-fruit-pulp-380w.webp 380w, /images/products/aseptic-fruit-pulp-640w.webp 640w, /images/products/aseptic-fruit-pulp-800w.webp 800w",
-      "srcSetAvif": "/images/products/aseptic-fruit-pulp-176w.avif 176w, /images/products/aseptic-fruit-pulp-380w.avif 380w, /images/products/aseptic-fruit-pulp-640w.avif 640w, /images/products/aseptic-fruit-pulp-800w.avif 800w",
+      "srcSetWebp": "/images/products/aseptic-fruit-pulp-176w.webp 176w, /images/products/aseptic-fruit-pulp-380w.webp 380w, /images/products/aseptic-fruit-pulp-640w.webp 640w, /images/products/aseptic-fruit-pulp-800w.webp 800w, /images/products/aseptic-fruit-pulp-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/aseptic-fruit-pulp-176w.avif 176w, /images/products/aseptic-fruit-pulp-380w.avif 380w, /images/products/aseptic-fruit-pulp-640w.avif 640w, /images/products/aseptic-fruit-pulp-800w.avif 800w, /images/products/aseptic-fruit-pulp-1200w.avif 1200w",
       "thumb176Webp": "/images/products/aseptic-fruit-pulp-176w.webp",
       "thumb176Avif": "/images/products/aseptic-fruit-pulp-176w.avif"
     },
     "ashwagandha-extract": {
       "baseSrc": "/images/products/ashwagandha-extract.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/ashwagandha-extract-176w.webp 176w, /images/products/ashwagandha-extract-380w.webp 380w, /images/products/ashwagandha-extract-640w.webp 640w, /images/products/ashwagandha-extract-800w.webp 800w",
-      "srcSetAvif": "/images/products/ashwagandha-extract-176w.avif 176w, /images/products/ashwagandha-extract-380w.avif 380w, /images/products/ashwagandha-extract-640w.avif 640w, /images/products/ashwagandha-extract-800w.avif 800w",
+      "srcSetWebp": "/images/products/ashwagandha-extract-176w.webp 176w, /images/products/ashwagandha-extract-380w.webp 380w, /images/products/ashwagandha-extract-640w.webp 640w, /images/products/ashwagandha-extract-800w.webp 800w, /images/products/ashwagandha-extract-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/ashwagandha-extract-176w.avif 176w, /images/products/ashwagandha-extract-380w.avif 380w, /images/products/ashwagandha-extract-640w.avif 640w, /images/products/ashwagandha-extract-800w.avif 800w, /images/products/ashwagandha-extract-1200w.avif 1200w",
       "thumb176Webp": "/images/products/ashwagandha-extract-176w.webp",
       "thumb176Avif": "/images/products/ashwagandha-extract-176w.avif"
     },
@@ -213,49 +221,52 @@
     },
     "basil-seeds": {
       "baseSrc": "/images/products/basil-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/basil-seeds-176w.webp 176w, /images/products/basil-seeds-380w.webp 380w, /images/products/basil-seeds-640w.webp 640w, /images/products/basil-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/basil-seeds-176w.avif 176w, /images/products/basil-seeds-380w.avif 380w, /images/products/basil-seeds-640w.avif 640w, /images/products/basil-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/basil-seeds-176w.webp 176w, /images/products/basil-seeds-380w.webp 380w, /images/products/basil-seeds-640w.webp 640w, /images/products/basil-seeds-800w.webp 800w, /images/products/basil-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/basil-seeds-176w.avif 176w, /images/products/basil-seeds-380w.avif 380w, /images/products/basil-seeds-640w.avif 640w, /images/products/basil-seeds-800w.avif 800w, /images/products/basil-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/basil-seeds-176w.webp",
       "thumb176Avif": "/images/products/basil-seeds-176w.avif"
     },
     "bay-leaf": {
       "baseSrc": "/images/products/bay-leaf.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/bay-leaf-176w.webp 176w, /images/products/bay-leaf-380w.webp 380w, /images/products/bay-leaf-640w.webp 640w, /images/products/bay-leaf-800w.webp 800w",
-      "srcSetAvif": "/images/products/bay-leaf-176w.avif 176w, /images/products/bay-leaf-380w.avif 380w, /images/products/bay-leaf-640w.avif 640w, /images/products/bay-leaf-800w.avif 800w",
+      "srcSetWebp": "/images/products/bay-leaf-176w.webp 176w, /images/products/bay-leaf-380w.webp 380w, /images/products/bay-leaf-640w.webp 640w, /images/products/bay-leaf-800w.webp 800w, /images/products/bay-leaf-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/bay-leaf-176w.avif 176w, /images/products/bay-leaf-380w.avif 380w, /images/products/bay-leaf-640w.avif 640w, /images/products/bay-leaf-800w.avif 800w, /images/products/bay-leaf-1200w.avif 1200w",
       "thumb176Webp": "/images/products/bay-leaf-176w.webp",
       "thumb176Avif": "/images/products/bay-leaf-176w.avif"
     },
     "black-lentils-urad": {
       "baseSrc": "/images/products/black-lentils-urad.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/black-lentils-urad-176w.webp 176w, /images/products/black-lentils-urad-380w.webp 380w, /images/products/black-lentils-urad-640w.webp 640w, /images/products/black-lentils-urad-800w.webp 800w",
-      "srcSetAvif": "/images/products/black-lentils-urad-176w.avif 176w, /images/products/black-lentils-urad-380w.avif 380w, /images/products/black-lentils-urad-640w.avif 640w, /images/products/black-lentils-urad-800w.avif 800w",
+      "srcSetWebp": "/images/products/black-lentils-urad-176w.webp 176w, /images/products/black-lentils-urad-380w.webp 380w, /images/products/black-lentils-urad-640w.webp 640w, /images/products/black-lentils-urad-800w.webp 800w, /images/products/black-lentils-urad-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/black-lentils-urad-176w.avif 176w, /images/products/black-lentils-urad-380w.avif 380w, /images/products/black-lentils-urad-640w.avif 640w, /images/products/black-lentils-urad-800w.avif 800w, /images/products/black-lentils-urad-1200w.avif 1200w",
       "thumb176Webp": "/images/products/black-lentils-urad-176w.webp",
       "thumb176Avif": "/images/products/black-lentils-urad-176w.avif"
     },
@@ -277,17 +288,18 @@
     },
     "black-seed-nigella": {
       "baseSrc": "/images/products/black-seed-nigella.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/black-seed-nigella-176w.webp 176w, /images/products/black-seed-nigella-380w.webp 380w, /images/products/black-seed-nigella-640w.webp 640w, /images/products/black-seed-nigella-800w.webp 800w",
-      "srcSetAvif": "/images/products/black-seed-nigella-176w.avif 176w, /images/products/black-seed-nigella-380w.avif 380w, /images/products/black-seed-nigella-640w.avif 640w, /images/products/black-seed-nigella-800w.avif 800w",
+      "srcSetWebp": "/images/products/black-seed-nigella-176w.webp 176w, /images/products/black-seed-nigella-380w.webp 380w, /images/products/black-seed-nigella-640w.webp 640w, /images/products/black-seed-nigella-800w.webp 800w, /images/products/black-seed-nigella-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/black-seed-nigella-176w.avif 176w, /images/products/black-seed-nigella-380w.avif 380w, /images/products/black-seed-nigella-640w.avif 640w, /images/products/black-seed-nigella-800w.avif 800w, /images/products/black-seed-nigella-1200w.avif 1200w",
       "thumb176Webp": "/images/products/black-seed-nigella-176w.webp",
       "thumb176Avif": "/images/products/black-seed-nigella-176w.avif"
     },
@@ -327,65 +339,69 @@
     },
     "celery-seeds": {
       "baseSrc": "/images/products/celery-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/celery-seeds-176w.webp 176w, /images/products/celery-seeds-380w.webp 380w, /images/products/celery-seeds-640w.webp 640w, /images/products/celery-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/celery-seeds-176w.avif 176w, /images/products/celery-seeds-380w.avif 380w, /images/products/celery-seeds-640w.avif 640w, /images/products/celery-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/celery-seeds-176w.webp 176w, /images/products/celery-seeds-380w.webp 380w, /images/products/celery-seeds-640w.webp 640w, /images/products/celery-seeds-800w.webp 800w, /images/products/celery-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/celery-seeds-176w.avif 176w, /images/products/celery-seeds-380w.avif 380w, /images/products/celery-seeds-640w.avif 640w, /images/products/celery-seeds-800w.avif 800w, /images/products/celery-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/celery-seeds-176w.webp",
       "thumb176Avif": "/images/products/celery-seeds-176w.avif"
     },
     "chamomile-powder": {
       "baseSrc": "/images/products/chamomile-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/chamomile-powder-176w.webp 176w, /images/products/chamomile-powder-380w.webp 380w, /images/products/chamomile-powder-640w.webp 640w, /images/products/chamomile-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/chamomile-powder-176w.avif 176w, /images/products/chamomile-powder-380w.avif 380w, /images/products/chamomile-powder-640w.avif 640w, /images/products/chamomile-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/chamomile-powder-176w.webp 176w, /images/products/chamomile-powder-380w.webp 380w, /images/products/chamomile-powder-640w.webp 640w, /images/products/chamomile-powder-800w.webp 800w, /images/products/chamomile-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/chamomile-powder-176w.avif 176w, /images/products/chamomile-powder-380w.avif 380w, /images/products/chamomile-powder-640w.avif 640w, /images/products/chamomile-powder-800w.avif 800w, /images/products/chamomile-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/chamomile-powder-176w.webp",
       "thumb176Avif": "/images/products/chamomile-powder-176w.avif"
     },
     "chemical-raw-materials-cosmetic": {
       "baseSrc": "/images/products/chemical-raw-materials-cosmetic.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/chemical-raw-materials-cosmetic-176w.webp 176w, /images/products/chemical-raw-materials-cosmetic-380w.webp 380w, /images/products/chemical-raw-materials-cosmetic-640w.webp 640w, /images/products/chemical-raw-materials-cosmetic-800w.webp 800w",
-      "srcSetAvif": "/images/products/chemical-raw-materials-cosmetic-176w.avif 176w, /images/products/chemical-raw-materials-cosmetic-380w.avif 380w, /images/products/chemical-raw-materials-cosmetic-640w.avif 640w, /images/products/chemical-raw-materials-cosmetic-800w.avif 800w",
+      "srcSetWebp": "/images/products/chemical-raw-materials-cosmetic-176w.webp 176w, /images/products/chemical-raw-materials-cosmetic-380w.webp 380w, /images/products/chemical-raw-materials-cosmetic-640w.webp 640w, /images/products/chemical-raw-materials-cosmetic-800w.webp 800w, /images/products/chemical-raw-materials-cosmetic-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/chemical-raw-materials-cosmetic-176w.avif 176w, /images/products/chemical-raw-materials-cosmetic-380w.avif 380w, /images/products/chemical-raw-materials-cosmetic-640w.avif 640w, /images/products/chemical-raw-materials-cosmetic-800w.avif 800w, /images/products/chemical-raw-materials-cosmetic-1200w.avif 1200w",
       "thumb176Webp": "/images/products/chemical-raw-materials-cosmetic-176w.webp",
       "thumb176Avif": "/images/products/chemical-raw-materials-cosmetic-176w.avif"
     },
     "chia-seeds": {
       "baseSrc": "/images/products/chia-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/chia-seeds-176w.webp 176w, /images/products/chia-seeds-380w.webp 380w, /images/products/chia-seeds-640w.webp 640w, /images/products/chia-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/chia-seeds-176w.avif 176w, /images/products/chia-seeds-380w.avif 380w, /images/products/chia-seeds-640w.avif 640w, /images/products/chia-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/chia-seeds-176w.webp 176w, /images/products/chia-seeds-380w.webp 380w, /images/products/chia-seeds-640w.webp 640w, /images/products/chia-seeds-800w.webp 800w, /images/products/chia-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/chia-seeds-176w.avif 176w, /images/products/chia-seeds-380w.avif 380w, /images/products/chia-seeds-640w.avif 640w, /images/products/chia-seeds-800w.avif 800w, /images/products/chia-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/chia-seeds-176w.webp",
       "thumb176Avif": "/images/products/chia-seeds-176w.avif"
     },
@@ -408,105 +424,111 @@
     },
     "chilli-flakes": {
       "baseSrc": "/images/products/chilli-flakes.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/chilli-flakes-176w.webp 176w, /images/products/chilli-flakes-380w.webp 380w, /images/products/chilli-flakes-640w.webp 640w, /images/products/chilli-flakes-800w.webp 800w",
-      "srcSetAvif": "/images/products/chilli-flakes-176w.avif 176w, /images/products/chilli-flakes-380w.avif 380w, /images/products/chilli-flakes-640w.avif 640w, /images/products/chilli-flakes-800w.avif 800w",
+      "srcSetWebp": "/images/products/chilli-flakes-176w.webp 176w, /images/products/chilli-flakes-380w.webp 380w, /images/products/chilli-flakes-640w.webp 640w, /images/products/chilli-flakes-800w.webp 800w, /images/products/chilli-flakes-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/chilli-flakes-176w.avif 176w, /images/products/chilli-flakes-380w.avif 380w, /images/products/chilli-flakes-640w.avif 640w, /images/products/chilli-flakes-800w.avif 800w, /images/products/chilli-flakes-1200w.avif 1200w",
       "thumb176Webp": "/images/products/chilli-flakes-176w.webp",
       "thumb176Avif": "/images/products/chilli-flakes-176w.avif"
     },
     "cinnamon-cassia": {
       "baseSrc": "/images/products/cinnamon-cassia.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/cinnamon-cassia-176w.webp 176w, /images/products/cinnamon-cassia-380w.webp 380w, /images/products/cinnamon-cassia-640w.webp 640w, /images/products/cinnamon-cassia-800w.webp 800w",
-      "srcSetAvif": "/images/products/cinnamon-cassia-176w.avif 176w, /images/products/cinnamon-cassia-380w.avif 380w, /images/products/cinnamon-cassia-640w.avif 640w, /images/products/cinnamon-cassia-800w.avif 800w",
+      "srcSetWebp": "/images/products/cinnamon-cassia-176w.webp 176w, /images/products/cinnamon-cassia-380w.webp 380w, /images/products/cinnamon-cassia-640w.webp 640w, /images/products/cinnamon-cassia-800w.webp 800w, /images/products/cinnamon-cassia-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/cinnamon-cassia-176w.avif 176w, /images/products/cinnamon-cassia-380w.avif 380w, /images/products/cinnamon-cassia-640w.avif 640w, /images/products/cinnamon-cassia-800w.avif 800w, /images/products/cinnamon-cassia-1200w.avif 1200w",
       "thumb176Webp": "/images/products/cinnamon-cassia-176w.webp",
       "thumb176Avif": "/images/products/cinnamon-cassia-176w.avif"
     },
     "clove": {
       "baseSrc": "/images/products/clove.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/clove-176w.webp 176w, /images/products/clove-380w.webp 380w, /images/products/clove-640w.webp 640w, /images/products/clove-800w.webp 800w",
-      "srcSetAvif": "/images/products/clove-176w.avif 176w, /images/products/clove-380w.avif 380w, /images/products/clove-640w.avif 640w, /images/products/clove-800w.avif 800w",
+      "srcSetWebp": "/images/products/clove-176w.webp 176w, /images/products/clove-380w.webp 380w, /images/products/clove-640w.webp 640w, /images/products/clove-800w.webp 800w, /images/products/clove-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/clove-176w.avif 176w, /images/products/clove-380w.avif 380w, /images/products/clove-640w.avif 640w, /images/products/clove-800w.avif 800w, /images/products/clove-1200w.avif 1200w",
       "thumb176Webp": "/images/products/clove-176w.webp",
       "thumb176Avif": "/images/products/clove-176w.avif"
     },
     "coconut-husked-desiccated": {
       "baseSrc": "/images/products/coconut-husked-desiccated.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/coconut-husked-desiccated-176w.webp 176w, /images/products/coconut-husked-desiccated-380w.webp 380w, /images/products/coconut-husked-desiccated-640w.webp 640w, /images/products/coconut-husked-desiccated-800w.webp 800w",
-      "srcSetAvif": "/images/products/coconut-husked-desiccated-176w.avif 176w, /images/products/coconut-husked-desiccated-380w.avif 380w, /images/products/coconut-husked-desiccated-640w.avif 640w, /images/products/coconut-husked-desiccated-800w.avif 800w",
+      "srcSetWebp": "/images/products/coconut-husked-desiccated-176w.webp 176w, /images/products/coconut-husked-desiccated-380w.webp 380w, /images/products/coconut-husked-desiccated-640w.webp 640w, /images/products/coconut-husked-desiccated-800w.webp 800w, /images/products/coconut-husked-desiccated-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/coconut-husked-desiccated-176w.avif 176w, /images/products/coconut-husked-desiccated-380w.avif 380w, /images/products/coconut-husked-desiccated-640w.avif 640w, /images/products/coconut-husked-desiccated-800w.avif 800w, /images/products/coconut-husked-desiccated-1200w.avif 1200w",
       "thumb176Webp": "/images/products/coconut-husked-desiccated-176w.webp",
       "thumb176Avif": "/images/products/coconut-husked-desiccated-176w.avif"
     },
     "coriander-seeds": {
       "baseSrc": "/images/products/coriander-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/coriander-seeds-176w.webp 176w, /images/products/coriander-seeds-380w.webp 380w, /images/products/coriander-seeds-640w.webp 640w, /images/products/coriander-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/coriander-seeds-176w.avif 176w, /images/products/coriander-seeds-380w.avif 380w, /images/products/coriander-seeds-640w.avif 640w, /images/products/coriander-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/coriander-seeds-176w.webp 176w, /images/products/coriander-seeds-380w.webp 380w, /images/products/coriander-seeds-640w.webp 640w, /images/products/coriander-seeds-800w.webp 800w, /images/products/coriander-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/coriander-seeds-176w.avif 176w, /images/products/coriander-seeds-380w.avif 380w, /images/products/coriander-seeds-640w.avif 640w, /images/products/coriander-seeds-800w.avif 800w, /images/products/coriander-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/coriander-seeds-176w.webp",
       "thumb176Avif": "/images/products/coriander-seeds-176w.avif"
     },
     "corn-grits-feed": {
       "baseSrc": "/images/products/corn-grits-feed.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/corn-grits-feed-176w.webp 176w, /images/products/corn-grits-feed-380w.webp 380w, /images/products/corn-grits-feed-640w.webp 640w, /images/products/corn-grits-feed-800w.webp 800w",
-      "srcSetAvif": "/images/products/corn-grits-feed-176w.avif 176w, /images/products/corn-grits-feed-380w.avif 380w, /images/products/corn-grits-feed-640w.avif 640w, /images/products/corn-grits-feed-800w.avif 800w",
+      "srcSetWebp": "/images/products/corn-grits-feed-176w.webp 176w, /images/products/corn-grits-feed-380w.webp 380w, /images/products/corn-grits-feed-640w.webp 640w, /images/products/corn-grits-feed-800w.webp 800w, /images/products/corn-grits-feed-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/corn-grits-feed-176w.avif 176w, /images/products/corn-grits-feed-380w.avif 380w, /images/products/corn-grits-feed-640w.avif 640w, /images/products/corn-grits-feed-800w.avif 800w, /images/products/corn-grits-feed-1200w.avif 1200w",
       "thumb176Webp": "/images/products/corn-grits-feed-176w.webp",
       "thumb176Avif": "/images/products/corn-grits-feed-176w.avif"
     },
     "cottonseed-meal": {
       "baseSrc": "/images/products/cottonseed-meal.webp",
-      "width": 1600,
-      "height": 1200,
-      "aspectRatio": "1600/1200",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
@@ -538,17 +560,18 @@
     },
     "curry-powder": {
       "baseSrc": "/images/products/curry-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/curry-powder-176w.webp 176w, /images/products/curry-powder-380w.webp 380w, /images/products/curry-powder-640w.webp 640w, /images/products/curry-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/curry-powder-176w.avif 176w, /images/products/curry-powder-380w.avif 380w, /images/products/curry-powder-640w.avif 640w, /images/products/curry-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/curry-powder-176w.webp 176w, /images/products/curry-powder-380w.webp 380w, /images/products/curry-powder-640w.webp 640w, /images/products/curry-powder-800w.webp 800w, /images/products/curry-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/curry-powder-176w.avif 176w, /images/products/curry-powder-380w.avif 380w, /images/products/curry-powder-640w.avif 640w, /images/products/curry-powder-800w.avif 800w, /images/products/curry-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/curry-powder-176w.webp",
       "thumb176Avif": "/images/products/curry-powder-176w.avif"
     },
@@ -570,33 +593,35 @@
     },
     "dehydrated-beetroot": {
       "baseSrc": "/images/products/dehydrated-beetroot.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-beetroot-176w.webp 176w, /images/products/dehydrated-beetroot-380w.webp 380w, /images/products/dehydrated-beetroot-640w.webp 640w, /images/products/dehydrated-beetroot-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-beetroot-176w.avif 176w, /images/products/dehydrated-beetroot-380w.avif 380w, /images/products/dehydrated-beetroot-640w.avif 640w, /images/products/dehydrated-beetroot-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-beetroot-176w.webp 176w, /images/products/dehydrated-beetroot-380w.webp 380w, /images/products/dehydrated-beetroot-640w.webp 640w, /images/products/dehydrated-beetroot-800w.webp 800w, /images/products/dehydrated-beetroot-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-beetroot-176w.avif 176w, /images/products/dehydrated-beetroot-380w.avif 380w, /images/products/dehydrated-beetroot-640w.avif 640w, /images/products/dehydrated-beetroot-800w.avif 800w, /images/products/dehydrated-beetroot-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-beetroot-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-beetroot-176w.avif"
     },
     "dehydrated-carrot": {
       "baseSrc": "/images/products/dehydrated-carrot.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-carrot-176w.webp 176w, /images/products/dehydrated-carrot-380w.webp 380w, /images/products/dehydrated-carrot-640w.webp 640w, /images/products/dehydrated-carrot-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-carrot-176w.avif 176w, /images/products/dehydrated-carrot-380w.avif 380w, /images/products/dehydrated-carrot-640w.avif 640w, /images/products/dehydrated-carrot-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-carrot-176w.webp 176w, /images/products/dehydrated-carrot-380w.webp 380w, /images/products/dehydrated-carrot-640w.webp 640w, /images/products/dehydrated-carrot-800w.webp 800w, /images/products/dehydrated-carrot-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-carrot-176w.avif 176w, /images/products/dehydrated-carrot-380w.avif 380w, /images/products/dehydrated-carrot-640w.avif 640w, /images/products/dehydrated-carrot-800w.avif 800w, /images/products/dehydrated-carrot-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-carrot-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-carrot-176w.avif"
     },
@@ -618,49 +643,52 @@
     },
     "dehydrated-ginger": {
       "baseSrc": "/images/products/dehydrated-ginger.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-ginger-176w.webp 176w, /images/products/dehydrated-ginger-380w.webp 380w, /images/products/dehydrated-ginger-640w.webp 640w, /images/products/dehydrated-ginger-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-ginger-176w.avif 176w, /images/products/dehydrated-ginger-380w.avif 380w, /images/products/dehydrated-ginger-640w.avif 640w, /images/products/dehydrated-ginger-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-ginger-176w.webp 176w, /images/products/dehydrated-ginger-380w.webp 380w, /images/products/dehydrated-ginger-640w.webp 640w, /images/products/dehydrated-ginger-800w.webp 800w, /images/products/dehydrated-ginger-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-ginger-176w.avif 176w, /images/products/dehydrated-ginger-380w.avif 380w, /images/products/dehydrated-ginger-640w.avif 640w, /images/products/dehydrated-ginger-800w.avif 800w, /images/products/dehydrated-ginger-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-ginger-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-ginger-176w.avif"
     },
     "dehydrated-lemon": {
       "baseSrc": "/images/products/dehydrated-lemon.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-lemon-176w.webp 176w, /images/products/dehydrated-lemon-380w.webp 380w, /images/products/dehydrated-lemon-640w.webp 640w, /images/products/dehydrated-lemon-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-lemon-176w.avif 176w, /images/products/dehydrated-lemon-380w.avif 380w, /images/products/dehydrated-lemon-640w.avif 640w, /images/products/dehydrated-lemon-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-lemon-176w.webp 176w, /images/products/dehydrated-lemon-380w.webp 380w, /images/products/dehydrated-lemon-640w.webp 640w, /images/products/dehydrated-lemon-800w.webp 800w, /images/products/dehydrated-lemon-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-lemon-176w.avif 176w, /images/products/dehydrated-lemon-380w.avif 380w, /images/products/dehydrated-lemon-640w.avif 640w, /images/products/dehydrated-lemon-800w.avif 800w, /images/products/dehydrated-lemon-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-lemon-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-lemon-176w.avif"
     },
     "dehydrated-mango": {
       "baseSrc": "/images/products/dehydrated-mango.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-mango-176w.webp 176w, /images/products/dehydrated-mango-380w.webp 380w, /images/products/dehydrated-mango-640w.webp 640w, /images/products/dehydrated-mango-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-mango-176w.avif 176w, /images/products/dehydrated-mango-380w.avif 380w, /images/products/dehydrated-mango-640w.avif 640w, /images/products/dehydrated-mango-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-mango-176w.webp 176w, /images/products/dehydrated-mango-380w.webp 380w, /images/products/dehydrated-mango-640w.webp 640w, /images/products/dehydrated-mango-800w.webp 800w, /images/products/dehydrated-mango-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-mango-176w.avif 176w, /images/products/dehydrated-mango-380w.avif 380w, /images/products/dehydrated-mango-640w.avif 640w, /images/products/dehydrated-mango-800w.avif 800w, /images/products/dehydrated-mango-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-mango-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-mango-176w.avif"
     },
@@ -682,113 +710,120 @@
     },
     "dehydrated-pineapple": {
       "baseSrc": "/images/products/dehydrated-pineapple.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-pineapple-176w.webp 176w, /images/products/dehydrated-pineapple-380w.webp 380w, /images/products/dehydrated-pineapple-640w.webp 640w, /images/products/dehydrated-pineapple-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-pineapple-176w.avif 176w, /images/products/dehydrated-pineapple-380w.avif 380w, /images/products/dehydrated-pineapple-640w.avif 640w, /images/products/dehydrated-pineapple-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-pineapple-176w.webp 176w, /images/products/dehydrated-pineapple-380w.webp 380w, /images/products/dehydrated-pineapple-640w.webp 640w, /images/products/dehydrated-pineapple-800w.webp 800w, /images/products/dehydrated-pineapple-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-pineapple-176w.avif 176w, /images/products/dehydrated-pineapple-380w.avif 380w, /images/products/dehydrated-pineapple-640w.avif 640w, /images/products/dehydrated-pineapple-800w.avif 800w, /images/products/dehydrated-pineapple-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-pineapple-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-pineapple-176w.avif"
     },
     "dehydrated-potato": {
       "baseSrc": "/images/products/dehydrated-potato.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-potato-176w.webp 176w, /images/products/dehydrated-potato-380w.webp 380w, /images/products/dehydrated-potato-640w.webp 640w, /images/products/dehydrated-potato-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-potato-176w.avif 176w, /images/products/dehydrated-potato-380w.avif 380w, /images/products/dehydrated-potato-640w.avif 640w, /images/products/dehydrated-potato-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-potato-176w.webp 176w, /images/products/dehydrated-potato-380w.webp 380w, /images/products/dehydrated-potato-640w.webp 640w, /images/products/dehydrated-potato-800w.webp 800w, /images/products/dehydrated-potato-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-potato-176w.avif 176w, /images/products/dehydrated-potato-380w.avif 380w, /images/products/dehydrated-potato-640w.avif 640w, /images/products/dehydrated-potato-800w.avif 800w, /images/products/dehydrated-potato-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-potato-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-potato-176w.avif"
     },
     "dehydrated-spinach": {
       "baseSrc": "/images/products/dehydrated-spinach.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-spinach-176w.webp 176w, /images/products/dehydrated-spinach-380w.webp 380w, /images/products/dehydrated-spinach-640w.webp 640w, /images/products/dehydrated-spinach-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-spinach-176w.avif 176w, /images/products/dehydrated-spinach-380w.avif 380w, /images/products/dehydrated-spinach-640w.avif 640w, /images/products/dehydrated-spinach-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-spinach-176w.webp 176w, /images/products/dehydrated-spinach-380w.webp 380w, /images/products/dehydrated-spinach-640w.webp 640w, /images/products/dehydrated-spinach-800w.webp 800w, /images/products/dehydrated-spinach-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-spinach-176w.avif 176w, /images/products/dehydrated-spinach-380w.avif 380w, /images/products/dehydrated-spinach-640w.avif 640w, /images/products/dehydrated-spinach-800w.avif 800w, /images/products/dehydrated-spinach-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-spinach-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-spinach-176w.avif"
     },
     "dehydrated-strawberry": {
       "baseSrc": "/images/products/dehydrated-strawberry.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-strawberry-176w.webp 176w, /images/products/dehydrated-strawberry-380w.webp 380w, /images/products/dehydrated-strawberry-640w.webp 640w, /images/products/dehydrated-strawberry-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-strawberry-176w.avif 176w, /images/products/dehydrated-strawberry-380w.avif 380w, /images/products/dehydrated-strawberry-640w.avif 640w, /images/products/dehydrated-strawberry-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-strawberry-176w.webp 176w, /images/products/dehydrated-strawberry-380w.webp 380w, /images/products/dehydrated-strawberry-640w.webp 640w, /images/products/dehydrated-strawberry-800w.webp 800w, /images/products/dehydrated-strawberry-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-strawberry-176w.avif 176w, /images/products/dehydrated-strawberry-380w.avif 380w, /images/products/dehydrated-strawberry-640w.avif 640w, /images/products/dehydrated-strawberry-800w.avif 800w, /images/products/dehydrated-strawberry-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-strawberry-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-strawberry-176w.avif"
     },
     "dehydrated-tomato": {
       "baseSrc": "/images/products/dehydrated-tomato.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dehydrated-tomato-176w.webp 176w, /images/products/dehydrated-tomato-380w.webp 380w, /images/products/dehydrated-tomato-640w.webp 640w, /images/products/dehydrated-tomato-800w.webp 800w",
-      "srcSetAvif": "/images/products/dehydrated-tomato-176w.avif 176w, /images/products/dehydrated-tomato-380w.avif 380w, /images/products/dehydrated-tomato-640w.avif 640w, /images/products/dehydrated-tomato-800w.avif 800w",
+      "srcSetWebp": "/images/products/dehydrated-tomato-176w.webp 176w, /images/products/dehydrated-tomato-380w.webp 380w, /images/products/dehydrated-tomato-640w.webp 640w, /images/products/dehydrated-tomato-800w.webp 800w, /images/products/dehydrated-tomato-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dehydrated-tomato-176w.avif 176w, /images/products/dehydrated-tomato-380w.avif 380w, /images/products/dehydrated-tomato-640w.avif 640w, /images/products/dehydrated-tomato-800w.avif 800w, /images/products/dehydrated-tomato-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dehydrated-tomato-176w.webp",
       "thumb176Avif": "/images/products/dehydrated-tomato-176w.avif"
     },
     "dill-seeds": {
       "baseSrc": "/images/products/dill-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/dill-seeds-176w.webp 176w, /images/products/dill-seeds-380w.webp 380w, /images/products/dill-seeds-640w.webp 640w, /images/products/dill-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/dill-seeds-176w.avif 176w, /images/products/dill-seeds-380w.avif 380w, /images/products/dill-seeds-640w.avif 640w, /images/products/dill-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/dill-seeds-176w.webp 176w, /images/products/dill-seeds-380w.webp 380w, /images/products/dill-seeds-640w.webp 640w, /images/products/dill-seeds-800w.webp 800w, /images/products/dill-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/dill-seeds-176w.avif 176w, /images/products/dill-seeds-380w.avif 380w, /images/products/dill-seeds-640w.avif 640w, /images/products/dill-seeds-800w.avif 800w, /images/products/dill-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/dill-seeds-176w.webp",
       "thumb176Avif": "/images/products/dill-seeds-176w.avif"
     },
     "drumstick-fresh": {
       "baseSrc": "/images/products/drumstick-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/drumstick-fresh-176w.webp 176w, /images/products/drumstick-fresh-380w.webp 380w, /images/products/drumstick-fresh-640w.webp 640w, /images/products/drumstick-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/drumstick-fresh-176w.avif 176w, /images/products/drumstick-fresh-380w.avif 380w, /images/products/drumstick-fresh-640w.avif 640w, /images/products/drumstick-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/drumstick-fresh-176w.webp 176w, /images/products/drumstick-fresh-380w.webp 380w, /images/products/drumstick-fresh-640w.webp 640w, /images/products/drumstick-fresh-800w.webp 800w, /images/products/drumstick-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/drumstick-fresh-176w.avif 176w, /images/products/drumstick-fresh-380w.avif 380w, /images/products/drumstick-fresh-640w.avif 640w, /images/products/drumstick-fresh-800w.avif 800w, /images/products/drumstick-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/drumstick-fresh-176w.webp",
       "thumb176Avif": "/images/products/drumstick-fresh-176w.avif"
     },
@@ -845,65 +880,69 @@
     },
     "fenugreek-seeds": {
       "baseSrc": "/images/products/fenugreek-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/fenugreek-seeds-176w.webp 176w, /images/products/fenugreek-seeds-380w.webp 380w, /images/products/fenugreek-seeds-640w.webp 640w, /images/products/fenugreek-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/fenugreek-seeds-176w.avif 176w, /images/products/fenugreek-seeds-380w.avif 380w, /images/products/fenugreek-seeds-640w.avif 640w, /images/products/fenugreek-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/fenugreek-seeds-176w.webp 176w, /images/products/fenugreek-seeds-380w.webp 380w, /images/products/fenugreek-seeds-640w.webp 640w, /images/products/fenugreek-seeds-800w.webp 800w, /images/products/fenugreek-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/fenugreek-seeds-176w.avif 176w, /images/products/fenugreek-seeds-380w.avif 380w, /images/products/fenugreek-seeds-640w.avif 640w, /images/products/fenugreek-seeds-800w.avif 800w, /images/products/fenugreek-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/fenugreek-seeds-176w.webp",
       "thumb176Avif": "/images/products/fenugreek-seeds-176w.avif"
     },
     "flax-seeds": {
       "baseSrc": "/images/products/flax-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/flax-seeds-176w.webp 176w, /images/products/flax-seeds-380w.webp 380w, /images/products/flax-seeds-640w.webp 640w, /images/products/flax-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/flax-seeds-176w.avif 176w, /images/products/flax-seeds-380w.avif 380w, /images/products/flax-seeds-640w.avif 640w, /images/products/flax-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/flax-seeds-176w.webp 176w, /images/products/flax-seeds-380w.webp 380w, /images/products/flax-seeds-640w.webp 640w, /images/products/flax-seeds-800w.webp 800w, /images/products/flax-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/flax-seeds-176w.avif 176w, /images/products/flax-seeds-380w.avif 380w, /images/products/flax-seeds-640w.avif 640w, /images/products/flax-seeds-800w.avif 800w, /images/products/flax-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/flax-seeds-176w.webp",
       "thumb176Avif": "/images/products/flax-seeds-176w.avif"
     },
     "fried-crispy-onion": {
       "baseSrc": "/images/products/fried-crispy-onion.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/fried-crispy-onion-176w.webp 176w, /images/products/fried-crispy-onion-380w.webp 380w, /images/products/fried-crispy-onion-640w.webp 640w, /images/products/fried-crispy-onion-800w.webp 800w",
-      "srcSetAvif": "/images/products/fried-crispy-onion-176w.avif 176w, /images/products/fried-crispy-onion-380w.avif 380w, /images/products/fried-crispy-onion-640w.avif 640w, /images/products/fried-crispy-onion-800w.avif 800w",
+      "srcSetWebp": "/images/products/fried-crispy-onion-176w.webp 176w, /images/products/fried-crispy-onion-380w.webp 380w, /images/products/fried-crispy-onion-640w.webp 640w, /images/products/fried-crispy-onion-800w.webp 800w, /images/products/fried-crispy-onion-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/fried-crispy-onion-176w.avif 176w, /images/products/fried-crispy-onion-380w.avif 380w, /images/products/fried-crispy-onion-640w.avif 640w, /images/products/fried-crispy-onion-800w.avif 800w, /images/products/fried-crispy-onion-1200w.avif 1200w",
       "thumb176Webp": "/images/products/fried-crispy-onion-176w.webp",
       "thumb176Avif": "/images/products/fried-crispy-onion-176w.avif"
     },
     "ginger-fresh": {
       "baseSrc": "/images/products/ginger-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/ginger-fresh-176w.webp 176w, /images/products/ginger-fresh-380w.webp 380w, /images/products/ginger-fresh-640w.webp 640w, /images/products/ginger-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/ginger-fresh-176w.avif 176w, /images/products/ginger-fresh-380w.avif 380w, /images/products/ginger-fresh-640w.avif 640w, /images/products/ginger-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/ginger-fresh-176w.webp 176w, /images/products/ginger-fresh-380w.webp 380w, /images/products/ginger-fresh-640w.webp 640w, /images/products/ginger-fresh-800w.webp 800w, /images/products/ginger-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/ginger-fresh-176w.avif 176w, /images/products/ginger-fresh-380w.avif 380w, /images/products/ginger-fresh-640w.avif 640w, /images/products/ginger-fresh-800w.avif 800w, /images/products/ginger-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/ginger-fresh-176w.webp",
       "thumb176Avif": "/images/products/ginger-fresh-176w.avif"
     },
@@ -926,65 +965,69 @@
     },
     "gram-flour-besan": {
       "baseSrc": "/images/products/gram-flour-besan.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/gram-flour-besan-176w.webp 176w, /images/products/gram-flour-besan-380w.webp 380w, /images/products/gram-flour-besan-640w.webp 640w, /images/products/gram-flour-besan-800w.webp 800w",
-      "srcSetAvif": "/images/products/gram-flour-besan-176w.avif 176w, /images/products/gram-flour-besan-380w.avif 380w, /images/products/gram-flour-besan-640w.avif 640w, /images/products/gram-flour-besan-800w.avif 800w",
+      "srcSetWebp": "/images/products/gram-flour-besan-176w.webp 176w, /images/products/gram-flour-besan-380w.webp 380w, /images/products/gram-flour-besan-640w.webp 640w, /images/products/gram-flour-besan-800w.webp 800w, /images/products/gram-flour-besan-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/gram-flour-besan-176w.avif 176w, /images/products/gram-flour-besan-380w.avif 380w, /images/products/gram-flour-besan-640w.avif 640w, /images/products/gram-flour-besan-800w.avif 800w, /images/products/gram-flour-besan-1200w.avif 1200w",
       "thumb176Webp": "/images/products/gram-flour-besan-176w.webp",
       "thumb176Avif": "/images/products/gram-flour-besan-176w.avif"
     },
     "green-cardamom": {
       "baseSrc": "/images/products/green-cardamom.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/green-cardamom-176w.webp 176w, /images/products/green-cardamom-380w.webp 380w, /images/products/green-cardamom-640w.webp 640w, /images/products/green-cardamom-800w.webp 800w",
-      "srcSetAvif": "/images/products/green-cardamom-176w.avif 176w, /images/products/green-cardamom-380w.avif 380w, /images/products/green-cardamom-640w.avif 640w, /images/products/green-cardamom-800w.avif 800w",
+      "srcSetWebp": "/images/products/green-cardamom-176w.webp 176w, /images/products/green-cardamom-380w.webp 380w, /images/products/green-cardamom-640w.webp 640w, /images/products/green-cardamom-800w.webp 800w, /images/products/green-cardamom-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/green-cardamom-176w.avif 176w, /images/products/green-cardamom-380w.avif 380w, /images/products/green-cardamom-640w.avif 640w, /images/products/green-cardamom-800w.avif 800w, /images/products/green-cardamom-1200w.avif 1200w",
       "thumb176Webp": "/images/products/green-cardamom-176w.webp",
       "thumb176Avif": "/images/products/green-cardamom-176w.avif"
     },
     "green-chilli-fresh": {
       "baseSrc": "/images/products/green-chilli-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/green-chilli-fresh-176w.webp 176w, /images/products/green-chilli-fresh-380w.webp 380w, /images/products/green-chilli-fresh-640w.webp 640w, /images/products/green-chilli-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/green-chilli-fresh-176w.avif 176w, /images/products/green-chilli-fresh-380w.avif 380w, /images/products/green-chilli-fresh-640w.avif 640w, /images/products/green-chilli-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/green-chilli-fresh-176w.webp 176w, /images/products/green-chilli-fresh-380w.webp 380w, /images/products/green-chilli-fresh-640w.webp 640w, /images/products/green-chilli-fresh-800w.webp 800w, /images/products/green-chilli-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/green-chilli-fresh-176w.avif 176w, /images/products/green-chilli-fresh-380w.avif 380w, /images/products/green-chilli-fresh-640w.avif 640w, /images/products/green-chilli-fresh-800w.avif 800w, /images/products/green-chilli-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/green-chilli-fresh-176w.webp",
       "thumb176Avif": "/images/products/green-chilli-fresh-176w.avif"
     },
     "green-millet-feed": {
       "baseSrc": "/images/products/green-millet-feed.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/green-millet-feed-176w.webp 176w, /images/products/green-millet-feed-380w.webp 380w, /images/products/green-millet-feed-640w.webp 640w, /images/products/green-millet-feed-800w.webp 800w",
-      "srcSetAvif": "/images/products/green-millet-feed-176w.avif 176w, /images/products/green-millet-feed-380w.avif 380w, /images/products/green-millet-feed-640w.avif 640w, /images/products/green-millet-feed-800w.avif 800w",
+      "srcSetWebp": "/images/products/green-millet-feed-176w.webp 176w, /images/products/green-millet-feed-380w.webp 380w, /images/products/green-millet-feed-640w.webp 640w, /images/products/green-millet-feed-800w.webp 800w, /images/products/green-millet-feed-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/green-millet-feed-176w.avif 176w, /images/products/green-millet-feed-380w.avif 380w, /images/products/green-millet-feed-640w.avif 640w, /images/products/green-millet-feed-800w.avif 800w, /images/products/green-millet-feed-1200w.avif 1200w",
       "thumb176Webp": "/images/products/green-millet-feed-176w.webp",
       "thumb176Avif": "/images/products/green-millet-feed-176w.avif"
     },
@@ -1007,17 +1050,18 @@
     },
     "guar-gum": {
       "baseSrc": "/images/products/guar-gum.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/guar-gum-176w.webp 176w, /images/products/guar-gum-380w.webp 380w, /images/products/guar-gum-640w.webp 640w, /images/products/guar-gum-800w.webp 800w",
-      "srcSetAvif": "/images/products/guar-gum-176w.avif 176w, /images/products/guar-gum-380w.avif 380w, /images/products/guar-gum-640w.avif 640w, /images/products/guar-gum-800w.avif 800w",
+      "srcSetWebp": "/images/products/guar-gum-176w.webp 176w, /images/products/guar-gum-380w.webp 380w, /images/products/guar-gum-640w.webp 640w, /images/products/guar-gum-800w.webp 800w, /images/products/guar-gum-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/guar-gum-176w.avif 176w, /images/products/guar-gum-380w.avif 380w, /images/products/guar-gum-640w.avif 640w, /images/products/guar-gum-800w.avif 800w, /images/products/guar-gum-1200w.avif 1200w",
       "thumb176Webp": "/images/products/guar-gum-176w.webp",
       "thumb176Avif": "/images/products/guar-gum-176w.avif"
     },
@@ -1039,73 +1083,77 @@
     },
     "hibiscus-powder": {
       "baseSrc": "/images/products/hibiscus-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/hibiscus-powder-176w.webp 176w, /images/products/hibiscus-powder-380w.webp 380w, /images/products/hibiscus-powder-640w.webp 640w, /images/products/hibiscus-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/hibiscus-powder-176w.avif 176w, /images/products/hibiscus-powder-380w.avif 380w, /images/products/hibiscus-powder-640w.avif 640w, /images/products/hibiscus-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/hibiscus-powder-176w.webp 176w, /images/products/hibiscus-powder-380w.webp 380w, /images/products/hibiscus-powder-640w.webp 640w, /images/products/hibiscus-powder-800w.webp 800w, /images/products/hibiscus-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/hibiscus-powder-176w.avif 176w, /images/products/hibiscus-powder-380w.avif 380w, /images/products/hibiscus-powder-640w.avif 640w, /images/products/hibiscus-powder-800w.avif 800w, /images/products/hibiscus-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/hibiscus-powder-176w.webp",
       "thumb176Avif": "/images/products/hibiscus-powder-176w.avif"
     },
     "himalayan-pink-salt": {
       "baseSrc": "/images/products/himalayan-pink-salt.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/himalayan-pink-salt-176w.webp 176w, /images/products/himalayan-pink-salt-380w.webp 380w, /images/products/himalayan-pink-salt-640w.webp 640w, /images/products/himalayan-pink-salt-800w.webp 800w",
-      "srcSetAvif": "/images/products/himalayan-pink-salt-176w.avif 176w, /images/products/himalayan-pink-salt-380w.avif 380w, /images/products/himalayan-pink-salt-640w.avif 640w, /images/products/himalayan-pink-salt-800w.avif 800w",
+      "srcSetWebp": "/images/products/himalayan-pink-salt-176w.webp 176w, /images/products/himalayan-pink-salt-380w.webp 380w, /images/products/himalayan-pink-salt-640w.webp 640w, /images/products/himalayan-pink-salt-800w.webp 800w, /images/products/himalayan-pink-salt-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/himalayan-pink-salt-176w.avif 176w, /images/products/himalayan-pink-salt-380w.avif 380w, /images/products/himalayan-pink-salt-640w.avif 640w, /images/products/himalayan-pink-salt-800w.avif 800w, /images/products/himalayan-pink-salt-1200w.avif 1200w",
       "thumb176Webp": "/images/products/himalayan-pink-salt-176w.webp",
       "thumb176Avif": "/images/products/himalayan-pink-salt-176w.avif"
     },
     "indigo-henna-powder": {
       "baseSrc": "/images/products/indigo-henna-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/indigo-henna-powder-176w.webp 176w, /images/products/indigo-henna-powder-380w.webp 380w, /images/products/indigo-henna-powder-640w.webp 640w, /images/products/indigo-henna-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/indigo-henna-powder-176w.avif 176w, /images/products/indigo-henna-powder-380w.avif 380w, /images/products/indigo-henna-powder-640w.avif 640w, /images/products/indigo-henna-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/indigo-henna-powder-176w.webp 176w, /images/products/indigo-henna-powder-380w.webp 380w, /images/products/indigo-henna-powder-640w.webp 640w, /images/products/indigo-henna-powder-800w.webp 800w, /images/products/indigo-henna-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/indigo-henna-powder-176w.avif 176w, /images/products/indigo-henna-powder-380w.avif 380w, /images/products/indigo-henna-powder-640w.avif 640w, /images/products/indigo-henna-powder-800w.avif 800w, /images/products/indigo-henna-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/indigo-henna-powder-176w.webp",
       "thumb176Avif": "/images/products/indigo-henna-powder-176w.avif"
     },
     "ir64-non-basmati-rice": {
       "baseSrc": "/images/products/ir64-non-basmati-rice.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/ir64-non-basmati-rice-176w.webp 176w, /images/products/ir64-non-basmati-rice-380w.webp 380w, /images/products/ir64-non-basmati-rice-640w.webp 640w, /images/products/ir64-non-basmati-rice-800w.webp 800w",
-      "srcSetAvif": "/images/products/ir64-non-basmati-rice-176w.avif 176w, /images/products/ir64-non-basmati-rice-380w.avif 380w, /images/products/ir64-non-basmati-rice-640w.avif 640w, /images/products/ir64-non-basmati-rice-800w.avif 800w",
+      "srcSetWebp": "/images/products/ir64-non-basmati-rice-176w.webp 176w, /images/products/ir64-non-basmati-rice-380w.webp 380w, /images/products/ir64-non-basmati-rice-640w.webp 640w, /images/products/ir64-non-basmati-rice-800w.webp 800w, /images/products/ir64-non-basmati-rice-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/ir64-non-basmati-rice-176w.avif 176w, /images/products/ir64-non-basmati-rice-380w.avif 380w, /images/products/ir64-non-basmati-rice-640w.avif 640w, /images/products/ir64-non-basmati-rice-800w.avif 800w, /images/products/ir64-non-basmati-rice-1200w.avif 1200w",
       "thumb176Webp": "/images/products/ir64-non-basmati-rice-176w.webp",
       "thumb176Avif": "/images/products/ir64-non-basmati-rice-176w.avif"
     },
     "isopropyl-alcohol": {
       "baseSrc": "/images/products/isopropyl-alcohol.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
@@ -1120,17 +1168,18 @@
     },
     "jaggery": {
       "baseSrc": "/images/products/jaggery.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/jaggery-176w.webp 176w, /images/products/jaggery-380w.webp 380w, /images/products/jaggery-640w.webp 640w, /images/products/jaggery-800w.webp 800w",
-      "srcSetAvif": "/images/products/jaggery-176w.avif 176w, /images/products/jaggery-380w.avif 380w, /images/products/jaggery-640w.avif 640w, /images/products/jaggery-800w.avif 800w",
+      "srcSetWebp": "/images/products/jaggery-176w.webp 176w, /images/products/jaggery-380w.webp 380w, /images/products/jaggery-640w.webp 640w, /images/products/jaggery-800w.webp 800w, /images/products/jaggery-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/jaggery-176w.avif 176w, /images/products/jaggery-380w.avif 380w, /images/products/jaggery-640w.avif 640w, /images/products/jaggery-800w.avif 800w, /images/products/jaggery-1200w.avif 1200w",
       "thumb176Webp": "/images/products/jaggery-176w.webp",
       "thumb176Avif": "/images/products/jaggery-176w.avif"
     },
@@ -1170,49 +1219,52 @@
     },
     "makhana-fox-nuts": {
       "baseSrc": "/images/products/makhana-fox-nuts.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/makhana-fox-nuts-176w.webp 176w, /images/products/makhana-fox-nuts-380w.webp 380w, /images/products/makhana-fox-nuts-640w.webp 640w, /images/products/makhana-fox-nuts-800w.webp 800w",
-      "srcSetAvif": "/images/products/makhana-fox-nuts-176w.avif 176w, /images/products/makhana-fox-nuts-380w.avif 380w, /images/products/makhana-fox-nuts-640w.avif 640w, /images/products/makhana-fox-nuts-800w.avif 800w",
+      "srcSetWebp": "/images/products/makhana-fox-nuts-176w.webp 176w, /images/products/makhana-fox-nuts-380w.webp 380w, /images/products/makhana-fox-nuts-640w.webp 640w, /images/products/makhana-fox-nuts-800w.webp 800w, /images/products/makhana-fox-nuts-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/makhana-fox-nuts-176w.avif 176w, /images/products/makhana-fox-nuts-380w.avif 380w, /images/products/makhana-fox-nuts-640w.avif 640w, /images/products/makhana-fox-nuts-800w.avif 800w, /images/products/makhana-fox-nuts-1200w.avif 1200w",
       "thumb176Webp": "/images/products/makhana-fox-nuts-176w.webp",
       "thumb176Avif": "/images/products/makhana-fox-nuts-176w.avif"
     },
     "mango-fresh": {
       "baseSrc": "/images/products/mango-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/mango-fresh-176w.webp 176w, /images/products/mango-fresh-380w.webp 380w, /images/products/mango-fresh-640w.webp 640w, /images/products/mango-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/mango-fresh-176w.avif 176w, /images/products/mango-fresh-380w.avif 380w, /images/products/mango-fresh-640w.avif 640w, /images/products/mango-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/mango-fresh-176w.webp 176w, /images/products/mango-fresh-380w.webp 380w, /images/products/mango-fresh-640w.webp 640w, /images/products/mango-fresh-800w.webp 800w, /images/products/mango-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/mango-fresh-176w.avif 176w, /images/products/mango-fresh-380w.avif 380w, /images/products/mango-fresh-640w.avif 640w, /images/products/mango-fresh-800w.avif 800w, /images/products/mango-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/mango-fresh-176w.webp",
       "thumb176Avif": "/images/products/mango-fresh-176w.avif"
     },
     "millets-sorghum-ragi-pearl": {
       "baseSrc": "/images/products/millets-sorghum-ragi-pearl.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/millets-sorghum-ragi-pearl-176w.webp 176w, /images/products/millets-sorghum-ragi-pearl-380w.webp 380w, /images/products/millets-sorghum-ragi-pearl-640w.webp 640w, /images/products/millets-sorghum-ragi-pearl-800w.webp 800w",
-      "srcSetAvif": "/images/products/millets-sorghum-ragi-pearl-176w.avif 176w, /images/products/millets-sorghum-ragi-pearl-380w.avif 380w, /images/products/millets-sorghum-ragi-pearl-640w.avif 640w, /images/products/millets-sorghum-ragi-pearl-800w.avif 800w",
+      "srcSetWebp": "/images/products/millets-sorghum-ragi-pearl-176w.webp 176w, /images/products/millets-sorghum-ragi-pearl-380w.webp 380w, /images/products/millets-sorghum-ragi-pearl-640w.webp 640w, /images/products/millets-sorghum-ragi-pearl-800w.webp 800w, /images/products/millets-sorghum-ragi-pearl-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/millets-sorghum-ragi-pearl-176w.avif 176w, /images/products/millets-sorghum-ragi-pearl-380w.avif 380w, /images/products/millets-sorghum-ragi-pearl-640w.avif 640w, /images/products/millets-sorghum-ragi-pearl-800w.avif 800w, /images/products/millets-sorghum-ragi-pearl-1200w.avif 1200w",
       "thumb176Webp": "/images/products/millets-sorghum-ragi-pearl-176w.webp",
       "thumb176Avif": "/images/products/millets-sorghum-ragi-pearl-176w.avif"
     },
@@ -1235,113 +1287,120 @@
     },
     "moringa-powder": {
       "baseSrc": "/images/products/moringa-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/moringa-powder-176w.webp 176w, /images/products/moringa-powder-380w.webp 380w, /images/products/moringa-powder-640w.webp 640w, /images/products/moringa-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/moringa-powder-176w.avif 176w, /images/products/moringa-powder-380w.avif 380w, /images/products/moringa-powder-640w.avif 640w, /images/products/moringa-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/moringa-powder-176w.webp 176w, /images/products/moringa-powder-380w.webp 380w, /images/products/moringa-powder-640w.webp 640w, /images/products/moringa-powder-800w.webp 800w, /images/products/moringa-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/moringa-powder-176w.avif 176w, /images/products/moringa-powder-380w.avif 380w, /images/products/moringa-powder-640w.avif 640w, /images/products/moringa-powder-800w.avif 800w, /images/products/moringa-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/moringa-powder-176w.webp",
       "thumb176Avif": "/images/products/moringa-powder-176w.avif"
     },
     "mung-bean": {
       "baseSrc": "/images/products/mung-bean.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/mung-bean-176w.webp 176w, /images/products/mung-bean-380w.webp 380w, /images/products/mung-bean-640w.webp 640w, /images/products/mung-bean-800w.webp 800w",
-      "srcSetAvif": "/images/products/mung-bean-176w.avif 176w, /images/products/mung-bean-380w.avif 380w, /images/products/mung-bean-640w.avif 640w, /images/products/mung-bean-800w.avif 800w",
+      "srcSetWebp": "/images/products/mung-bean-176w.webp 176w, /images/products/mung-bean-380w.webp 380w, /images/products/mung-bean-640w.webp 640w, /images/products/mung-bean-800w.webp 800w, /images/products/mung-bean-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/mung-bean-176w.avif 176w, /images/products/mung-bean-380w.avif 380w, /images/products/mung-bean-640w.avif 640w, /images/products/mung-bean-800w.avif 800w, /images/products/mung-bean-1200w.avif 1200w",
       "thumb176Webp": "/images/products/mung-bean-176w.webp",
       "thumb176Avif": "/images/products/mung-bean-176w.avif"
     },
     "mustard-seeds": {
       "baseSrc": "/images/products/mustard-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/mustard-seeds-176w.webp 176w, /images/products/mustard-seeds-380w.webp 380w, /images/products/mustard-seeds-640w.webp 640w, /images/products/mustard-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/mustard-seeds-176w.avif 176w, /images/products/mustard-seeds-380w.avif 380w, /images/products/mustard-seeds-640w.avif 640w, /images/products/mustard-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/mustard-seeds-176w.webp 176w, /images/products/mustard-seeds-380w.webp 380w, /images/products/mustard-seeds-640w.webp 640w, /images/products/mustard-seeds-800w.webp 800w, /images/products/mustard-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/mustard-seeds-176w.avif 176w, /images/products/mustard-seeds-380w.avif 380w, /images/products/mustard-seeds-640w.avif 640w, /images/products/mustard-seeds-800w.avif 800w, /images/products/mustard-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/mustard-seeds-176w.webp",
       "thumb176Avif": "/images/products/mustard-seeds-176w.avif"
     },
     "neem-powder": {
       "baseSrc": "/images/products/neem-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/neem-powder-176w.webp 176w, /images/products/neem-powder-380w.webp 380w, /images/products/neem-powder-640w.webp 640w, /images/products/neem-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/neem-powder-176w.avif 176w, /images/products/neem-powder-380w.avif 380w, /images/products/neem-powder-640w.avif 640w, /images/products/neem-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/neem-powder-176w.webp 176w, /images/products/neem-powder-380w.webp 380w, /images/products/neem-powder-640w.webp 640w, /images/products/neem-powder-800w.webp 800w, /images/products/neem-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/neem-powder-176w.avif 176w, /images/products/neem-powder-380w.avif 380w, /images/products/neem-powder-640w.avif 640w, /images/products/neem-powder-800w.avif 800w, /images/products/neem-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/neem-powder-176w.webp",
       "thumb176Avif": "/images/products/neem-powder-176w.avif"
     },
     "non-basmati-rice": {
       "baseSrc": "/images/products/non-basmati-rice.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/non-basmati-rice-176w.webp 176w, /images/products/non-basmati-rice-380w.webp 380w, /images/products/non-basmati-rice-640w.webp 640w, /images/products/non-basmati-rice-800w.webp 800w",
-      "srcSetAvif": "/images/products/non-basmati-rice-176w.avif 176w, /images/products/non-basmati-rice-380w.avif 380w, /images/products/non-basmati-rice-640w.avif 640w, /images/products/non-basmati-rice-800w.avif 800w",
+      "srcSetWebp": "/images/products/non-basmati-rice-176w.webp 176w, /images/products/non-basmati-rice-380w.webp 380w, /images/products/non-basmati-rice-640w.webp 640w, /images/products/non-basmati-rice-800w.webp 800w, /images/products/non-basmati-rice-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/non-basmati-rice-176w.avif 176w, /images/products/non-basmati-rice-380w.avif 380w, /images/products/non-basmati-rice-640w.avif 640w, /images/products/non-basmati-rice-800w.avif 800w, /images/products/non-basmati-rice-1200w.avif 1200w",
       "thumb176Webp": "/images/products/non-basmati-rice-176w.webp",
       "thumb176Avif": "/images/products/non-basmati-rice-176w.avif"
     },
     "onion-fresh": {
       "baseSrc": "/images/products/onion-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/onion-fresh-176w.webp 176w, /images/products/onion-fresh-380w.webp 380w, /images/products/onion-fresh-640w.webp 640w, /images/products/onion-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/onion-fresh-176w.avif 176w, /images/products/onion-fresh-380w.avif 380w, /images/products/onion-fresh-640w.avif 640w, /images/products/onion-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/onion-fresh-176w.webp 176w, /images/products/onion-fresh-380w.webp 380w, /images/products/onion-fresh-640w.webp 640w, /images/products/onion-fresh-800w.webp 800w, /images/products/onion-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/onion-fresh-176w.avif 176w, /images/products/onion-fresh-380w.avif 380w, /images/products/onion-fresh-640w.avif 640w, /images/products/onion-fresh-800w.avif 800w, /images/products/onion-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/onion-fresh-176w.webp",
       "thumb176Avif": "/images/products/onion-fresh-176w.avif"
     },
     "oregano": {
       "baseSrc": "/images/products/oregano.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/oregano-176w.webp 176w, /images/products/oregano-380w.webp 380w, /images/products/oregano-640w.webp 640w, /images/products/oregano-800w.webp 800w",
-      "srcSetAvif": "/images/products/oregano-176w.avif 176w, /images/products/oregano-380w.avif 380w, /images/products/oregano-640w.avif 640w, /images/products/oregano-800w.avif 800w",
+      "srcSetWebp": "/images/products/oregano-176w.webp 176w, /images/products/oregano-380w.webp 380w, /images/products/oregano-640w.webp 640w, /images/products/oregano-800w.webp 800w, /images/products/oregano-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/oregano-176w.avif 176w, /images/products/oregano-380w.avif 380w, /images/products/oregano-640w.avif 640w, /images/products/oregano-800w.avif 800w, /images/products/oregano-1200w.avif 1200w",
       "thumb176Webp": "/images/products/oregano-176w.webp",
       "thumb176Avif": "/images/products/oregano-176w.avif"
     },
@@ -1364,49 +1423,52 @@
     },
     "peanuts-groundnuts": {
       "baseSrc": "/images/products/peanuts-groundnuts.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/peanuts-groundnuts-176w.webp 176w, /images/products/peanuts-groundnuts-380w.webp 380w, /images/products/peanuts-groundnuts-640w.webp 640w, /images/products/peanuts-groundnuts-800w.webp 800w",
-      "srcSetAvif": "/images/products/peanuts-groundnuts-176w.avif 176w, /images/products/peanuts-groundnuts-380w.avif 380w, /images/products/peanuts-groundnuts-640w.avif 640w, /images/products/peanuts-groundnuts-800w.avif 800w",
+      "srcSetWebp": "/images/products/peanuts-groundnuts-176w.webp 176w, /images/products/peanuts-groundnuts-380w.webp 380w, /images/products/peanuts-groundnuts-640w.webp 640w, /images/products/peanuts-groundnuts-800w.webp 800w, /images/products/peanuts-groundnuts-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/peanuts-groundnuts-176w.avif 176w, /images/products/peanuts-groundnuts-380w.avif 380w, /images/products/peanuts-groundnuts-640w.avif 640w, /images/products/peanuts-groundnuts-800w.avif 800w, /images/products/peanuts-groundnuts-1200w.avif 1200w",
       "thumb176Webp": "/images/products/peanuts-groundnuts-176w.webp",
       "thumb176Avif": "/images/products/peanuts-groundnuts-176w.avif"
     },
     "pigeon-pea-toor-dal": {
       "baseSrc": "/images/products/pigeon-pea-toor-dal.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/pigeon-pea-toor-dal-176w.webp 176w, /images/products/pigeon-pea-toor-dal-380w.webp 380w, /images/products/pigeon-pea-toor-dal-640w.webp 640w, /images/products/pigeon-pea-toor-dal-800w.webp 800w",
-      "srcSetAvif": "/images/products/pigeon-pea-toor-dal-176w.avif 176w, /images/products/pigeon-pea-toor-dal-380w.avif 380w, /images/products/pigeon-pea-toor-dal-640w.avif 640w, /images/products/pigeon-pea-toor-dal-800w.avif 800w",
+      "srcSetWebp": "/images/products/pigeon-pea-toor-dal-176w.webp 176w, /images/products/pigeon-pea-toor-dal-380w.webp 380w, /images/products/pigeon-pea-toor-dal-640w.webp 640w, /images/products/pigeon-pea-toor-dal-800w.webp 800w, /images/products/pigeon-pea-toor-dal-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/pigeon-pea-toor-dal-176w.avif 176w, /images/products/pigeon-pea-toor-dal-380w.avif 380w, /images/products/pigeon-pea-toor-dal-640w.avif 640w, /images/products/pigeon-pea-toor-dal-800w.avif 800w, /images/products/pigeon-pea-toor-dal-1200w.avif 1200w",
       "thumb176Webp": "/images/products/pigeon-pea-toor-dal-176w.webp",
       "thumb176Avif": "/images/products/pigeon-pea-toor-dal-176w.avif"
     },
     "pomegranate-fresh": {
       "baseSrc": "/images/products/pomegranate-fresh.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/pomegranate-fresh-176w.webp 176w, /images/products/pomegranate-fresh-380w.webp 380w, /images/products/pomegranate-fresh-640w.webp 640w, /images/products/pomegranate-fresh-800w.webp 800w",
-      "srcSetAvif": "/images/products/pomegranate-fresh-176w.avif 176w, /images/products/pomegranate-fresh-380w.avif 380w, /images/products/pomegranate-fresh-640w.avif 640w, /images/products/pomegranate-fresh-800w.avif 800w",
+      "srcSetWebp": "/images/products/pomegranate-fresh-176w.webp 176w, /images/products/pomegranate-fresh-380w.webp 380w, /images/products/pomegranate-fresh-640w.webp 640w, /images/products/pomegranate-fresh-800w.webp 800w, /images/products/pomegranate-fresh-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/pomegranate-fresh-176w.avif 176w, /images/products/pomegranate-fresh-380w.avif 380w, /images/products/pomegranate-fresh-640w.avif 640w, /images/products/pomegranate-fresh-800w.avif 800w, /images/products/pomegranate-fresh-1200w.avif 1200w",
       "thumb176Webp": "/images/products/pomegranate-fresh-176w.webp",
       "thumb176Avif": "/images/products/pomegranate-fresh-176w.avif"
     },
@@ -1444,33 +1506,35 @@
     },
     "pusa-basmati-rice": {
       "baseSrc": "/images/products/pusa-basmati-rice.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/pusa-basmati-rice-176w.webp 176w, /images/products/pusa-basmati-rice-380w.webp 380w, /images/products/pusa-basmati-rice-640w.webp 640w, /images/products/pusa-basmati-rice-800w.webp 800w",
-      "srcSetAvif": "/images/products/pusa-basmati-rice-176w.avif 176w, /images/products/pusa-basmati-rice-380w.avif 380w, /images/products/pusa-basmati-rice-640w.avif 640w, /images/products/pusa-basmati-rice-800w.avif 800w",
+      "srcSetWebp": "/images/products/pusa-basmati-rice-176w.webp 176w, /images/products/pusa-basmati-rice-380w.webp 380w, /images/products/pusa-basmati-rice-640w.webp 640w, /images/products/pusa-basmati-rice-800w.webp 800w, /images/products/pusa-basmati-rice-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/pusa-basmati-rice-176w.avif 176w, /images/products/pusa-basmati-rice-380w.avif 380w, /images/products/pusa-basmati-rice-640w.avif 640w, /images/products/pusa-basmati-rice-800w.avif 800w, /images/products/pusa-basmati-rice-1200w.avif 1200w",
       "thumb176Webp": "/images/products/pusa-basmati-rice-176w.webp",
       "thumb176Avif": "/images/products/pusa-basmati-rice-176w.avif"
     },
     "quinoa": {
       "baseSrc": "/images/products/quinoa.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/quinoa-176w.webp 176w, /images/products/quinoa-380w.webp 380w, /images/products/quinoa-640w.webp 640w, /images/products/quinoa-800w.webp 800w",
-      "srcSetAvif": "/images/products/quinoa-176w.avif 176w, /images/products/quinoa-380w.avif 380w, /images/products/quinoa-640w.avif 640w, /images/products/quinoa-800w.avif 800w",
+      "srcSetWebp": "/images/products/quinoa-176w.webp 176w, /images/products/quinoa-380w.webp 380w, /images/products/quinoa-640w.webp 640w, /images/products/quinoa-800w.webp 800w, /images/products/quinoa-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/quinoa-176w.avif 176w, /images/products/quinoa-380w.avif 380w, /images/products/quinoa-640w.avif 640w, /images/products/quinoa-800w.avif 800w, /images/products/quinoa-1200w.avif 1200w",
       "thumb176Webp": "/images/products/quinoa-176w.webp",
       "thumb176Avif": "/images/products/quinoa-176w.avif"
     },
@@ -1509,33 +1573,35 @@
     },
     "red-lentils": {
       "baseSrc": "/images/products/red-lentils.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/red-lentils-176w.webp 176w, /images/products/red-lentils-380w.webp 380w, /images/products/red-lentils-640w.webp 640w, /images/products/red-lentils-800w.webp 800w",
-      "srcSetAvif": "/images/products/red-lentils-176w.avif 176w, /images/products/red-lentils-380w.avif 380w, /images/products/red-lentils-640w.avif 640w, /images/products/red-lentils-800w.avif 800w",
+      "srcSetWebp": "/images/products/red-lentils-176w.webp 176w, /images/products/red-lentils-380w.webp 380w, /images/products/red-lentils-640w.webp 640w, /images/products/red-lentils-800w.webp 800w, /images/products/red-lentils-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/red-lentils-176w.avif 176w, /images/products/red-lentils-380w.avif 380w, /images/products/red-lentils-640w.avif 640w, /images/products/red-lentils-800w.avif 800w, /images/products/red-lentils-1200w.avif 1200w",
       "thumb176Webp": "/images/products/red-lentils-176w.webp",
       "thumb176Avif": "/images/products/red-lentils-176w.avif"
     },
     "refined-wheat-flour-maida": {
       "baseSrc": "/images/products/refined-wheat-flour-maida.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/refined-wheat-flour-maida-176w.webp 176w, /images/products/refined-wheat-flour-maida-380w.webp 380w, /images/products/refined-wheat-flour-maida-640w.webp 640w, /images/products/refined-wheat-flour-maida-800w.webp 800w",
-      "srcSetAvif": "/images/products/refined-wheat-flour-maida-176w.avif 176w, /images/products/refined-wheat-flour-maida-380w.avif 380w, /images/products/refined-wheat-flour-maida-640w.avif 640w, /images/products/refined-wheat-flour-maida-800w.avif 800w",
+      "srcSetWebp": "/images/products/refined-wheat-flour-maida-176w.webp 176w, /images/products/refined-wheat-flour-maida-380w.webp 380w, /images/products/refined-wheat-flour-maida-640w.webp 640w, /images/products/refined-wheat-flour-maida-800w.webp 800w, /images/products/refined-wheat-flour-maida-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/refined-wheat-flour-maida-176w.avif 176w, /images/products/refined-wheat-flour-maida-380w.avif 380w, /images/products/refined-wheat-flour-maida-640w.avif 640w, /images/products/refined-wheat-flour-maida-800w.avif 800w, /images/products/refined-wheat-flour-maida-1200w.avif 1200w",
       "thumb176Webp": "/images/products/refined-wheat-flour-maida-176w.webp",
       "thumb176Avif": "/images/products/refined-wheat-flour-maida-176w.avif"
     },
@@ -1558,33 +1624,35 @@
     },
     "rose-petal-powder": {
       "baseSrc": "/images/products/rose-petal-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/rose-petal-powder-176w.webp 176w, /images/products/rose-petal-powder-380w.webp 380w, /images/products/rose-petal-powder-640w.webp 640w, /images/products/rose-petal-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/rose-petal-powder-176w.avif 176w, /images/products/rose-petal-powder-380w.avif 380w, /images/products/rose-petal-powder-640w.avif 640w, /images/products/rose-petal-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/rose-petal-powder-176w.webp 176w, /images/products/rose-petal-powder-380w.webp 380w, /images/products/rose-petal-powder-640w.webp 640w, /images/products/rose-petal-powder-800w.webp 800w, /images/products/rose-petal-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/rose-petal-powder-176w.avif 176w, /images/products/rose-petal-powder-380w.avif 380w, /images/products/rose-petal-powder-640w.avif 640w, /images/products/rose-petal-powder-800w.avif 800w, /images/products/rose-petal-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/rose-petal-powder-176w.webp",
       "thumb176Avif": "/images/products/rose-petal-powder-176w.avif"
     },
     "safflower-feed": {
       "baseSrc": "/images/products/safflower-feed.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/safflower-feed-176w.webp 176w, /images/products/safflower-feed-380w.webp 380w, /images/products/safflower-feed-640w.webp 640w, /images/products/safflower-feed-800w.webp 800w",
-      "srcSetAvif": "/images/products/safflower-feed-176w.avif 176w, /images/products/safflower-feed-380w.avif 380w, /images/products/safflower-feed-640w.avif 640w, /images/products/safflower-feed-800w.avif 800w",
+      "srcSetWebp": "/images/products/safflower-feed-176w.webp 176w, /images/products/safflower-feed-380w.webp 380w, /images/products/safflower-feed-640w.webp 640w, /images/products/safflower-feed-800w.webp 800w, /images/products/safflower-feed-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/safflower-feed-176w.avif 176w, /images/products/safflower-feed-380w.avif 380w, /images/products/safflower-feed-640w.avif 640w, /images/products/safflower-feed-800w.avif 800w, /images/products/safflower-feed-1200w.avif 1200w",
       "thumb176Webp": "/images/products/safflower-feed-176w.webp",
       "thumb176Avif": "/images/products/safflower-feed-176w.avif"
     },
@@ -1607,17 +1675,18 @@
     },
     "sesame-seeds": {
       "baseSrc": "/images/products/sesame-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/sesame-seeds-176w.webp 176w, /images/products/sesame-seeds-380w.webp 380w, /images/products/sesame-seeds-640w.webp 640w, /images/products/sesame-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/sesame-seeds-176w.avif 176w, /images/products/sesame-seeds-380w.avif 380w, /images/products/sesame-seeds-640w.avif 640w, /images/products/sesame-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/sesame-seeds-176w.webp 176w, /images/products/sesame-seeds-380w.webp 380w, /images/products/sesame-seeds-640w.webp 640w, /images/products/sesame-seeds-800w.webp 800w, /images/products/sesame-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/sesame-seeds-176w.avif 176w, /images/products/sesame-seeds-380w.avif 380w, /images/products/sesame-seeds-640w.avif 640w, /images/products/sesame-seeds-800w.avif 800w, /images/products/sesame-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/sesame-seeds-176w.webp",
       "thumb176Avif": "/images/products/sesame-seeds-176w.avif"
     },
@@ -1640,49 +1709,52 @@
     },
     "soya-feed-grain": {
       "baseSrc": "/images/products/soya-feed-grain.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/soya-feed-grain-176w.webp 176w, /images/products/soya-feed-grain-380w.webp 380w, /images/products/soya-feed-grain-640w.webp 640w, /images/products/soya-feed-grain-800w.webp 800w",
-      "srcSetAvif": "/images/products/soya-feed-grain-176w.avif 176w, /images/products/soya-feed-grain-380w.avif 380w, /images/products/soya-feed-grain-640w.avif 640w, /images/products/soya-feed-grain-800w.avif 800w",
+      "srcSetWebp": "/images/products/soya-feed-grain-176w.webp 176w, /images/products/soya-feed-grain-380w.webp 380w, /images/products/soya-feed-grain-640w.webp 640w, /images/products/soya-feed-grain-800w.webp 800w, /images/products/soya-feed-grain-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/soya-feed-grain-176w.avif 176w, /images/products/soya-feed-grain-380w.avif 380w, /images/products/soya-feed-grain-640w.avif 640w, /images/products/soya-feed-grain-800w.avif 800w, /images/products/soya-feed-grain-1200w.avif 1200w",
       "thumb176Webp": "/images/products/soya-feed-grain-176w.webp",
       "thumb176Avif": "/images/products/soya-feed-grain-176w.avif"
     },
     "soybean-meal": {
       "baseSrc": "/images/products/soybean-meal.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/soybean-meal-176w.webp 176w, /images/products/soybean-meal-380w.webp 380w, /images/products/soybean-meal-640w.webp 640w, /images/products/soybean-meal-800w.webp 800w",
-      "srcSetAvif": "/images/products/soybean-meal-176w.avif 176w, /images/products/soybean-meal-380w.avif 380w, /images/products/soybean-meal-640w.avif 640w, /images/products/soybean-meal-800w.avif 800w",
+      "srcSetWebp": "/images/products/soybean-meal-176w.webp 176w, /images/products/soybean-meal-380w.webp 380w, /images/products/soybean-meal-640w.webp 640w, /images/products/soybean-meal-800w.webp 800w, /images/products/soybean-meal-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/soybean-meal-176w.avif 176w, /images/products/soybean-meal-380w.avif 380w, /images/products/soybean-meal-640w.avif 640w, /images/products/soybean-meal-800w.avif 800w, /images/products/soybean-meal-1200w.avif 1200w",
       "thumb176Webp": "/images/products/soybean-meal-176w.webp",
       "thumb176Avif": "/images/products/soybean-meal-176w.avif"
     },
     "star-anise": {
       "baseSrc": "/images/products/star-anise.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/star-anise-176w.webp 176w, /images/products/star-anise-380w.webp 380w, /images/products/star-anise-640w.webp 640w, /images/products/star-anise-800w.webp 800w",
-      "srcSetAvif": "/images/products/star-anise-176w.avif 176w, /images/products/star-anise-380w.avif 380w, /images/products/star-anise-640w.avif 640w, /images/products/star-anise-800w.avif 800w",
+      "srcSetWebp": "/images/products/star-anise-176w.webp 176w, /images/products/star-anise-380w.webp 380w, /images/products/star-anise-640w.webp 640w, /images/products/star-anise-800w.webp 800w, /images/products/star-anise-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/star-anise-176w.avif 176w, /images/products/star-anise-380w.avif 380w, /images/products/star-anise-640w.avif 640w, /images/products/star-anise-800w.avif 800w, /images/products/star-anise-1200w.avif 1200w",
       "thumb176Webp": "/images/products/star-anise-176w.webp",
       "thumb176Avif": "/images/products/star-anise-176w.avif"
     },
@@ -1705,17 +1777,18 @@
     },
     "tulsi-holy-basil-powder": {
       "baseSrc": "/images/products/tulsi-holy-basil-powder.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/tulsi-holy-basil-powder-176w.webp 176w, /images/products/tulsi-holy-basil-powder-380w.webp 380w, /images/products/tulsi-holy-basil-powder-640w.webp 640w, /images/products/tulsi-holy-basil-powder-800w.webp 800w",
-      "srcSetAvif": "/images/products/tulsi-holy-basil-powder-176w.avif 176w, /images/products/tulsi-holy-basil-powder-380w.avif 380w, /images/products/tulsi-holy-basil-powder-640w.avif 640w, /images/products/tulsi-holy-basil-powder-800w.avif 800w",
+      "srcSetWebp": "/images/products/tulsi-holy-basil-powder-176w.webp 176w, /images/products/tulsi-holy-basil-powder-380w.webp 380w, /images/products/tulsi-holy-basil-powder-640w.webp 640w, /images/products/tulsi-holy-basil-powder-800w.webp 800w, /images/products/tulsi-holy-basil-powder-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/tulsi-holy-basil-powder-176w.avif 176w, /images/products/tulsi-holy-basil-powder-380w.avif 380w, /images/products/tulsi-holy-basil-powder-640w.avif 640w, /images/products/tulsi-holy-basil-powder-800w.avif 800w, /images/products/tulsi-holy-basil-powder-1200w.avif 1200w",
       "thumb176Webp": "/images/products/tulsi-holy-basil-powder-176w.webp",
       "thumb176Avif": "/images/products/tulsi-holy-basil-powder-176w.avif"
     },
@@ -1753,17 +1826,18 @@
     },
     "vegetable-oils-cosmetic": {
       "baseSrc": "/images/products/vegetable-oils-cosmetic.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/vegetable-oils-cosmetic-176w.webp 176w, /images/products/vegetable-oils-cosmetic-380w.webp 380w, /images/products/vegetable-oils-cosmetic-640w.webp 640w, /images/products/vegetable-oils-cosmetic-800w.webp 800w",
-      "srcSetAvif": "/images/products/vegetable-oils-cosmetic-176w.avif 176w, /images/products/vegetable-oils-cosmetic-380w.avif 380w, /images/products/vegetable-oils-cosmetic-640w.avif 640w, /images/products/vegetable-oils-cosmetic-800w.avif 800w",
+      "srcSetWebp": "/images/products/vegetable-oils-cosmetic-176w.webp 176w, /images/products/vegetable-oils-cosmetic-380w.webp 380w, /images/products/vegetable-oils-cosmetic-640w.webp 640w, /images/products/vegetable-oils-cosmetic-800w.webp 800w, /images/products/vegetable-oils-cosmetic-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/vegetable-oils-cosmetic-176w.avif 176w, /images/products/vegetable-oils-cosmetic-380w.avif 380w, /images/products/vegetable-oils-cosmetic-640w.avif 640w, /images/products/vegetable-oils-cosmetic-800w.avif 800w, /images/products/vegetable-oils-cosmetic-1200w.avif 1200w",
       "thumb176Webp": "/images/products/vegetable-oils-cosmetic-176w.webp",
       "thumb176Avif": "/images/products/vegetable-oils-cosmetic-176w.avif"
     },
@@ -1786,33 +1860,35 @@
     },
     "watermelon-seeds": {
       "baseSrc": "/images/products/watermelon-seeds.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/watermelon-seeds-176w.webp 176w, /images/products/watermelon-seeds-380w.webp 380w, /images/products/watermelon-seeds-640w.webp 640w, /images/products/watermelon-seeds-800w.webp 800w",
-      "srcSetAvif": "/images/products/watermelon-seeds-176w.avif 176w, /images/products/watermelon-seeds-380w.avif 380w, /images/products/watermelon-seeds-640w.avif 640w, /images/products/watermelon-seeds-800w.avif 800w",
+      "srcSetWebp": "/images/products/watermelon-seeds-176w.webp 176w, /images/products/watermelon-seeds-380w.webp 380w, /images/products/watermelon-seeds-640w.webp 640w, /images/products/watermelon-seeds-800w.webp 800w, /images/products/watermelon-seeds-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/watermelon-seeds-176w.avif 176w, /images/products/watermelon-seeds-380w.avif 380w, /images/products/watermelon-seeds-640w.avif 640w, /images/products/watermelon-seeds-800w.avif 800w, /images/products/watermelon-seeds-1200w.avif 1200w",
       "thumb176Webp": "/images/products/watermelon-seeds-176w.webp",
       "thumb176Avif": "/images/products/watermelon-seeds-176w.avif"
     },
     "wheat-flour-atta": {
       "baseSrc": "/images/products/wheat-flour-atta.webp",
-      "width": 800,
-      "height": 600,
-      "aspectRatio": "800/600",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200/900",
       "widths": [
         176,
         380,
         640,
-        800
+        800,
+        1200
       ],
-      "srcSetWebp": "/images/products/wheat-flour-atta-176w.webp 176w, /images/products/wheat-flour-atta-380w.webp 380w, /images/products/wheat-flour-atta-640w.webp 640w, /images/products/wheat-flour-atta-800w.webp 800w",
-      "srcSetAvif": "/images/products/wheat-flour-atta-176w.avif 176w, /images/products/wheat-flour-atta-380w.avif 380w, /images/products/wheat-flour-atta-640w.avif 640w, /images/products/wheat-flour-atta-800w.avif 800w",
+      "srcSetWebp": "/images/products/wheat-flour-atta-176w.webp 176w, /images/products/wheat-flour-atta-380w.webp 380w, /images/products/wheat-flour-atta-640w.webp 640w, /images/products/wheat-flour-atta-800w.webp 800w, /images/products/wheat-flour-atta-1200w.webp 1200w",
+      "srcSetAvif": "/images/products/wheat-flour-atta-176w.avif 176w, /images/products/wheat-flour-atta-380w.avif 380w, /images/products/wheat-flour-atta-640w.avif 640w, /images/products/wheat-flour-atta-800w.avif 800w, /images/products/wheat-flour-atta-1200w.avif 1200w",
       "thumb176Webp": "/images/products/wheat-flour-atta-176w.webp",
       "thumb176Avif": "/images/products/wheat-flour-atta-176w.avif"
     },
