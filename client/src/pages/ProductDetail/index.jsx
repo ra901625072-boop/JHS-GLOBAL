@@ -453,7 +453,7 @@ export const ProductDetailPage = () => {
                 </div>
                 <div className="flex justify-between border-b border-surface-border pb-2">
                   <span className="text-neutral-500">Consolidation:</span>
-                  <span className="font-semibold text-neutral-900">Multi-commodity single container loading</span>
+                  <span className="font-semibold text-neutral-900">Multi-category single container loading</span>
                 </div>
                 <div className="flex justify-between border-b border-surface-border pb-2">
                   <span className="text-neutral-500">Supply Chain Control:</span>

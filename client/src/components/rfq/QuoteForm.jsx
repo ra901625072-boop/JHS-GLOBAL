@@ -217,7 +217,7 @@ export const QuoteForm = () => {
     }
 
     if (items.length === 0 && !formData.message.trim()) {
-      errors.items = 'Please select at least one commodity from the basket or provide specifications in the message.';
+      errors.items = 'Please select at least one product from the basket or provide specifications in the message.';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -286,7 +286,7 @@ export const QuoteForm = () => {
         </h2>
 
         <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-xl mx-auto leading-relaxed">
-          Thank you for your interest in partnering with JHS Global. Our international trade desk has received your commodity specifications and is preparing your customized proforma quotation.
+          Thank you for your interest in partnering with JHS Global. Our international trade desk has received your product specifications and is preparing your customized proforma quotation.
         </p>
 
         {/* Copyable Reference ID */}
@@ -534,7 +534,7 @@ export const QuoteForm = () => {
               </span>
               <span>
                 Buyer credentials and logistics parameters were mapped, and{' '}
-                <strong>{parseNotice.itemCount}</strong> commodity item(s) were added to your quote
+                <strong>{parseNotice.itemCount}</strong> product item(s) were added to your quote
                 basket. Please inspect all details below before final submission.
               </span>
             </div>
@@ -727,11 +727,11 @@ export const QuoteForm = () => {
         </div>
       </div>
 
-      {/* Section 2: Commodity Specifications Matrix */}
+      {/* Section 2: Product Specifications Matrix */}
       <div id="items-section" className="space-y-4">
         <div className="border-b border-surface-border pb-2 flex items-center justify-between">
           <h3 className="font-serif text-lg font-bold text-neutral-900">
-            2. Selected Commodities for Quotation
+            2. Selected Products for Quotation
           </h3>
           <span className="text-xs text-primary-800 font-semibold">{items.length} in basket</span>
         </div>
@@ -746,9 +746,9 @@ export const QuoteForm = () => {
         {items.length === 0 ? (
           <div className="p-6 border border-dashed border-surface-border rounded-xl text-center bg-surface-canvas">
             <Package className="w-8 h-8 text-neutral-400 mx-auto mb-2" />
-            <p className="text-xs font-medium text-neutral-700">No commodities in quote basket yet</p>
+            <p className="text-xs font-medium text-neutral-700">No products in quote basket yet</p>
             <p className="text-[11px] text-neutral-500 mt-0.5">
-              You can add items from the catalogue or add custom commodities below.
+              You can add items from the catalogue or add custom products below.
             </p>
           </div>
         ) : (
@@ -810,7 +810,7 @@ export const QuoteForm = () => {
             type="text"
             value={customItemName}
             onChange={(e) => setCustomItemName(e.target.value)}
-            placeholder="Add unlisted commodity (e.g. Fenugreek Seeds 99%, Dried Ginger Flakes)..."
+            placeholder="Add unlisted product (e.g. Fenugreek Seeds 99%, Dried Ginger Flakes)..."
             className="flex-1 px-3 py-2 text-xs border border-surface-border rounded-lg bg-surface-canvas focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-800"
           />
           <button
@@ -944,7 +944,7 @@ export const QuoteForm = () => {
             <span>Chemical Specs, Moisture Limits, Packaging Details, or Special Certifications:</span>
             {items.length === 0 && (
               <span className="text-accent-800 font-medium ml-1.5 text-[11px]">
-                *(Required if no commodities are added in Section 2)
+                *(Required if no products are added in Section 2)
               </span>
             )}
           </label>
@@ -996,7 +996,7 @@ export const QuoteForm = () => {
               {formErrors.email && <li>Business Email: {formErrors.email}</li>}
               {formErrors.company && <li>Company Name: {formErrors.company}</li>}
               {formErrors.country && <li>Destination Country: {formErrors.country}</li>}
-              {formErrors.items && <li>Commodity / Requirements: {formErrors.items}</li>}
+              {formErrors.items && <li>Product / Requirements: {formErrors.items}</li>}
             </ul>
           )}
         </div>

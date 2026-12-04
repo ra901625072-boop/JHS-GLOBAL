@@ -268,7 +268,7 @@ export const BlogPostPage = () => {
                 Commercial Procurement Support
               </span>
               <h3 className="font-serif text-lg font-bold text-white mt-1">
-                Request a Proforma Quotation for this Commodity Line
+                Request a Proforma Quotation for this Product Line
               </h3>
               <p className="text-xs text-neutral-300 mt-1 max-w-md">
                 Binding CIF / FOB price matrix and lab sample dispatched within 48 business hours.

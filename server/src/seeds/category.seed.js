@@ -2,98 +2,169 @@ import Category from '../modules/category/category.model.js';
 import createSlug from '../utils/slugify.js';
 import logger from '../utils/logger.js';
 
+/**
+ * 10 Main Export Categories ordered strictly left-to-right by client Excel demand priority.
+ * Never sort categories alphabetically.
+ */
 export const categoriesData = [
+  {
+    name: 'Herbal Powder',
+    slug: 'herbal-powder',
+    description:
+      'Single-origin botanical and herbal powders available in Whole, Cut/sifted (C/S), Powdered, and Tea-bag Cut (TBC) forms for global wellness, tea, and functional formulations.',
+    level: 1,
+    order: 1,
+    seo: {
+      title: 'Herbal Powder Exporter — Moringa, Amla, Tulsi, Neem | JHS GLOBAL',
+      description:
+        'Bulk export of Moringa, Amla, Aloe Vera, Wheatgrass, Alfalfa, Tulsi, Neem, Rose Petal, Indigo/Henna, Hibiscus, and Chamomile powders.',
+    },
+    subCategories: [],
+  },
+  {
+    name: 'Spices and Seasoning',
+    slug: 'spices-and-seasoning',
+    description:
+      'Export-grade Indian whole spices, ground spices, seasoning blends, and spice seeds sourced directly from premier growing belts in Whole, Ground, Blends, and Seeds forms.',
+    level: 1,
+    order: 2,
+    seo: {
+      title: 'Indian Spices & Seasoning Exporter — Chilli, Turmeric, Cumin | JHS GLOBAL',
+      description:
+        'Bulk container export of Red Chilli, Turmeric, Clove, Green Cardamom, Oregano, Cumin, Coriander, Fennel, Mustard, Sesame, Cinnamon, and Black Pepper.',
+    },
+    subCategories: [],
+  },
+  {
+    name: 'Dehydrated Vegetables & Fruit',
+    slug: 'dehydrated-vegetables-and-fruit',
+    description:
+      'Commercial dehydrated vegetables and fruits processed in Minced, Chopped, Flakes, Kibbled, Granules, and Powdered grades for food manufacturers and seasoning blenders.',
+    level: 1,
+    order: 3,
+    seo: {
+      title: 'Dehydrated Vegetables & Fruit Exporter — Onion, Garlic, Ginger | JHS GLOBAL',
+      description:
+        'Bulk export of Dehydrated Onion, Garlic, Ginger, Potato, Carrot, Beetroot, Fried Onion, Tomato, Spinach, Mango, Banana, and Strawberry.',
+    },
+    subCategories: [],
+  },
+  {
+    name: 'Superfoods',
+    slug: 'superfoods',
+    description:
+      'High-purity functional seeds, husks, and nutritional superfood grains cleaned and graded for international health food, bakery, and nutraceutical brands.',
+    level: 1,
+    order: 4,
+    seo: {
+      title: 'Superfoods Exporter — Psyllium Husk, Chia, Flax, Makhana | JHS GLOBAL',
+      description:
+        'Bulk supply of Psyllium Husk, Flax Seeds, Chia Seeds, Watermelon Seeds, Makhana (Fox Nuts), Dill Seeds, Quinoa, Sunflower Seeds, Nigella, and Basil Seeds.',
+    },
+    subCategories: [],
+  },
   {
     name: 'Personal Care Raw Materials',
     slug: 'personal-care-raw-materials',
     description:
-      'High-purity cosmetic raw materials, functional carrier lipids, surfactants, hydroxy acids, antioxidant vitamins, and micronized mineral clays formulated for personal care, skincare, and toiletry manufacturers.',
-    hsChapter: '33',
+      'Pure vegetable carrier oils, steam-distilled essential oils, herbal extracts, and functional chemical raw materials for skincare, haircare, and cosmetic formulators.',
     level: 1,
-    order: 1,
+    order: 5,
     seo: {
-      title: 'Personal Care & Cosmetic Raw Materials Exporter | JHS GLOBAL',
+      title: 'Personal Care Raw Materials Exporter — Vegetable & Essential Oils | JHS GLOBAL',
       description:
-        'Bulk export of SLES, Castor Oil derivatives, Salicylic Acid, Glycolic Acid, Vitamin E Acetate, Kaolin Clay, and cosmetic extracts for commercial formulators.',
+        'Bulk export of Castor Oil, Neem Oil, Moringa Oil, Peppermint, Lavender, Tea Tree Essential Oils, Herbal Extracts, Isopropyl Alcohol, and Guar Gum.',
     },
     subCategories: [
-      { name: 'Carrier Oils & Specialty Lipids', order: 1 },
-      { name: 'Cosmetic Active Extracts', order: 2 },
-      { name: 'Surfactants & Cleansing Agents', order: 3 },
-      { name: 'Hydroxy Acids & Exfoliating Actives', order: 4 },
-      { name: 'Vitamins & Antioxidant Actives', order: 5 },
-      { name: 'Functional Clays & Mineral Powders', order: 6 },
+      { name: 'Vegetable Oils', slug: 'personal-care-raw-materials-vegetable-oils', order: 1 },
+      { name: 'Essential Oils', slug: 'personal-care-raw-materials-essential-oils', order: 2 },
+      { name: 'Chemical Raw Material', slug: 'personal-care-raw-materials-chemical-raw-material', order: 3 },
     ],
   },
   {
-    name: 'Nutraceutical Raw Materials',
-    slug: 'nutraceutical-raw-materials',
+    name: 'Pulses, Rice & Agriculture',
+    slug: 'pulses-rice-and-agriculture',
     description:
-      'Standardized botanical phyto-extracts, verified active marker isolates, plant proteins, and functional hydrocolloids for dietary supplement, nutraceutical, and functional nutrition manufacturers.',
-    hsChapter: '13',
+      'Export-grade Indian pulses, lentils, flours, jaggery, millets, Basmati rice, and non-Basmati rice sourced directly from primary agricultural belts.',
     level: 1,
-    order: 2,
+    order: 6,
     seo: {
-      title: 'Nutraceutical Raw Materials & Botanical Extracts Exporter | JHS GLOBAL',
+      title: 'Pulses, Rice & Agriculture Exporter — Basmati, Lentils, Flours | JHS GLOBAL',
       description:
-        'HPLC-standardized Ashwagandha, Curcumin 95%, Boswellia, Bacopa, Moringa, Amla, Green Tea, Pea Protein Isolate, and Xanthan Gum in bulk container shipments.',
+        'Containerized export of Peanuts, Chickpeas, Coconut, Wheat Flour, Gram Flour, Mung Bean, Jaggery, Lentils, Millets, 1211/1509/Pusa Basmati, and IR64 Rice.',
     },
     subCategories: [
-      { name: 'Standardized Botanical Extracts', order: 1 },
-      { name: 'Plant Proteins & Hydrocolloids', order: 2 },
+      { name: 'Basmati Rice', slug: 'pulses-rice-and-agriculture-basmati-rice', order: 1 },
+      { name: 'Non-Basmati Rice', slug: 'pulses-rice-and-agriculture-non-basmati-rice', order: 2 },
     ],
   },
   {
     name: 'Animal Feed',
     slug: 'animal-feed',
     description:
-      'High-protein de-oiled oilseed meals, solvent-extracted cakes, and customized nutritional premixes for commercial livestock, poultry, swine, and aquaculture feed mill formulations.',
-    hsChapter: '23',
+      'Commercial feed-grade yellow corn, corn grits, millets, soya, and safflower raw materials for poultry, dairy cattle, swine, and livestock feed mills.',
     level: 1,
-    order: 3,
+    order: 7,
     seo: {
-      title: 'Animal Feed Ingredients, Protein Meals & Premixes Exporter | JHS GLOBAL',
+      title: 'Animal Feed Raw Materials Exporter — Yellow Corn, Grits, Soya | JHS GLOBAL',
       description:
-        'Bulk export of Soybean Meal (DOC), Rapeseed/Mustard Meal, Cottonseed Meal, and feed-grade vitamins & mineral premixes in containerized shipments.',
+        'Bulk container export of Yellow Corn, Corn Grits, Green Millet, Animal Millet, Soya, and Safflower for commercial animal nutrition.',
     },
-    subCategories: [
-      { name: 'Protein Oilseed Meals', order: 1 },
-      { name: 'Nutritional Premixes & Additives', order: 2 },
-      { name: 'Feed Grains & Raw Materials', order: 3 },
-    ],
+    subCategories: [],
   },
   {
-    name: 'Food & Food Ingredients',
-    slug: 'food-food-ingredients',
+    name: 'Nutraceutical Raw Materials',
+    slug: 'nutraceutical-raw-materials',
     description:
-      'Export-grade whole and ground spices, seasonings, nutrient-dense superfood seeds, pulses, grains, flours, fresh produce, dehydrated fruits and vegetables, and specialty food ingredients for international culinary, snack, and food manufacturers.',
-    hsChapter: '09',
+      'Custom-sourced standardized botanical extracts, active phyto-ingredients, and dietary supplement raw materials matched to buyer assay specifications.',
     level: 1,
-    order: 4,
+    order: 8,
     seo: {
-      title: 'Food & Food Ingredients Exporter | JHS GLOBAL',
+      title: 'Nutraceutical Raw Materials Exporter | JHS GLOBAL',
       description:
-        'Bulk container export of Indian spices, Basmati rice, pulses, superfood seeds, dehydrated vegetables, fresh produce, and specialty food ingredients.',
+        'Request specification and bulk availability for standardized botanical extracts and nutraceutical raw materials from India.',
     },
-    subCategories: [
-      { name: 'Herbal Powder', order: 1 },
-      { name: 'Spices & Seasoning', order: 2 },
-      { name: 'Superfoods', order: 3 },
-      { name: 'Pulses, Grains & Agri Commodities', order: 4 },
-      { name: 'Fresh Fruits & Vegetables', order: 5 },
-      { name: 'Dehydrated Fruits & Vegetables', order: 6 },
-      { name: 'Others', order: 7 },
-    ],
+    subCategories: [],
+  },
+  {
+    name: 'Fresh Fruit & Vegetables',
+    slug: 'fresh-fruit-and-vegetables',
+    description:
+      'Carefully graded and temperature-managed fresh Indian agricultural produce including onion, ginger, seasonal mango, banana, pomegranate, drumstick, and green chilli.',
+    level: 1,
+    order: 9,
+    seo: {
+      title: 'Fresh Fruit & Vegetables Exporter — Onion, Mango, Pomegranate | JHS GLOBAL',
+      description:
+        'Export-quality Fresh Onion, Ginger, Seasonal Mango, Banana, Pomegranate, Drumstick, and Green Chilli from India.',
+    },
+    subCategories: [],
+  },
+  {
+    name: 'Others',
+    slug: 'others',
+    description:
+      'Specialty Indian agricultural and food exports including pure natural honey and aseptic commercial fruit pulp in bulk export drums.',
+    level: 1,
+    order: 10,
+    seo: {
+      title: 'Honey & Fruit Pulp Exporter | JHS GLOBAL',
+      description:
+        'Bulk commercial export of Pure Natural Honey and Aseptic Fruit Pulp by JHS GLOBAL.',
+    },
+    subCategories: [],
   },
 ];
 
 export const seedCategories = async () => {
-  logger.info('Seeding 4 master commercial divisions for JHS GLOBAL...');
+  logger.info('Seeding 10 demand-prioritized categories and nested sub-categories for JHS GLOBAL...');
 
   const categoryMap = new Map();
+  const activeSlugs = new Set();
 
   for (const catData of categoriesData) {
     const parentSlug = catData.slug || createSlug(catData.name);
+    activeSlugs.add(parentSlug);
 
     let parent = await Category.findOne({ where: { slug: parentSlug } });
     if (!parent) {
@@ -101,24 +172,27 @@ export const seedCategories = async () => {
         name: catData.name,
         slug: parentSlug,
         description: catData.description,
-        hsChapter: catData.hsChapter,
+        hsChapter: '',
         level: 1,
         order: catData.order,
         path: parentSlug,
         isActive: true,
         seo: catData.seo,
       });
-      logger.info(`Created category division: ${parent.name}`);
+      logger.info(`Created category: ${parent.name} (order ${catData.order})`);
     } else {
       await parent.update({
         name: catData.name,
         description: catData.description,
-        hsChapter: catData.hsChapter,
+        hsChapter: '',
+        parentId: null,
+        level: 1,
         order: catData.order,
+        path: parentSlug,
         isActive: true,
         seo: catData.seo,
       });
-      logger.info(`Updated category division: ${parent.name}`);
+      logger.info(`Updated category: ${parent.name} (order ${catData.order})`);
     }
 
     categoryMap.set(parent.name, parent);
@@ -126,27 +200,10 @@ export const seedCategories = async () => {
 
     if (catData.subCategories && catData.subCategories.length > 0) {
       for (const sub of catData.subCategories) {
-        const subSlug = `${parentSlug}-${createSlug(sub.name)}`;
-        let subCategory = await Category.findOne({
-          where: {
-            [Category.sequelize.Sequelize.Op.or]: [
-              { slug: subSlug },
-              ...(sub.name === 'Herbal Powder'
-                ? [
-                    { slug: 'nutraceutical-raw-materials-herbal-and-botanical-powders' },
-                    { name: 'Herbal & Botanical Powders' },
-                  ]
-                : []),
-              ...(sub.name === 'Others'
-                ? [
-                    { slug: 'food-food-ingredients-specialty-food-ingredients' },
-                    { name: 'Specialty Food Ingredients' },
-                  ]
-                : []),
-            ],
-          },
-        });
+        const subSlug = sub.slug || `${parentSlug}-${createSlug(sub.name)}`;
+        activeSlugs.add(subSlug);
 
+        let subCategory = await Category.findOne({ where: { slug: subSlug } });
         if (!subCategory) {
           subCategory = await Category.create({
             name: sub.name,
@@ -154,55 +211,41 @@ export const seedCategories = async () => {
             parentId: parent.id,
             level: 2,
             order: sub.order,
+            hsChapter: '',
             path: `${parentSlug}/${createSlug(sub.name)}`,
             isActive: true,
           });
-          logger.info(`  Created sub-group: ${sub.name} under ${parent.name}`);
+          logger.info(`  Created sub-category: ${sub.name} under ${parent.name}`);
         } else {
           await subCategory.update({
             name: sub.name,
             slug: subSlug,
             parentId: parent.id,
+            level: 2,
             order: sub.order,
+            hsChapter: '',
             path: `${parentSlug}/${createSlug(sub.name)}`,
             isActive: true,
           });
-          logger.info(`  Updated sub-group: ${sub.name} under ${parent.name}`);
+          logger.info(`  Updated sub-category: ${sub.name} under ${parent.name}`);
         }
         categoryMap.set(`${parent.name}::${sub.name}`, subCategory);
         categoryMap.set(sub.name, subCategory);
         categoryMap.set(subSlug, subCategory);
-
-        // Add robust aliases for mapping and lookups
-        if (sub.name === 'Herbal Powder') {
-          categoryMap.set(`${parent.name}::Herbal & Botanical Powders`, subCategory);
-          categoryMap.set('Herbal & Botanical Powders', subCategory);
-        }
-        if (sub.name === 'Others') {
-          categoryMap.set(`${parent.name}::Specialty Food Ingredients`, subCategory);
-          categoryMap.set('Specialty Food Ingredients', subCategory);
-        }
-        if (sub.name === 'Spices & Seasoning') {
-          categoryMap.set(`${parent.name}::Spices and Seasoning`, subCategory);
-          categoryMap.set('Spices and Seasoning', subCategory);
-        }
-        if (sub.name === 'Fresh Fruits & Vegetables') {
-          categoryMap.set(`${parent.name}::Fresh Fruit & Vegetables`, subCategory);
-          categoryMap.set('Fresh Fruit & Vegetables', subCategory);
-        }
-        if (sub.name === 'Dehydrated Fruits & Vegetables') {
-          categoryMap.set(`${parent.name}::Dehydrated Vegetables & Fruit`, subCategory);
-          categoryMap.set('Dehydrated Vegetables & Fruit', subCategory);
-        }
-        if (sub.name === 'Pulses, Grains & Agri Commodities') {
-          categoryMap.set(`${parent.name}::Pulses, Rice & Agriculture Commodities`, subCategory);
-          categoryMap.set('Pulses, Rice & Agriculture Commodities', subCategory);
-        }
       }
     }
   }
 
-  logger.info('Categories seeded successfully (4 master divisions, 18 sub-groups)');
+  // Soft-deactivate legacy categories not part of the 10 main categories & their sub-categories
+  const allCats = await Category.findAll();
+  for (const cat of allCats) {
+    if (!activeSlugs.has(cat.slug) && cat.isActive) {
+      await cat.update({ isActive: false, hsChapter: '' });
+      logger.info(`Deactivated legacy category: ${cat.name} (${cat.slug})`);
+    }
+  }
+
+  logger.info('Categories seeded successfully (10 main categories + 5 nested sub-categories)');
   return categoryMap;
 };
 

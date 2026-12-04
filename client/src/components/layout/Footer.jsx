@@ -66,18 +66,7 @@ export const Footer = () => {
     },
   ];
 
-  const displayedDivisions = useMemo(() => {
-    if (Array.isArray(categoriesData) && categoriesData.length > 0) {
-      const topLevel = categoriesData.filter((c) => !c.parentId || c.level === 0 || c.level === 1);
-      if (topLevel.length > 0) {
-        return topLevel.slice(0, 4).map((c) => ({
-          name: c.name,
-          slug: c.slug,
-        }));
-      }
-    }
-    return divisions;
-  }, [categoriesData]);
+  const displayedDivisions = divisions;
 
   const keyProducts = [
     { name: 'Castor Oil & Derivatives', slug: 'castor-oil-and-derivatives' },
@@ -111,11 +100,11 @@ export const Footer = () => {
               <ArrowUpRight className="w-4 h-4 cta-arrow" />
             </Link>
             <Link
-              to="/sample-request"
+              to="/contact"
               className="px-5 py-3 rounded-md border border-neutral-600 hover:border-accent-400 text-neutral-200 hover:text-accent-300 active:scale-[0.97] text-sm font-medium transition-[transform,border-color,color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
               style={{ transitionTimingFunction: 'var(--ease-standard)' }}
             >
-              Request Product Samples
+              Contact Us
             </Link>
           </div>
         </div>
@@ -306,7 +295,7 @@ export const Footer = () => {
             </div>
             <div className="pt-2 border-t border-primary-800/80">
               <span className="block type-caption text-neutral-300">Supply Chain Control:</span>
-              <span className="text-white font-medium">End-to-end multi-commodity consolidation</span>
+              <span className="text-white font-medium">End-to-end multi-category consolidation</span>
             </div>
           </div>
         </div>

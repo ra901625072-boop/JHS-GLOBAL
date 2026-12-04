@@ -13,40 +13,74 @@ export const productService = {
     const { page, limit, offset } = getPagination(filters);
     const where = { isActive: true };
 
-    // Filter by Category (slug or ID)
+    // Filter by Category (slug or ID, supporting food division & legacy aliases)
     if (filters.category) {
       let categoryId = parseInt(filters.category, 10);
       if (isNaN(categoryId)) {
-        const catQuery = filters.category === 'food-ingredients' ? 'food-food-ingredients' : filters.category;
-        const foundCat = await Category.findOne({
-          where: {
-            [Op.or]: [{ slug: catQuery }, { slug: filters.category }, { name: filters.category }],
-            isActive: true,
-          },
-        });
-        if (foundCat) {
-          categoryId = foundCat.id;
+        if (filters.category === 'food-food-ingredients' || filters.category === 'food-ingredients') {
+          const foodSlugs = [
+            'herbal-powder',
+            'spices-and-seasoning',
+            'dehydrated-vegetables-and-fruit',
+            'superfoods',
+            'pulses-rice-and-agriculture',
+            'fresh-fruit-and-vegetables',
+            'others',
+          ];
+          const foodCats = await Category.findAll({
+            where: { slug: { [Op.in]: foodSlugs }, isActive: true },
+            attributes: ['id'],
+          });
+          if (foodCats.length > 0) {
+            where.categoryId = { [Op.in]: foodCats.map((c) => c.id) };
+          } else {
+            return { items: [], meta: formatPaginationMeta(0, page, limit) };
+          }
         } else {
-          return {
-            items: [],
-            meta: formatPaginationMeta(0, page, limit),
+          const aliasMap = {
+            'spices-seasoning': 'spices-and-seasoning',
+            'dehydrated-fruits-vegetables': 'dehydrated-vegetables-and-fruit',
+            'dehydrated-vegetables-fruit': 'dehydrated-vegetables-and-fruit',
+            'pulses-rice-agriculture-commodities': 'pulses-rice-and-agriculture',
+            'pulses-grains-agri-commodities': 'pulses-rice-and-agriculture',
+            'fresh-fruits-vegetables': 'fresh-fruit-and-vegetables',
+            'fresh-fruit-vegetables': 'fresh-fruit-and-vegetables',
           };
+          const catQuery = aliasMap[filters.category] || filters.category;
+          const foundCat = await Category.findOne({
+            where: {
+              [Op.or]: [{ slug: catQuery }, { slug: filters.category }, { name: filters.category }],
+              isActive: true,
+            },
+          });
+          if (foundCat) {
+            categoryId = foundCat.id;
+            where.categoryId = categoryId;
+          } else {
+            return {
+              items: [],
+              meta: formatPaginationMeta(0, page, limit),
+            };
+          }
         }
+      } else {
+        where.categoryId = categoryId;
       }
-      where.categoryId = categoryId;
     }
 
     // Filter by Sub-category
     if (filters.sub) {
       let subId = parseInt(filters.sub, 10);
       if (isNaN(subId)) {
-        const subSlugClean = filters.sub.replace(/^food-ingredients-|^food-food-ingredients-/, '');
+        const subSlugClean = filters.sub
+          .replace(/^food-ingredients-|^food-food-ingredients-|^personal-care-raw-materials-|^pulses-rice-and-agriculture-/, '');
         const cleanPattern = subSlugClean.replace(/-/g, '%');
         const foundSub = await Category.findOne({
           where: {
             [Op.or]: [
               { slug: filters.sub },
-              { slug: `food-food-ingredients-${subSlugClean}` },
+              { slug: `personal-care-raw-materials-${subSlugClean}` },
+              { slug: `pulses-rice-and-agriculture-${subSlugClean}` },
               { slug: { [Op.iLike]: `%${cleanPattern}%` } },
               { name: { [Op.iLike]: `%${cleanPattern}%` } },
             ],
@@ -104,8 +138,11 @@ export const productService = {
       ];
     }
 
-    // Sort order
-    let order = [['createdAt', 'DESC']];
+    // Sort order: strict Excel priority order by default (no auto alphabetical sorting)
+    let order = [
+      ['priorityOrder', 'ASC'],
+      ['id', 'ASC'],
+    ];
     if (filters.sort) {
       if (filters.sort === 'name') order = [['name', 'ASC']];
       else if (filters.sort === '-name') order = [['name', 'DESC']];
@@ -129,6 +166,8 @@ export const productService = {
         'shelfLife',
         'incoterms',
         'isFeatured',
+        'priorityOrder',
+        'attributes',
         'categoryId',
         'subCategoryId',
       ],
@@ -136,12 +175,12 @@ export const productService = {
         {
           model: Category,
           as: 'category',
-          attributes: ['id', 'name', 'slug'],
+          attributes: ['id', 'name', 'slug', 'order'],
         },
         {
           model: Category,
           as: 'subCategory',
-          attributes: ['id', 'name', 'slug'],
+          attributes: ['id', 'name', 'slug', 'order'],
         },
       ],
       order,

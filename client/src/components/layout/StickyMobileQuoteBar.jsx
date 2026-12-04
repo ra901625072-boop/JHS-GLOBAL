@@ -43,7 +43,7 @@ export const StickyMobileQuoteBar = () => {
           type="button"
           onClick={() => setIsDrawerOpen(true)}
           className="flex items-center gap-2 px-3 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 active:scale-[0.97] transition-[transform,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] shrink-0 border border-neutral-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800"
-          aria-label={`View Quote Basket (${totalItemCount} commodities)`}
+          aria-label={`View Quote Basket (${totalItemCount} items)`}
         >
           <div className="relative flex items-center justify-center">
             <ShoppingBag className="w-4 h-4 text-primary-900 shrink-0" />

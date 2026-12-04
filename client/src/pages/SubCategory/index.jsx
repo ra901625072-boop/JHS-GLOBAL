@@ -41,15 +41,15 @@ const FOOD_SUBCATEGORIES = [
     slug: 'superfoods',
     dbSlug: 'food-food-ingredients-superfoods',
     forms: ['Seeds', 'Husk', 'Flakes', 'Whole'],
-    description: 'High-purity dietary seeds, grains, and nutritional commodities for global food processors.',
+    description: 'High-purity dietary seeds, grains, and nutritional raw materials for global food processors.',
   },
   {
-    name: 'Pulses, Rice & Agriculture Commodities',
+    name: 'Pulses, Rice & Agriculture',
     slug: 'pulses-rice-agriculture-commodities',
     dbSlug: 'food-food-ingredients-pulses-grains-agri-commodities',
     aliases: ['pulses-grains-agri-commodities'],
     forms: ['Whole', 'Split', 'Polished', 'Flour'],
-    description: 'Export-grade Indian rice, pulses, and grain commodities packed to international ocean shipping standards.',
+    description: 'Export-grade Indian rice, pulses, and agricultural grains packed to international ocean shipping standards.',
   },
   {
     name: 'Fresh Fruit & Vegetables',
@@ -348,9 +348,9 @@ export const SubCategoryPage = () => {
                   onChange={(e) => handleSortChange(e.target.value)}
                   className="w-full px-3 py-2 text-xs rounded-lg border border-neutral-300 bg-surface-canvas focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-800"
                 >
-                  <option value="-createdAt">Newest Listed</option>
-                  <option value="name">Product Name (A–Z)</option>
-                  <option value="-name">Product Name (Z–A)</option>
+                  <option value="priority">Priority Order</option>
+                  <option value="views">Most Inquired</option>
+                  <option value="-createdAt">Recently Added</option>
                 </select>
               </div>
 
@@ -362,7 +362,7 @@ export const SubCategoryPage = () => {
                 </div>
                 <div className="flex items-start gap-2">
                   <Package className="w-3.5 h-3.5 text-accent-600 shrink-0 mt-0.5" />
-                  <span>Custom export packing & multi-commodity consolidation.</span>
+                  <span>Custom export packing & multi-category consolidation.</span>
                 </div>
               </div>
             </div>
@@ -495,7 +495,7 @@ export const SubCategoryPage = () => {
             {/* Results Counter Bar */}
             <div className="flex items-center justify-between text-xs text-neutral-600 bg-neutral-50 px-4 py-2.5 rounded-lg border border-surface-border">
               <span>
-                Showing <strong className="text-neutral-900">{products.length}</strong> export commodities in{' '}
+                Showing export products in{' '}
                 <strong className="text-neutral-900">{currentSubMeta.name}</strong>
               </span>
               {(searchQuery || selectedForm) && (
@@ -513,7 +513,7 @@ export const SubCategoryPage = () => {
             {isLoading ? (
               <div
                 aria-busy="true"
-                aria-label="Loading commodities"
+                aria-label="Loading products"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (

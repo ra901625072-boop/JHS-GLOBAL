@@ -38,7 +38,7 @@ export const ExportProcessPage = () => {
       title: 'Quotation Issued & 48h Turnaround',
       headline: 'Commercial Inquiry & Technical Assessment',
       detail:
-        'Submit commodity specifications, tonnage (MT / FCL), target shipment schedule, and discharge port. Our international trade desk issues a binding proforma quotation and current ocean freight breakdown within 48 business hours.',
+        'Submit product specifications, tonnage (MT / FCL), target shipment schedule, and discharge port. Our international trade desk issues a binding proforma quotation and current ocean freight breakdown within 48 business hours.',
       turnaround: 'Within 48 Hours',
       documents: ['Binding Commercial Offer', 'Product Technical Specification (TDS)', 'Ocean Freight Schedule'],
     },
@@ -194,7 +194,7 @@ export const ExportProcessPage = () => {
     {
       name: 'Commercial Invoice & Packing List',
       issuer: 'JHS GLOBAL',
-      purpose: 'Itemized commodity value, HS codes, gross/net weight, and container packaging marks.',
+      purpose: 'Itemized product value, HS codes, gross/net weight, and container packaging marks.',
       mandatory: true,
     },
     {
@@ -218,7 +218,7 @@ export const ExportProcessPage = () => {
     {
       name: 'Non-GMO / Quality Declaration',
       issuer: 'Statutory Export Authority',
-      purpose: 'Guarantees commodity conforms to non-genetically modified agriculture standards.',
+      purpose: 'Guarantees product conforms to non-genetically modified agriculture standards.',
       mandatory: false,
     },
     {

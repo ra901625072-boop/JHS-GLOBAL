@@ -87,7 +87,7 @@ export const SampleRequestPage = () => {
   const handleAddSampleItem = () => {
     if (!newProductName.trim()) return;
     if (sampleProducts.length >= 3) {
-      alert('Maximum 3 sample commodities allowed per dispatch batch.');
+      alert('Maximum 3 sample items allowed per dispatch batch.');
       return;
     }
     setSampleProducts((prev) => [...prev, { productName: newProductName.trim(), qty: '250g' }]);
@@ -266,7 +266,7 @@ export const SampleRequestPage = () => {
                 size="md"
                 onClick={() => setSubmissionSuccess(null)}
               >
-                Order Additional Commodities
+                Order Additional Sample Items
               </Button>
 
               <Link
@@ -301,7 +301,7 @@ export const SampleRequestPage = () => {
                   <strong>Documentation Included:</strong> Lot-specific specification sheet, product technical data sheet, and export documentation on request.
                 </li>
                 <li>
-                  <strong>Standard Quantity:</strong> 250 grams per commodity (custom quantities available for pilot production runs).
+                  <strong>Standard Quantity:</strong> 250 grams per product (custom quantities available for pilot production runs).
                 </li>
               </ul>
             </div>
@@ -380,7 +380,7 @@ export const SampleRequestPage = () => {
               {/* Commodities Selector */}
               <div className="space-y-4">
                 <h3 className="font-serif text-lg font-bold text-neutral-900 border-b border-surface-border pb-2">
-                  2. Requested Commodities (Up to 3)
+                  2. Requested Products (Up to 3)
                 </h3>
                 {sampleProducts.map((p, idx) => (
                   <div key={idx} className="flex items-center justify-between p-3 border border-surface-border rounded-lg bg-white">
@@ -403,7 +403,7 @@ export const SampleRequestPage = () => {
                       type="text"
                       value={newProductName}
                       onChange={(e) => setNewProductName(e.target.value)}
-                      placeholder="Add commodity name (e.g. Organic Psyllium Husk 99% / Ashwagandha Extract)..."
+                      placeholder="Add product name (e.g. Organic Psyllium Husk 99% / Ashwagandha Extract)..."
                       className="flex-1 px-3 py-2 text-xs border border-surface-border rounded-lg bg-surface-canvas"
                     />
                     <button

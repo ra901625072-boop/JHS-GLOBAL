@@ -45,16 +45,16 @@ export const ProductGallery = ({ images = [], productName = 'Product' }) => {
       >
         {currentImage?.url ? (
           <picture className="w-full h-full">
-            {currentImage.url.endsWith('.webp') && !currentImage.url.includes('-') && (
+            {currentImage.url.endsWith('.webp') && !/-\d+w\.webp$/.test(currentImage.url) && (
               <>
                 <source
                   type="image/avif"
-                  srcSet={`${currentImage.url.replace('.webp', '-480w.avif')} 480w, ${currentImage.url.replace('.webp', '-800w.avif')} 800w, ${currentImage.url.replace('.webp', '-1200w.avif')} 1200w`}
+                  srcSet={`${currentImage.url.replace('.webp', '-380w.avif')} 380w, ${currentImage.url.replace('.webp', '-800w.avif')} 800w`}
                   sizes="(max-width: 1024px) 100vw, 800px"
                 />
                 <source
                   type="image/webp"
-                  srcSet={`${currentImage.url.replace('.webp', '-480w.webp')} 480w, ${currentImage.url.replace('.webp', '-800w.webp')} 800w, ${currentImage.url.replace('.webp', '-1200w.webp')} 1200w`}
+                  srcSet={`${currentImage.url.replace('.webp', '-380w.webp')} 380w, ${currentImage.url.replace('.webp', '-800w.webp')} 800w`}
                   sizes="(max-width: 1024px) 100vw, 800px"
                 />
               </>
@@ -77,15 +77,6 @@ export const ProductGallery = ({ images = [], productName = 'Product' }) => {
               }}
             />
           </picture>
-        ) : null}
-
-        {/* Illustrative raw material image disclaimer badge */}
-        {currentImage?.url ? (
-          <div className="absolute bottom-3 left-3 z-10 pointer-events-none">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-neutral-900/75 backdrop-blur-sm border border-white/10 text-white text-[10px] font-sans font-medium tracking-wide shadow-sm">
-              Illustrative raw material image
-            </span>
-          </div>
         ) : null}
 
         {/* Placeholder fallback */}

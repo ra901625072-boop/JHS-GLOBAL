@@ -8,7 +8,7 @@ export const UnlistedSourcingBanner = ({ className = '' }) => {
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '+917202907720';
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
   const whatsappMsg = encodeURIComponent(
-    'Hello JHS GLOBAL Trade Desk, I am looking for a custom or unlisted commodity specification. Can you assist with sourcing?'
+    'Hello JHS GLOBAL Trade Desk, I am looking for a custom or unlisted product specification. Can you assist with sourcing?'
   );
 
   return (

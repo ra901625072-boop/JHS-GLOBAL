@@ -6,10 +6,8 @@ import {
   ArrowRight,
   Clock,
   Award,
-  CheckCircle2,
   ChevronRight,
   Anchor,
-  Truck,
   Package,
   MessageSquare,
   Sparkles,
@@ -17,33 +15,27 @@ import {
   TrendingDown,
   Apple,
   Pill,
-  Leaf,
-  Store,
   Layers,
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import Reveal from '../../components/ui/Reveal';
 import JsonLd, { createOrganizationSchema } from '../../components/seo/JsonLd';
 import { useQuoteBasket } from '../../features/quoteBasket/context';
-import { useCategories, useProducts } from '../../features/products/hooks';
 import WorldTradeMap from '../../components/home/WorldTradeMap';
 import CertificationMarquee from '../../components/home/CertificationMarquee';
-import ProductShowcaseMarquee from '../../components/home/ProductShowcaseMarquee';
 import GovCertificationsSection from '../../components/home/GovCertificationsSection';
-import HomeFaqSection from '../../components/home/HomeFaqSection';
-import AnimatedCounter from '../../components/ui/AnimatedCounter';
+import { ABOUT_CONTENT } from '../../data/aboutContent';
 import { motionTokens, isReducedMotion } from '../../styles/motion';
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const { setIsDrawerOpen } = useQuoteBasket();
-  const { data: categories = [] } = useCategories();
-  const { data: productsData } = useProducts({ limit: 1 });
-  const totalProductsCount = productsData?.meta?.total || 115;
-  const totalDivisionsCount = categories.length > 0 ? categories.length : 4;
 
   const brandName = import.meta.env.VITE_BRAND_NAME || 'JHS GLOBAL';
   const heroRef = useRef(null);
+
+  const { story } = ABOUT_CONTENT.foundation;
+  const { commitments } = ABOUT_CONTENT;
 
   // Signature Moment: Staggered Home Hero Unveil (compositor-only, 60ms stagger, max 5 items)
   useEffect(() => {
@@ -143,57 +135,10 @@ export const HomePage = () => {
     };
   }, []);
 
-  const workflowSteps = [
-    {
-      num: '01',
-      title: 'Formal RFQ & 48h Binding Quote',
-      desc: 'Submit your commodity specifications, tonnage (MT/FCL), target month, and destination delivery requirements.',
-    },
-    {
-      num: '02',
-      title: 'Sample Dispatch & Documentation',
-      desc: 'Air courier dispatch (DHL/FedEx) of evaluation samples accompanied by comprehensive technical specification sheets.',
-    },
-    {
-      num: '03',
-      title: 'Contract & Commercial Terms (LC / TT)',
-      desc: 'Proforma invoice issuance, international sales agreement, and secure trade terms under ICC Incoterms 2020.',
-    },
-    {
-      num: '04',
-      title: 'Processing, Grading & Custom Packaging',
-      desc: 'Mechanical cleaning, grading, optical sorting, and moisture-barrier packaging tailored to buyer requirements.',
-    },
-    {
-      num: '05',
-      title: 'Container Loading & Customs Dispatch',
-      desc: 'Export clearance, secure container stuffing, and swift Bill of Lading documentation dispatched to your destination port.',
-    },
-  ];
-
-  const qaSteps = [
-    {
-      title: 'Direct Origin Sourcing',
-      desc: 'Procurement directly from verified processing mills, agricultural cooperatives, and manufacturing facilities across India.',
-    },
-    {
-      title: 'In-Process Quality Screening',
-      desc: 'Multi-stage extraction verification, mechanical cleaning, and assay benchmarking for international purity standards.',
-    },
-    {
-      title: 'Technical Quality Verification',
-      desc: 'Screening certifying active markers, absence of foreign matter, and adherence to international ingredient standards.',
-    },
-    {
-      title: 'Container Stuffing & Dispatch Controls',
-      desc: 'Pre-dispatch container inspection with moisture-barrier liners, desiccants, and secure stuffing for maritime transit.',
-    },
-  ];
-
   const whyChoosePoints = [
     {
       title: 'Responsive & Experienced Team',
-      desc: 'Direct, proactive trade coordination with experienced export executives who understand global buyer standards.',
+      desc: 'Direct, proactive trade coordination with experienced team who understand global trade ecosystem.',
       icon: Clock,
     },
     {
@@ -207,23 +152,13 @@ export const HomePage = () => {
       icon: Award,
     },
     {
-      title: 'Global Export Distribution',
-      desc: 'Routine container shipments to the Middle East, Europe, North America, and Southeast Asia with compliant cross-border documentation.',
-      icon: Anchor,
-    },
-    {
       title: 'Competitive Direct Pricing',
       desc: 'Direct-from-source procurement eliminates intermediate trader markups, delivering transparent competitive CIF/FOB pricing.',
       icon: TrendingDown,
     },
     {
-      title: 'Dependable Shipping Schedules',
-      desc: 'Managed supply chain coordination and ocean carrier contracts to ensure on-time vessel loading and predictable arrival timelines.',
-      icon: Truck,
-    },
-    {
       title: 'Customized Export Packaging',
-      desc: 'Tailored packaging from 25kg PP moisture-barrier bags and paper sacks to retail pouches and private label OEM branding.',
+      desc: 'Tailored packaging from 25kg PP moisture-barrier bags with paper sacks to 200 kg drums or 1000 kg IBC tote to retail pouches and private label OEM branding- we can fulfil it all, the way you required.',
       icon: Package,
     },
     {
@@ -250,34 +185,30 @@ export const HomePage = () => {
       desc: 'Export-grade Indian spices, Basmati and non-Basmati rice, protein pulses, superfood seeds, dehydrated vegetables, and tropical fruit purees for culinary brands and commercial processors.',
       icon: Apple,
       slug: 'food-food-ingredients',
-      count: '84 Commodities (7 Subcategories)',
-      image: '/images/products/salem-turmeric.webp',
+      image: '/images/products/turmeric-whole-ground.webp',
     },
     {
       name: 'Personal Care Raw Materials',
       shortName: 'Personal Care',
-      desc: 'High-purity castor oleochemicals, SLES 70% surfactant base, salicylic acid, glycolic acid, pure Vitamin E acetate, and micronized kaolin clay for skincare, haircare, and toiletry manufacturers.',
+      desc: 'High-purity vegetable oils, cold-pressed carrier lipids, pure essential oils, herbal extracts, and functional cosmetic raw materials for skincare, haircare, and toiletry manufacturers.',
       icon: Sparkles,
       slug: 'personal-care-raw-materials',
-      count: '12 Commodities',
-      image: '/images/products/castor-oil.webp',
+      image: '/images/products/castor-oil-and-derivatives.webp',
     },
     {
       name: 'Nutraceutical Raw Materials',
       shortName: 'Nutraceutical',
-      desc: 'HPLC-standardized botanical extracts (Ashwagandha, Curcumin 95%, Boswellia, Bacopa, Moringa, Amla), non-GMO pea protein isolate, and functional xanthan gum for capsules and functional blends.',
+      desc: 'Standardized botanical extracts, active phyto-ingredients, and custom-sourced functional nutrition raw materials tailored for capsule, tablet, and supplement manufacturers.',
       icon: Pill,
       slug: 'nutraceutical-raw-materials',
-      count: '9 Commodities',
       image: '/images/products/ashwagandha-extract.webp',
     },
     {
       name: 'Animal Feed & Nutrition',
       shortName: 'Animal Feed',
-      desc: 'High-protein solvent-extracted soybean meal (DOC 46–48%), rapeseed/mustard meal, cottonseed meal, and custom feed-grade vitamin/mineral premixes for poultry, cattle, swine, and aquafeed.',
+      desc: 'Feed-grade yellow corn, corn grits, millets, soya, and safflower raw materials for poultry, cattle, swine, and commercial animal nutrition formulations.',
       icon: Layers,
       slug: 'animal-feed',
-      count: '10 Commodities',
       image: '/images/products/soybean-meal.webp',
     },
   ];
@@ -289,7 +220,7 @@ export const HomePage = () => {
         <title>{brandName} — One Accountable Supplier for Diverse Category Sourcing</title>
         <meta
           name="description"
-          content="Consolidate your Indian sourcing in a single shipment with unified documentation and one point of contact. Exporting personal care raw materials, botanical extracts, agro commodities, and animal feed worldwide."
+          content="Consolidate your Indian sourcing in a single shipment with unified documentation and one point of contact. Exporting personal care raw materials, botanical extracts, agro products, and animal feed worldwide."
         />
       </Helmet>
 
@@ -308,24 +239,14 @@ export const HomePage = () => {
           className="lg:hidden absolute inset-0 overflow-hidden pointer-events-none z-0 select-none"
           aria-hidden="true"
         >
-          {/* Base Vector World Map Image - Crisp & High Clarity */}
           <img
             src="/images/map/world-blue.svg"
             alt=""
             className="absolute -right-8 sm:right-0 top-[40%] -translate-y-1/2 w-[165%] sm:w-[130%] max-w-none h-auto object-cover opacity-65 contrast-115 saturate-125 transform-gpu"
           />
-
-          {/* Precision Gradient Contrast Masks - Sharp & Non-Blurred */}
-          {/* Layer 1: Left-to-Right Asymmetric Text Grounding Tint (WCAG AAA readability without blurring the map) */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#05160E]/95 via-[#06180E]/75 to-transparent" />
-
-          {/* Layer 2: Top Ambient Atmosphere Blend */}
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#05140B]/85 to-transparent" />
-
-          {/* Layer 3: Bottom Grounding Fade for Trust Badges */}
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#04120A] via-[#04120A]/75 to-transparent" />
-
-          {/* India Maritime Trade Gateway Radar Beacon */}
           <div className="absolute right-[24%] top-[41%] w-10 h-10 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c59b27] opacity-50" />
             <span className="relative inline-flex rounded-full w-2.5 h-2.5 top-3.5 left-3.5 bg-[#f59e0b] ring-2 ring-[#e8c15a] shadow-[0_0_12px_#c59b27]" />
@@ -359,7 +280,7 @@ export const HomePage = () => {
 
               {/* Supporting Value Proposition */}
               <p className="hero-subtext text-xs sm:text-base xl:text-[1.05rem] text-neutral-200/90 leading-[1.7] font-sans font-normal">
-                Every step of our supply chain is managed with precision and care. Whether it’s spices, agro commodities, botanical extracts, animal feed, or cosmetic raw materials — we consolidate your Indian sourcing in a single shipment with unified documentation and one point of contact.
+                Every step of our supply chain is managed with precision and care. Whether it’s spices, agro products, botanical extracts, animal feed, or cosmetic raw materials — we consolidate your Indian sourcing in a single shipment with unified documentation and one point of contact.
               </p>
 
               {/* Action Buttons Aligned and Proportioned */}
@@ -384,26 +305,20 @@ export const HomePage = () => {
                 </Button>
               </div>
 
-              {/* Micro Trust Points - Balanced Single-Line Inline Strip */}
+              {/* Micro Trust Points - Balanced Single-Line Inline Strip (3 items) */}
               <div className="pt-3.5 border-t border-white/10 w-full">
-                <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-y-2.5 gap-x-4 xl:gap-x-0 w-full xl:divide-x xl:divide-white/15">
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:pr-3 shrink-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-2.5 gap-x-4 sm:gap-x-0 w-full sm:divide-x sm:divide-white/15">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:pr-4 shrink-0">
                     <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">48h Quote Turnaround</span>
                   </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:px-3 shrink-0">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:px-4 shrink-0">
                     <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
                     <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">Verified Quality Assays</span>
                   </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:px-3 shrink-0">
+                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 sm:pl-4 shrink-0">
                     <Anchor className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
-                    <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">Agreed Destination Delivery</span>
-                  </div>
-                  <div className="hero-trust-item flex items-center gap-1.5 sm:gap-2 xl:pl-3 shrink-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-400 shrink-0" />
-                    <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">
-                      {totalDivisionsCount} Divisions / {totalProductsCount}+ Lines
-                    </span>
+                    <span className="text-[11px] xl:text-xs font-medium text-neutral-200 whitespace-nowrap">Agreed Specs Delivery</span>
                   </div>
                 </div>
               </div>
@@ -417,96 +332,43 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Global Scale Metrics Strip with Smooth Roll-Up Counters */}
-      <section className="bg-white py-8 px-4 sm:px-6 lg:px-8 border-b border-neutral-200 shadow-2xs">
-        <div className="max-w-7xl mx-auto">
-          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-1 sm:border-r border-neutral-200">
-              <span className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 block tracking-tight">
-                <AnimatedCounter value={totalDivisionsCount.toString()} duration={1.5} delay={0.2} />
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-600 font-semibold uppercase tracking-wider block">
-                Master Export Divisions
-              </span>
-            </div>
-            <div className="space-y-1 md:border-r border-neutral-200">
-              <span className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 block tracking-tight">
-                <AnimatedCounter value={`${totalProductsCount}+`} duration={1.5} delay={0.25} />
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-600 font-semibold uppercase tracking-wider block">
-                Active Catalogue Commodities
-              </span>
-            </div>
-            <div className="space-y-1 sm:border-r border-neutral-200">
-              <span className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 block tracking-tight">
-                <AnimatedCounter value="100%" duration={1.5} delay={0.3} />
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-600 font-semibold uppercase tracking-wider block">
-                Supply Chain Traceability
-              </span>
-            </div>
-            <div className="space-y-1">
-              <span className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 block tracking-tight">
-                <AnimatedCounter value="48 Hours" duration={1.5} delay={0.35} />
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-600 font-semibold uppercase tracking-wider block">
-                Commercial RFQ Promise
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Certification Strip (Smooth Continuous Marquee with Hover Pause) */}
       <CertificationMarquee />
 
-      {/* Origin & Maritime Infrastructure & The Sourcing Pledge */}
+      {/* Merchants of the Everyday Extraordinary & The Sourcing Pledge */}
       <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-surface-canvas border-b border-surface-border">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-            {/* Left Column: Integrated Infrastructure Details */}
+            {/* Left Column: Merchants of the Everyday Extraordinary (from About Us) */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal direction="up">
-                <span className="type-eyebrow text-accent-700 block mb-2">
-                  INTEGRATED EXPORT INFRASTRUCTURE
-                </span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 text-accent-800 text-xs font-sans font-semibold border border-accent-200/60 mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-accent-600" />
+                  <span>EXPORT OPERATIONS PHILOSOPHY</span>
+                </div>
                 <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-neutral-900 leading-[1.18] tracking-tight">
-                  End-to-End Supply Chain Management for Global Buyers
+                  {story.subheadline}
                 </h2>
               </Reveal>
 
-              <Reveal direction="up" delay={0.06} className="space-y-4 text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
-                <p>
-                  <strong className="text-neutral-900 font-semibold">{brandName}</strong> manages the complete export lifecycle from agricultural growing belts and processing facilities to international container delivery. We bridge the gap between primary Indian production centers and discerning global buyers who require verified specifications, transparent communication, and reliable sea freight execution.
-                </p>
-                <p>
-                  We eliminate multi-tier broker chains by establishing direct linkages with primary processing mills, agricultural cooperatives, and certified manufacturers across India. Every consignment is handled with unified documentation and single-point accountability.
-                </p>
-                <p>
-                  Whether you require specialized ingredient cuts, customized mesh sizes, or consolidated multi-category containers — our export team coordinates product handling, export-grade packaging, and delivery fulfillment to your destination.
-                </p>
+              <Reveal direction="up" delay={0.06} className="space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed font-sans">
+                <p>{story.paragraph1}</p>
+                <p>{story.paragraph2}</p>
               </Reveal>
 
-              {/* 3 Strategic Supply Chain Pillars */}
-              <Reveal direction="up" delay={0.12} className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">MULTI-CATEGORY CONSOLIDATION</span>
-                  <span className="type-subtext text-neutral-600 font-medium block">
-                    Consolidate food ingredients, botanical powders, and raw materials into a single container
-                  </span>
-                </div>
-                <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">PROCESSING & FORM FLEXIBILITY</span>
-                  <span className="type-subtext text-neutral-600 font-medium block">
-                    Whole, cut/sifted, powdered, tea-bag cut, flakes, and tailored packaging options
-                  </span>
-                </div>
-                <div className="p-4 rounded-xl bg-surface-subtle border border-surface-border">
-                  <span className="type-label-eyebrow text-accent-700 block mb-1.5">DESTINATION DELIVERY</span>
-                  <span className="type-subtext text-neutral-600 font-medium block">
-                    Custom packaging, verified documentation, and delivery coordinated to your destination
-                  </span>
-                </div>
+              <Reveal direction="up" delay={0.12} className="pt-4 border-t border-surface-border flex flex-wrap items-center gap-6 text-xs font-sans font-medium text-neutral-600">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-accent-600" />
+                  <span>Direct Origin Sourcing</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-accent-600" />
+                  <span>Zero Intermediate Markups</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-accent-600" />
+                  <span>Guaranteed Batch Specification</span>
+                </span>
               </Reveal>
             </div>
 
@@ -515,22 +377,18 @@ export const HomePage = () => {
               <Reveal direction="up" delay={0.06}>
                 <div className="p-8 sm:p-10 rounded-3xl bg-[#091b13] text-white shadow-xl border border-primary-800/80 relative overflow-hidden flex flex-col justify-between">
                   <div className="absolute top-0 right-0 w-48 h-48 bg-accent-500/10 rounded-full blur-3xl pointer-events-none" />
-                  <div>
-                    <span className="type-eyebrow tracking-[0.14em] text-accent-400 block mb-6">
-                      THE SOURCING PLEDGE
-                    </span>
-                    <blockquote className="font-serif text-lg sm:text-xl xl:text-2xl text-neutral-100 font-normal italic leading-relaxed">
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="type-eyebrow tracking-[0.14em] text-accent-400">
+                        THE SOURCING PLEDGE
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-primary-900 border border-[#c59b27]/30 flex items-center justify-center text-[#c59b27] shrink-0">
+                        <ShieldCheck className="w-5 h-5" />
+                      </div>
+                    </div>
+                    <blockquote className="font-sans text-base sm:text-lg xl:text-[1.15rem] text-neutral-100 font-normal not-italic leading-[1.75] tracking-[0.005em]">
                       "Importing from a new partner is a risk calculation. Everything about how we work is designed to give you the confidence to source smarter, the consistency to grow stronger, and the reliability to build a business that lasts — because the right sourcing partner doesn't add uncertainty. They eliminate it."
                     </blockquote>
-                  </div>
-                  <div className="mt-8 pt-6 border-t border-primary-800/70 flex items-center justify-between">
-                    <div>
-                      <span className="text-[13px] font-semibold text-white block">International Trade Desk</span>
-                      <span className="type-caption text-neutral-300 block mt-0.5">{brandName} · Export Platform</span>
-                    </div>
-                    <div className="w-9 h-9 rounded-xl bg-primary-900 border border-[#c59b27]/30 flex items-center justify-center text-[#c59b27] shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -539,10 +397,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Product Highlights Marquee (Circular Images, Names & Right-to-Left Continuous Animation) */}
-      <ProductShowcaseMarquee />
-
-      {/* Why Choose JHS Global? (10 Key Pillars) */}
+      {/* Why Partner with JHS Global? (8 Key Pillars in Balanced 4x2 Grid) */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-surface-border">
         <div className="max-w-7xl mx-auto">
           <Reveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
@@ -558,7 +413,7 @@ export const HomePage = () => {
             </p>
           </Reveal>
 
-          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {whyChoosePoints.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -587,7 +442,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Target Industrial Applications (6 Key Sectors) */}
+      {/* Target Industrial Applications (4 Export Divisions) */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-surface-subtle border-b border-surface-border">
         <div className="max-w-7xl mx-auto">
           <Reveal direction="up" className="text-center max-w-2xl mx-auto mb-16">
@@ -613,7 +468,7 @@ export const HomePage = () => {
                   style={{ transitionTimingFunction: 'var(--ease-standard)' }}
                 >
                   <div>
-                    {/* Category Image Banner */}
+                    {/* Category Image Banner (Clean Authentic Imagery, Zero Ch./Count Badges) */}
                     <div className="relative aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-surface-border">
                       <img
                         src={sector.image}
@@ -627,12 +482,7 @@ export const HomePage = () => {
                           e.target.style.display = 'none';
                         }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-primary-950/20 to-transparent" />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span className="type-meta font-semibold text-white drop-shadow-sm bg-primary-900/90 px-2.5 py-0.5 rounded">
-                          {sector.count}
-                        </span>
-                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary-950/35 via-transparent to-transparent" />
                     </div>
 
                     <div className="p-5">
@@ -667,88 +517,66 @@ export const HomePage = () => {
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary-900 hover:bg-primary-950 active:scale-[0.97] text-white font-bold text-xs sm:text-sm shadow-card hover:shadow-hover transition-[transform,background-color,box-shadow] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] group"
               style={{ transitionTimingFunction: 'var(--ease-standard)' }}
             >
-              <span>Explore Complete Export Catalogue ({totalProductsCount}+ Commodities)</span>
+              <span>Explore Complete Export Catalogue</span>
               <ArrowRight className="w-4 h-4 cta-arrow" />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* 4-Step Quality Assurance Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <Reveal direction="up" className="text-center max-w-2xl mx-auto mb-16">
+      {/* Our Guiding Commitments (from About Us) */}
+      <section
+        id="guiding-commitments"
+        className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+        aria-labelledby="home-commitments-heading"
+      >
+        <Reveal direction="up" className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span className="type-eyebrow text-accent-700 block mb-1">
-            Quality Assurance Protocol
+            {commitments.sectionEyebrow}
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-900">
-            4-Step Purity & Container Due Diligence
+          <h2
+            id="home-commitments-heading"
+            className="font-serif text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight"
+          >
+            {commitments.sectionHeading}
           </h2>
-          <p className="mt-3 text-sm text-neutral-600">
-            Every export shipment is verified through multi-point inspections prior to customs seal application.
+          <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
+            Concrete operational promises that transform buyer risk into predictable supply continuity.
           </p>
         </Reveal>
 
-        <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {qaSteps.map((step, idx) => (
+        <Reveal direction="up" cascade stagger={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {commitments.items.map((cm) => (
             <div
-              key={idx}
-              className="p-6 rounded-xl border border-surface-border bg-surface-card shadow-subtle hover:shadow-card hover:border-accent-500/40 transition-all duration-200 flex flex-col justify-between group"
+              key={cm.id}
+              className="p-8 rounded-2xl bg-white border border-surface-border shadow-subtle hover:border-primary-700/40 hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
             >
-              <div>
-                <span className="w-10 h-10 rounded-full bg-primary-100 text-primary-800 font-bold flex items-center justify-center text-sm mb-4 group-hover:bg-primary-800 group-hover:text-white transition-colors duration-200">
-                  0{idx + 1}
-                </span>
-                <h3 className="font-serif text-lg font-bold text-neutral-900 group-hover:text-primary-800 transition-colors duration-150">
-                  {step.title}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-serif text-2xl font-bold text-primary-900 bg-primary-50 w-12 h-12 rounded-xl flex items-center justify-center border border-primary-200 group-hover:bg-primary-900 group-hover:text-accent-400 group-hover:border-primary-900 transition-all duration-300 shadow-xs">
+                    {cm.num}
+                  </span>
+                  <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-200/60 shadow-2xs">
+                    <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-neutral-900 group-hover:text-primary-900 transition-colors">
+                  {cm.title}
                 </h3>
-                <p className="mt-2 text-xs text-neutral-600 leading-relaxed">{step.desc}</p>
+
+                <p className="text-sm text-neutral-600 leading-relaxed font-sans">
+                  {cm.text}
+                </p>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-neutral-100 flex items-center gap-2 text-xs font-sans text-accent-800 font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-500" />
+                <span>Guaranteed Commercial Term</span>
               </div>
             </div>
           ))}
         </Reveal>
-      </section>
-
-      {/* 5-Step Order Workflow Timeline */}
-      <section className="bg-primary-900 text-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <Reveal direction="up" className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-accent-400 block mb-1">
-              From Inquiry to Discharge
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              5-Step Export Workflow Process
-            </h2>
-            <p className="mt-3 text-sm text-neutral-300">
-              Clear timelines, documented checkpoints, and transparent communications at every stage.
-            </p>
-          </Reveal>
-
-          <Reveal direction="up" cascade stagger={0.06} className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {workflowSteps.map((step) => (
-              <div
-                key={step.num}
-                className="p-6 rounded-xl bg-primary-800/80 border border-primary-700/80 hover:border-accent-400/60 transition-all duration-200 flex flex-col justify-between group"
-              >
-                <div>
-                  <span className="font-serif text-2xl font-bold text-accent-400 block mb-3 group-hover:scale-105 transition-transform origin-left duration-200">
-                    {step.num}
-                  </span>
-                  <h3 className="font-serif text-base font-bold text-white mb-2">{step.title}</h3>
-                  <p className="text-xs text-neutral-300 leading-relaxed">{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/export-process"
-              className="text-xs text-accent-400 hover:text-accent-300 font-semibold link-underline"
-            >
-              Learn more about our export process and supply chain management →
-            </Link>
-          </div>
-        </div>
       </section>
 
       {/* Company Philosophy Banner */}
@@ -761,18 +589,12 @@ export const HomePage = () => {
             <blockquote className="font-serif text-xl sm:text-2xl md:text-3xl text-neutral-100 font-medium italic leading-relaxed">
               "At JHS GLOBAL, our commitment begins long before the shipment leaves India — and lasts long after it reaches you."
             </blockquote>
-            <p className="mt-4 text-xs sm:text-sm text-neutral-400">
-              Responsible, accountable Indian export procurement with unified documentation and single-point accountability.
-            </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Government Approved Certifications & Export Documents Showcase */}
+      {/* Government Approved Certifications Showcase */}
       <GovCertificationsSection />
-
-      {/* Frequently Asked Questions (Conversion Support Section) */}
-      <HomeFaqSection />
 
       {/* Conversion Banner: Start a Conversation */}
       <section className="bg-surface-canvas py-20 px-4 sm:px-6 lg:px-8">
@@ -790,14 +612,14 @@ export const HomePage = () => {
             We are just a few steps away.
           </p>
           <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto">
-            Assemble commodities in your Quote Basket or submit your custom specifications directly to our international trade desk.
+            Assemble products in your Quote Basket or submit your custom specifications directly to our international trade desk.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Button variant="cta" size="lg" onClick={() => navigate('/contact')}>
               Request a Quote (Direct Link)
             </Button>
-            <Button variant="outline" size="lg" onClick={() => navigate('/sample-request')}>
-              Request Evaluation Samples
+            <Button variant="outline" size="lg" onClick={() => navigate('/contact')}>
+              Contact Us
             </Button>
           </div>
         </Reveal>

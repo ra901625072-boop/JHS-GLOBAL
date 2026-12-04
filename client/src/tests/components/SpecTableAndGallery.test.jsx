@@ -27,14 +27,15 @@ describe('BUG-UI-01: Product Spec Table & Gallery Verification', () => {
     expect(mobileTypical.length).toBe(2);
   });
 
-  it('ProductGallery should render an illustrative raw material disclaimer badge', () => {
+  it('ProductGallery should render authentic raw material imagery without illustrative disclaimer badge', () => {
     const images = [
       { url: '/images/products/ashwagandha-extract.webp', alt: 'Ashwagandha Extract' },
     ];
 
     render(<ProductGallery images={images} productName="Ashwagandha Extract" />);
 
-    const badge = screen.getByText(/Illustrative raw material image/i);
-    expect(badge).toBeInTheDocument();
+    const img = screen.getByRole('img', { name: /Ashwagandha Extract/i });
+    expect(img).toBeInTheDocument();
+    expect(screen.queryByText(/Illustrative raw material image/i)).not.toBeInTheDocument();
   });
 });

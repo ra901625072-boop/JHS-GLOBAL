@@ -537,7 +537,7 @@ export const AboutPage = ({ isLoading = false, isError = false, onRetry }) => {
 
             <a
               href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                'Hello JHS GLOBAL Export Desk, I would like to inquire about container export pricing for commodities.'
+                'Hello JHS GLOBAL Export Desk, I would like to inquire about container export pricing for your products.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"

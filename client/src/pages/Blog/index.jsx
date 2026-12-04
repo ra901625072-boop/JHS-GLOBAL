@@ -24,7 +24,7 @@ export const BlogPage = () => {
     { id: 'all', label: 'All Intelligence' },
     { id: 'Spices & Botanical Quality', label: 'Spices & Botanicals' },
     { id: 'Regulatory Compliance', label: 'EU / US FDA Compliance' },
-    { id: 'Agricultural Commodities', label: 'Grains & Commodities' },
+    { id: 'Agricultural Commodities', label: 'Grains & Agriculture' },
     { id: 'Export Logistics & Banking', label: 'Incoterms & Shipping' },
   ];
 

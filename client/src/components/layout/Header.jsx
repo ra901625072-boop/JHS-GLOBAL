@@ -293,7 +293,7 @@ export const Header = () => {
             </span>
             <span className="text-primary-400 select-none hidden lg:inline">•</span>
             <span className="text-accent-400 font-medium whitespace-nowrap hidden lg:inline">
-              Multi-Commodity Export Sourcing
+              Multi-Category Export Sourcing
             </span>
           </div>
         </div>
@@ -477,25 +477,20 @@ export const Header = () => {
                           <Link
                             to="/products?category=food-food-ingredients"
                             onClick={closeProductsMenu}
-                            className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors duration-[var(--duration-hover)] group/item focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 ${
+                            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors duration-[var(--duration-hover)] group/item focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 ${
                               activeCategorySlug === 'food-food-ingredients'
                                 ? 'bg-primary-950/[0.06] text-primary-950'
                                 : 'text-neutral-800 hover:bg-primary-950/[0.04] hover:text-primary-950'
                             }`}
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <span
-                                className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-[var(--duration-hover)] ${
-                                  activeCategorySlug === 'food-food-ingredients'
-                                    ? 'bg-accent-500'
-                                    : 'bg-neutral-300 group-hover/item:bg-accent-500'
-                                }`}
-                              />
-                              <span className="leading-snug">Food & Food Ingredients</span>
-                            </div>
-                            <span className="type-meta text-neutral-600 group-hover/item:text-primary-800 shrink-0">
-                              7 Subs
-                            </span>
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-[var(--duration-hover)] ${
+                                activeCategorySlug === 'food-food-ingredients'
+                                  ? 'bg-accent-500'
+                                  : 'bg-neutral-300 group-hover/item:bg-accent-500'
+                              }`}
+                            />
+                            <span className="leading-snug">Food & Food Ingredients</span>
                           </Link>
                           <Link
                             to="/products?category=personal-care-raw-materials"
@@ -557,7 +552,7 @@ export const Header = () => {
                               onClick={closeProductsMenu}
                               className="group text-primary-900 font-semibold flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 rounded"
                             >
-                              <span className="link-underline">Browse All 115+ Commodities</span>
+                              <span className="link-underline">Browse Complete Export Catalogue</span>
                               <ArrowRight className="w-3.5 h-3.5 cta-arrow" />
                             </Link>
                           </div>

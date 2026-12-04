@@ -101,7 +101,7 @@ export const QualityPage = () => {
       issuedBy: 'Ministry of Commerce and Industry, Government of India',
       number: 'IEC: EZHPP3437C',
       form: 'RCMC under Foreign Trade Policy',
-      scope: 'Official statutory registration for exporting Indian agricultural commodities, seeds, cereals, and pulses.',
+      scope: 'Official statutory registration for exporting Indian agricultural products, seeds, cereals, and pulses.',
       file: { url: '/documents/apeda-rcmc.pdf' },
       image: '/images/certifications/apeda-rcmc.png',
       avifSrcSet: '/images/certifications/apeda-rcmc-480w.avif 480w, /images/certifications/apeda-rcmc-768w.avif 768w, /images/certifications/apeda-rcmc-1024w.avif 1024w',
@@ -157,7 +157,7 @@ export const QualityPage = () => {
       issuedBy: 'Ministry of Commerce & Industry, Government of India',
       number: 'Verified on Request',
       form: 'FIEO Recognized Exporter',
-      scope: 'Apex trade facilitation organisation representing Indian multi-commodity exporters globally.',
+      scope: 'Apex trade facilitation organisation representing Indian multi-category exporters globally.',
       file: { url: '' },
       image: '',
       code: 'FIEO',
@@ -411,7 +411,7 @@ export const QualityPage = () => {
               Our 5-Point Buyer Due Diligence Standard
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
-              We understand the compliance stakes for international food manufacturers and institutional commodity importers. We encourage your procurement department to independently audit our credentials.
+              We understand the compliance stakes for international food manufacturers and institutional bulk importers. We encourage your procurement department to independently audit our credentials.
             </p>
             <div className="pt-2">
               <Link to="/contact">

@@ -26,7 +26,7 @@ export const claimsConfig = {
 
 export const ABOUT_CONTENT = {
   hero: {
-    badge: 'REGISTERED INDIAN EXPORT HOUSE · MULTI-COMMODITY SUPPLY CHAIN',
+    badge: 'REGISTERED INDIAN EXPORT HOUSE · MULTI-CATEGORY SUPPLY CHAIN',
     headline: 'An export house built on trust, transparency and Indian abundance.',
     subheadline: 'India is our origin. The world is our destination.',
     leadParagraph:

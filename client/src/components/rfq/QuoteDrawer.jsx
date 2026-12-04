@@ -258,7 +258,7 @@ export const QuoteDrawer = () => {
                 Your Quote Basket
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
-                {items.length} {items.length === 1 ? 'commodity' : 'commodities'} selected for bulk
+                {items.length} {items.length === 1 ? 'product' : 'products'} selected for bulk
                 RFQ
               </p>
             </div>

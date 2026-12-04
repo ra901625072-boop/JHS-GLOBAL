@@ -4,6 +4,7 @@ import createSlug from '../../utils/slugify.js';
 export const categoryService = {
   /**
    * Returns active categories structured as a tree (level 1 with children)
+   * Ordered strictly by configured priority order (no alphabetical sorting).
    */
   async getCategoryTree() {
     const categories = await Category.findAll({
@@ -11,7 +12,7 @@ export const categoryService = {
       attributes: { exclude: ['hsChapter'] },
       order: [
         ['order', 'ASC'],
-        ['name', 'ASC'],
+        ['id', 'ASC'],
       ],
     });
 
@@ -31,7 +32,18 @@ export const categoryService = {
    * Find single category by slug, including its sub-categories
    */
   async getCategoryBySlug(slug) {
-    const cleanSlug = slug === 'food-ingredients' ? 'food-food-ingredients' : slug;
+    const aliasMap = {
+      'food-ingredients': 'herbal-powder',
+      'food-food-ingredients': 'herbal-powder',
+      'spices-seasoning': 'spices-and-seasoning',
+      'dehydrated-fruits-vegetables': 'dehydrated-vegetables-and-fruit',
+      'dehydrated-vegetables-fruit': 'dehydrated-vegetables-and-fruit',
+      'pulses-rice-agriculture-commodities': 'pulses-rice-and-agriculture',
+      'pulses-grains-agri-commodities': 'pulses-rice-and-agriculture',
+      'fresh-fruits-vegetables': 'fresh-fruit-and-vegetables',
+      'fresh-fruit-vegetables': 'fresh-fruit-and-vegetables',
+    };
+    const cleanSlug = aliasMap[slug] || slug;
     const category = await Category.findOne({
       where: {
         [Category.sequelize.Sequelize.Op.or]: [
@@ -49,7 +61,7 @@ export const categoryService = {
       attributes: { exclude: ['hsChapter'] },
       order: [
         ['order', 'ASC'],
-        ['name', 'ASC'],
+        ['id', 'ASC'],
       ],
     });
 

@@ -47,7 +47,7 @@ export const ContactPage = () => {
     },
     {
       q: 'Which ports of loading are utilized for container stuffing?',
-      a: 'Port of loading is agreed per order based on commodity origin, cargo volume, and optimal ocean liner routing across Indian container gateway terminals.',
+      a: 'Port of loading is agreed per order based on product origin, cargo volume, and optimal ocean liner routing across Indian container gateway terminals.',
     },
   ];
 
@@ -70,7 +70,7 @@ export const ContactPage = () => {
           </div>
         }
         title="Request a Binding Commercial Quotation"
-        description="Provide your target commodity tonnage (MT / FCL), packaging specifications, and destination discharge port. Our international trade desk prepares your customized proforma offer and complete technical specifications."
+        description="Provide your target product tonnage (MT / FCL), packaging specifications, and destination discharge port. Our international trade desk prepares your customized proforma offer and complete technical specifications."
       />
 
       <div className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
@@ -158,7 +158,7 @@ export const ContactPage = () => {
 
                 <div className="pt-3 border-t border-surface-border">
                   <a
-                    href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello JHS GLOBAL team, I would like to inquire about container export pricing for commodities.')}`}
+                    href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello JHS GLOBAL team, I would like to inquire about container export pricing for bulk products.')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] active:scale-[0.98] text-white text-xs font-semibold flex items-center justify-center gap-2.5 transition-all min-h-[42px] shadow-sm"

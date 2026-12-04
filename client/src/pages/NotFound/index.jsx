@@ -17,7 +17,7 @@ export const NotFoundPage = () => {
           </div>
           <h1 className="font-serif text-3xl font-bold text-neutral-900">Document Not Located</h1>
           <p className="mt-3 text-sm text-neutral-600">
-            The commodity page or resource you requested may have been repositioned or updated in our international export catalogue.
+            The product page or resource you requested may have been repositioned or updated in our international export catalogue.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link to="/">

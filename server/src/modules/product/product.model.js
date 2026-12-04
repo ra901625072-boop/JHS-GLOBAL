@@ -182,6 +182,11 @@ export const Product = sequelize.define(
       defaultValue: 0,
       field: 'view_count',
     },
+    priorityOrder: {
+      type: DataTypes.INTEGER,
+      defaultValue: 999,
+      field: 'priority_order',
+    },
   },
   {
     tableName: 'products',
@@ -207,6 +212,10 @@ export const Product = sequelize.define(
       {
         name: 'idx_products_is_active_created_at',
         fields: ['is_active', 'created_at'],
+      },
+      {
+        name: 'idx_products_is_active_priority_order',
+        fields: ['is_active', 'priority_order'],
       },
       {
         name: 'idx_products_hs_code',

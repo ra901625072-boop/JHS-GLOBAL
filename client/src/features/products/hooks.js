@@ -10,28 +10,34 @@ import {
   fetchSearchSuggestions,
 } from './api';
 
-const DIVISION_ORDER = [
-  'food-food-ingredients',
+const CATEGORY_PRIORITY_ORDER = [
+  'herbal-powder',
+  'spices-and-seasoning',
+  'dehydrated-vegetables-and-fruit',
+  'superfoods',
   'personal-care-raw-materials',
-  'nutraceutical-raw-materials',
+  'pulses-rice-and-agriculture',
   'animal-feed',
+  'nutraceutical-raw-materials',
+  'fresh-fruit-and-vegetables',
+  'others',
 ];
 
-const sortExportDivisions = (categories = []) =>
+const sortCategoriesByPriority = (categories = []) =>
   [...categories].sort((a, b) => {
-    const ia = DIVISION_ORDER.indexOf(a.slug);
-    const ib = DIVISION_ORDER.indexOf(b.slug);
+    const ia = CATEGORY_PRIORITY_ORDER.indexOf(a.slug);
+    const ib = CATEGORY_PRIORITY_ORDER.indexOf(b.slug);
     if (ia !== -1 && ib !== -1) return ia - ib;
     if (ia !== -1) return -1;
     if (ib !== -1) return 1;
-    return (a.name || '').localeCompare(b.name || '');
+    return (a.order ?? 999) - (b.order ?? 999) || (a.id ?? 0) - (b.id ?? 0);
   });
 
 export const useCategories = () => {
   return useQuery({
     queryKey: ['categories'],
     queryFn: fetchCategories,
-    select: sortExportDivisions,
+    select: sortCategoriesByPriority,
     staleTime: 10 * 60 * 1000, // 10 minutes
     gcTime: 2 * 60 * 60 * 1000,
     refetchOnWindowFocus: true,

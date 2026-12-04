@@ -57,7 +57,7 @@ export const GOV_DOCUMENTS = [
     avifSrcSet: '/images/certifications/apeda-rcmc-480w.avif 480w, /images/certifications/apeda-rcmc-768w.avif 768w, /images/certifications/apeda-rcmc-1024w.avif 1024w',
     webpSrcSet: '/images/certifications/apeda-rcmc-480w.webp 480w, /images/certifications/apeda-rcmc-768w.webp 768w, /images/certifications/apeda-rcmc-1024w.webp 1024w',
     pdf: '/documents/apeda-rcmc.pdf',
-    scope: 'Official statutory registration for exporting Indian agricultural commodities, seeds, and foods.',
+    scope: 'Official statutory registration for exporting Indian agricultural products, seeds, and foods.',
     isPrimary: true,
   },
   {
@@ -113,7 +113,7 @@ export const GOV_DOCUMENTS = [
     avifSrcSet: '',
     webpSrcSet: '',
     pdf: '',
-    scope: 'Apex trade facilitation organisation set up by Ministry of Commerce, Govt. of India, representing Indian multi-commodity exporters globally.',
+    scope: 'Apex trade facilitation organisation set up by Ministry of Commerce, Govt. of India, representing Indian multi-category exporters globally.',
     isPrimary: false,
     isTextBadge: true,
   },
@@ -158,9 +158,7 @@ export const GovCertificationsSection = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const displayedDocs = showAllDocs
-    ? GOV_DOCUMENTS
-    : GOV_DOCUMENTS.filter((d) => d.isPrimary);
+  const displayedDocs = GOV_DOCUMENTS.filter((d) => d.isPrimary);
 
   return (
     <section
@@ -170,58 +168,17 @@ export const GovCertificationsSection = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <Reveal direction="up" className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-xs font-semibold mb-4 shadow-2xs">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>STATUTORY AUDITED CREDENTIALS</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-neutral-900 tracking-tight leading-tight">
-            Our certifications & export documents
+            Our Certifications
           </h2>
-
-          <p className="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed font-sans max-w-2xl mx-auto">
-            Fully registered and audited. Certificate copies are shared with every
-            quotation and travel with every shipment — so your customs clearance is
-            never held up.
-          </p>
-
-          {/* Toggle pill: Core 4 vs All 6 */}
-          <div className="mt-6 inline-flex items-center p-1 rounded-xl bg-neutral-200/60 border border-neutral-300/60">
-            <button
-              type="button"
-              onClick={() => setShowAllDocs(false)}
-              className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all duration-150 ${
-                !showAllDocs
-                  ? 'bg-white text-neutral-900 shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-900'
-              }`}
-            >
-              Primary Export Documents (4)
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAllDocs(true)}
-              className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all duration-150 ${
-                showAllDocs
-                  ? 'bg-white text-neutral-900 shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-900'
-              }`}
-            >
-              All Statutory Accreditations ({GOV_DOCUMENTS.length})
-            </button>
-          </div>
         </Reveal>
 
-        {/* 4-Card Document Grid matching user screenshot */}
+        {/* 4-Card Document Grid */}
         <Reveal
           direction="up"
           cascade
           stagger={0.06}
-          className={`grid gap-6 ${
-            showAllDocs
-              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-          }`}
+          className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
         >
           {displayedDocs.map((doc) => (
             <div
@@ -397,7 +354,7 @@ export const GovCertificationsSection = () => {
                         Apex Trade Facilitation Organisation · Ministry of Commerce, Govt. of India
                       </span>
                       <p className="text-xs sm:text-sm text-neutral-600 mt-3 max-w-md leading-relaxed font-sans">
-                        Apex trade facilitation body set up by the Ministry of Commerce, Government of India, representing Indian multi-commodity exporters in global commerce. Official statutory registration certificate dossier is provided with commercial quotations and customs documentation.
+                        Apex trade facilitation body set up by the Ministry of Commerce, Government of India, representing Indian multi-category exporters in global commerce. Official statutory registration certificate dossier is provided with commercial quotations and customs documentation.
                       </p>
                       <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />

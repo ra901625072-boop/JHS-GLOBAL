@@ -259,7 +259,6 @@ export const MobileMenuDrawer = ({ isOpen, onClose }) => {
             {/* SOURCING DIVISIONS SECTION */}
             <div className="pt-3.5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#c59b27]/80 flex items-center justify-between">
               <span>Sourcing Divisions</span>
-              <span className="text-[9px] text-[#c59b27] font-semibold">3 Lines</span>
             </div>
 
             {categories.map((cat) => {

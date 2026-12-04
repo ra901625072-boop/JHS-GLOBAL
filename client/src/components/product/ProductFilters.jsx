@@ -63,9 +63,9 @@ export const ProductFilters = ({
       <div className="flex items-center justify-between border-b border-surface-border pb-3.5">
         <div className="flex items-center gap-2 text-neutral-900 font-semibold text-sm">
           <Filter className="w-4 h-4 text-primary-800 shrink-0" />
-          <span>Filter Catalogue ({totalResults})</span>
+          <span>Filter Catalogue</span>
         </div>
-        {(selectedCategory || searchQuery || smartResult || selectedSort !== '-createdAt') && (
+        {(selectedCategory || searchQuery || smartResult || (selectedSort && selectedSort !== 'priority')) && (
           <button
             type="button"
             onClick={() => {
@@ -184,17 +184,17 @@ export const ProductFilters = ({
 
       {/* Standard Search Input */}
       <div>
-        <label htmlFor="search-commodities" className="block type-label-eyebrow text-neutral-600 mb-2">
+        <label htmlFor="search-products" className="block type-label-eyebrow text-neutral-600 mb-2">
           Raw Material or HS Code
         </label>
         <div className="relative">
           <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
-            id="search-commodities"
+            id="search-products"
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Name or HS code (e.g. 2918)"
+            placeholder="Name or HS code"
             className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-lg border border-surface-border bg-surface-canvas focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-800 transition-colors placeholder:text-neutral-500"
           />
           {searchQuery && (
@@ -213,7 +213,7 @@ export const ProductFilters = ({
       {/* Categories Filter */}
       <div>
         <span className="block type-label-eyebrow text-neutral-600 mb-2">
-          Export Division
+          Export Categories
         </span>
         <div className="space-y-1">
           <button
@@ -229,7 +229,7 @@ export const ProductFilters = ({
           </button>
           {categories.map((cat) => (
             <button
-              key={cat._id || cat.slug}
+              key={cat._id || cat.id || cat.slug}
               type="button"
               onClick={() => onSelectCategory(cat.slug)}
               className={`w-full text-left px-3 py-2 rounded-lg text-[13.5px] font-medium leading-snug transition-colors flex items-center ${
@@ -244,21 +244,20 @@ export const ProductFilters = ({
         </div>
       </div>
 
-      {/* Sort Filter */}
+      {/* Order Mode (Strict Demand Priority Default - No Alphabetical Sorting) */}
       <div>
         <label htmlFor="sort-order" className="block type-label-eyebrow text-neutral-600 mb-2">
-          Sort Order
+          Display Order
         </label>
         <select
           id="sort-order"
-          value={selectedSort}
+          value={selectedSort || 'priority'}
           onChange={(e) => onSortChange(e.target.value)}
           className="w-full min-h-[40px] px-3 py-2 text-xs sm:text-sm rounded-lg border border-surface-border bg-surface-canvas focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-800 text-neutral-800"
         >
-          <option value="-createdAt">Newest Listed</option>
-          <option value="name">Product Name (A–Z)</option>
-          <option value="-name">Product Name (Z–A)</option>
+          <option value="priority">Priority Catalogue Order</option>
           <option value="views">Most Inquired</option>
+          <option value="-createdAt">Recently Added</option>
         </select>
       </div>
     </div>

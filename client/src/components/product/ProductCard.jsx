@@ -32,16 +32,16 @@ export const ProductCard = ({ product }) => {
         <div className="relative aspect-[4/3] bg-neutral-100 border-b border-surface-border overflow-hidden flex items-center justify-center">
           {primaryImage ? (
             <picture className="w-full h-full">
-              {primaryImage.endsWith('.webp') && !primaryImage.includes('-') && (
+              {primaryImage.endsWith('.webp') && !/-\d+w\.webp$/.test(primaryImage) && (
                 <>
                   <source
                     type="image/avif"
-                    srcSet={`${primaryImage.replace('.webp', '-380w.avif')} 380w, ${primaryImage.replace('.webp', '-640w.avif')} 640w`}
+                    srcSet={`${primaryImage.replace('.webp', '-380w.avif')} 380w, ${primaryImage.replace('.webp', '-640w.avif')} 640w, ${primaryImage.replace('.webp', '-800w.avif')} 800w`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                   />
                   <source
                     type="image/webp"
-                    srcSet={`${primaryImage.replace('.webp', '-380w.webp')} 380w, ${primaryImage.replace('.webp', '-640w.webp')} 640w`}
+                    srcSet={`${primaryImage.replace('.webp', '-380w.webp')} 380w, ${primaryImage.replace('.webp', '-640w.webp')} 640w, ${primaryImage.replace('.webp', '-800w.webp')} 800w`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                   />
                 </>
@@ -164,10 +164,10 @@ export const ProductCard = ({ product }) => {
       </div>
 
       {/* Card Action Controls */}
-      <div className="p-4 sm:p-5 pt-0 grid grid-cols-2 gap-2">
+      <div className="p-4 sm:p-5 pt-0 grid grid-cols-[1fr_1.3fr] gap-2">
         <Link
           to={`/products/${product.slug}`}
-          className="w-full inline-flex items-center justify-center text-xs font-semibold px-2 sm:px-3 py-2 rounded-lg border border-neutral-300 hover:border-primary-800 text-neutral-700 hover:text-primary-800 hover:bg-neutral-50 active:scale-[0.97] transition-[transform,border-color,color,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] lg:min-h-0 lg:h-10 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800"
+          className="w-full inline-flex items-center justify-center text-[11.5px] sm:text-xs font-semibold px-2.5 py-2 rounded-lg border border-neutral-300 hover:border-primary-800 text-neutral-700 hover:text-primary-800 hover:bg-neutral-50 active:scale-[0.97] transition-[transform,border-color,color,background-color] duration-[var(--duration-hover)] active:duration-[var(--duration-micro)] min-h-[44px] lg:min-h-0 lg:h-10 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800"
           style={{ transitionTimingFunction: 'var(--ease-standard)' }}
         >
           <span>View Specs</span>
@@ -177,11 +177,11 @@ export const ProductCard = ({ product }) => {
           variant="cta"
           size="sm"
           onClick={() => addItem(product, 1, product.moq?.unit || '20ft FCL')}
-          className="w-full flex items-center justify-center gap-1.5 text-xs shadow-none min-h-[44px] lg:min-h-0 lg:h-10 px-2 whitespace-nowrap group/btn"
-          aria-label={`Enquire / Request Quote for ${product.name}`}
+          className="w-full flex items-center justify-center gap-1 text-[11.5px] sm:text-xs shadow-none min-h-[44px] lg:min-h-0 lg:h-10 px-2.5 whitespace-nowrap group/btn"
+          aria-label={`Inquire / Request Quote for ${product.name}`}
         >
           <Plus className="w-3.5 h-3.5 shrink-0 group-hover/btn:rotate-90 transition-transform duration-200" />
-          <span>Enquire Now</span>
+          <span>Request Quote</span>
         </Button>
       </div>
     </article>

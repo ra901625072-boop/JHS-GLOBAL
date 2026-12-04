@@ -7,7 +7,7 @@ export const WhatsAppButton = () => {
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '+917202907720';
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
   const defaultMessage = encodeURIComponent(
-    'Hello JHS GLOBAL Export Desk, I am an international buyer looking to request a quotation for Indian agro-commodities.'
+    'Hello JHS GLOBAL Export Desk, I am an international buyer looking to request a quotation for Indian agricultural and botanical products.'
   );
 
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${defaultMessage}`;
