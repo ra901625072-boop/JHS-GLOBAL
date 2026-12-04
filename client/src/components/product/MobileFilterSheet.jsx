@@ -216,11 +216,11 @@ export const MobileFilterSheet = ({
               <span className="block type-label-eyebrow text-neutral-600 mb-2">
                 Export Category
               </span>
-              <div className="space-y-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => onSelectCategory('')}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-all min-h-[44px] flex items-center justify-between gap-2 border ${
+                  className={`col-span-2 w-full text-center px-3.5 py-2.5 rounded-lg text-[13px] font-semibold transition-all min-h-[44px] flex items-center justify-center gap-2 border ${
                     !selectedCategory
                       ? 'bg-primary-900 text-white border-primary-900'
                       : 'bg-neutral-50 text-neutral-800 border-neutral-200 hover:bg-neutral-100'
@@ -237,7 +237,7 @@ export const MobileFilterSheet = ({
                       key={cat._id || cat.id || cat.slug}
                       type="button"
                       onClick={() => onSelectCategory(cat.slug)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-lg text-[13px] font-semibold leading-snug transition-all min-h-[44px] flex items-center justify-between gap-2 border ${
+                      className={`w-full text-center px-2.5 py-2 rounded-lg text-xs font-semibold leading-tight transition-all min-h-[44px] flex items-center justify-center gap-1.5 border ${
                         isSelected
                           ? 'bg-primary-900 text-white border-primary-900'
                           : 'bg-neutral-50 text-neutral-800 border-neutral-200 hover:bg-neutral-100'

@@ -162,7 +162,7 @@ const matchesFormFilter = (product, activeForm) => {
 };
 
 const renderOrderedGrid = (items) => (
-  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 min-[1400px]:gap-6">
     {items.map((product) => (
       <ProductCard key={product._id || product.id || product.slug} product={product} />
     ))}
@@ -606,7 +606,7 @@ export const ProductsPage = () => {
       <div className="min-h-screen bg-surface-canvas pb-16">
         {/* Top Catalogue Header Banner */}
         <section className="bg-primary-950 text-white py-10 sm:py-14 border-b border-primary-800/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-900 border border-primary-800 text-accent-400 text-xs font-semibold uppercase tracking-wider mb-3">
@@ -634,7 +634,7 @@ export const ProductsPage = () => {
 
         {/* Sticky Priority Category Navigation Bar (Exact 1–10 Demand Order) */}
         <div className="sticky top-[64px] lg:top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-surface-border shadow-2xs">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
               <button
                 type="button"
@@ -680,7 +680,7 @@ export const ProductsPage = () => {
         </div>
 
         {/* Main Workspace: Desktop Filter Sidebar + Priority Category Sections */}
-        <div id="catalog-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div id="catalog-content" className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
           {/* Mobile Search & Filter Trigger Row */}
           <div className="lg:hidden mb-6 flex items-center gap-2.5">
             <div className="relative flex-1">
@@ -715,9 +715,9 @@ export const ProductsPage = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[316px_minmax(0,1fr)] xl:grid-cols-[336px_minmax(0,1fr)] min-[1400px]:grid-cols-[376px_minmax(0,1fr)] gap-7 xl:gap-8 min-[1400px]:gap-9 items-start">
             {/* Desktop Sticky Sidebar */}
-            <aside className="hidden lg:block lg:col-span-3 sticky top-[132px]">
+            <aside className="hidden lg:block sticky top-[136px] max-h-[calc(100vh-152px)] overflow-y-auto no-scrollbar rounded-xl">
               <ProductFilters
                 categories={categories}
                 selectedCategory={normalizedCategory}
@@ -732,7 +732,7 @@ export const ProductsPage = () => {
             </aside>
 
             {/* Right Priority-Ordered Sections */}
-            <main className="lg:col-span-9 space-y-12">
+            <main className="min-w-0 space-y-12">
               {/* Active Division / Filter Notice Bar */}
               {(isFoodDivisionFilter || hasActiveFilters) && (
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-surface-border shadow-2xs">

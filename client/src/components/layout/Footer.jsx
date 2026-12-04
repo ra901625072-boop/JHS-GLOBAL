@@ -1,11 +1,14 @@
 import React, { useState, useRef, useCallback, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ShieldCheck, Mail, Phone, MapPin, FileText, ArrowUpRight, LockOpen, ArrowRight, Instagram } from 'lucide-react';
 import { useCategories } from '../../features/products/hooks';
 
 export const Footer = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const brandName = import.meta.env.VITE_BRAND_NAME || 'JHS GLOBAL';
+  const isCatalogueRoute = location.pathname === '/products' || location.pathname === '/products/';
+  const containerMaxWidth = isCatalogueRoute ? 'max-w-[1480px]' : 'max-w-7xl';
 
   const [firstClickFeedback, setFirstClickFeedback] = useState(false);
   const [isUnlocking, setIsUnlocking] = useState(false);
@@ -81,7 +84,7 @@ export const Footer = () => {
     <footer className="bg-primary-900 text-neutral-300 border-t border-primary-800 pb-20 lg:pb-0">
       {/* Upper Pre-footer Banner */}
       <div data-footer-cta className="border-b border-primary-800/60 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className={`${containerMaxWidth} mx-auto flex flex-col md:flex-row items-center justify-between gap-6`}>
           <div>
             <h3 className="font-serif text-2xl text-white font-semibold">
               Ready to procure in commercial FCL / MT volumes?
@@ -111,7 +114,7 @@ export const Footer = () => {
       </div>
 
       {/* Main Footer Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className={`${containerMaxWidth} mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10`}>
         {/* Brand & Credentials */}
         <div className="lg:col-span-2">
           {/* Brand Logo with Secret Double-Click Admin Entrance */}
@@ -302,8 +305,8 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Copyright & Disclaimer */}
-      <div className="border-t border-primary-800/80 py-6 px-4 text-center type-caption text-neutral-300">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="border-t border-primary-800/80 py-6 px-4 sm:px-6 lg:px-8 text-center type-caption text-neutral-300">
+        <div className={`${containerMaxWidth} mx-auto flex flex-col sm:flex-row items-center justify-between gap-3`}>
           <p>© {new Date().getFullYear()} {brandName}. All rights reserved. International B2B Trade Only.</p>
           <p className="text-neutral-300">
             Commercial terms: Prices strictly on formal request • Standard Incoterms 2020 (FOB / CIF / CFR)

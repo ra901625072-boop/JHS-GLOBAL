@@ -64,6 +64,8 @@ export const Header = () => {
   const activeCategorySlug = new URLSearchParams(location.search).get('category') || '';
 
   const brandName = import.meta.env.VITE_BRAND_NAME || 'JHS GLOBAL';
+  const isCatalogueRoute = location.pathname === '/products' || location.pathname === '/products/';
+  const containerMaxWidth = isCatalogueRoute ? 'max-w-[1480px]' : 'max-w-7xl';
 
   const closeProductsMenu = () => {
     setProductsMenuOpen(false);
@@ -274,8 +276,8 @@ export const Header = () => {
       className="sticky top-0 z-40"
     >
       {/* Top Utility / Trust Bar */}
-      <div className="relative z-20 bg-primary-950 text-white text-[10.5px] xl:text-xs py-1.5 px-4 hidden sm:block border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex justify-between items-center gap-3 tracking-normal">
+      <div className="relative z-20 bg-primary-950 text-white text-[10.5px] xl:text-xs py-1.5 px-4 sm:px-6 lg:px-4 xl:px-8 hidden sm:block border-b border-white/10">
+        <div className={`${containerMaxWidth} mx-auto flex justify-between items-center gap-3 tracking-normal`}>
           <div className="flex items-center gap-2.5 xl:gap-4 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-accent-400 font-semibold whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -332,7 +334,7 @@ export const Header = () => {
           className="absolute inset-0 z-[1] pointer-events-none backdrop-blur-xl backdrop-saturate-[1.35]"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8 h-full">
+        <div className={`relative z-10 ${containerMaxWidth} mx-auto px-4 sm:px-6 lg:px-4 xl:px-8 h-full`}>
           <div className="flex items-center justify-between h-full gap-1.5 xl:gap-6">
             {/* Brand Logo & Wordmark */}
             <Link
